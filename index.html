@@ -42,6 +42,7 @@
       background-color: #F8FAFC;
       color: #0F172A;
     }
+    /* Custom Scrollbar for Light Mode */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -56,6 +57,7 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
     }
+    /* Print / PDF Stylesheet */
     @media print {
       body {
         background: #FFFFFF !important;
@@ -64,6 +66,9 @@
       }
       .no-print {
         display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
       }
       .print-card {
         background: #FFFFFF !important;
@@ -79,7 +84,7 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
-  <!-- Toast Notification Container -->
+  <!-- Toast Notification Container (Replaces alert) -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 no-print"></div>
 
   <!-- ==================== CLEAN LIGHT HEADER ==================== -->
@@ -88,8 +93,10 @@
       
       <!-- Left: Logo Frame + Editable Title & Attribution -->
       <div class="flex items-center gap-4">
+        <!-- Logo Box with 'เลือกภาพ' Button -->
         <div class="shrink-0 flex flex-col items-center">
           <div id="logo-frame" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border-2 border-navy-900/15 shadow-xs flex items-center justify-center overflow-hidden">
+            <!-- Default Stylized Cadet Vector Emblem -->
             <svg id="default-logo-svg" viewBox="0 0 100 100" class="w-14 h-14 sm:w-16 sm:h-16" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
@@ -101,11 +108,16 @@
                   <stop offset="100%" stop-color="#D97706" />
                 </linearGradient>
               </defs>
+              <!-- Shield -->
               <path d="M50 6 L86 20 V48 C86 72 69 88 50 95 C31 88 14 72 14 48 V20 Z" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="3.5" />
+              <!-- Inner Ring -->
               <circle cx="50" cy="50" r="24" fill="none" stroke="#FACC15" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.85" />
+              <!-- Star Emblem -->
               <polygon points="50,26 56,42 73,42 59,52 64,68 50,58 36,68 41,52 27,42 44,42" fill="url(#goldGrad)" />
+              <!-- White Cadet Cap Crest -->
               <path d="M34 22 Q50 14 66 22 L62 27 H38 Z" fill="#FFFFFF" />
             </svg>
+            <!-- Custom Uploaded Image -->
             <img id="custom-logo-img" src="" alt="โลโก้สถาบัน" class="hidden w-full h-full object-cover" />
           </div>
           <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
@@ -115,6 +127,7 @@
           </button>
         </div>
 
+        <!-- Title & Editable Attribution -->
         <div class="flex-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2 mb-1.5">
             <span class="inline-flex items-center gap-1.5 bg-navy-900 text-white text-[11px] font-bold px-3 py-0.5 rounded-full tracking-wide">
@@ -133,6 +146,7 @@
             </button>
           </div>
 
+          <!-- Display Mode -->
           <div id="header-title-display">
             <h1 id="site-title-text" class="text-lg sm:text-2xl font-extrabold text-navy-900 tracking-tight leading-snug">
               คลังข้อสอบฟิสิกส์ & ธรณีวิทยา เตรียมทหาร / จปร.
@@ -142,6 +156,7 @@
             </p>
           </div>
 
+          <!-- Edit Mode -->
           <div id="header-title-editor" class="hidden space-y-2 mt-1 bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="edit-title-input" type="text" placeholder="ชื่อหัวข้อหลัก" class="sm:col-span-2 bg-white text-slate-900 text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:outline-none" />
@@ -198,9 +213,9 @@
           <i class="fa-solid fa-database text-sky-600"></i>
           <span>คลังข้อสอบ & นำเข้า JSON</span>
         </button>
-        <span id="cloud-sync-pill" class="ml-auto self-center inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 shrink-0">
-          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
-          <span>พร้อมใช้งาน (กำลังซิงค์...)</span>
+        <span id="cloud-sync-pill" class="ml-auto self-center inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>ออนไลน์ซิงค์ทุกเครื่อง</span>
         </span>
       </div>
     </div>
@@ -209,7 +224,7 @@
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- ==================== MANDATORY AUTH GATE ==================== -->
+    <!-- ==================== MANDATORY AUTH GATE (LOCKED STATE) ==================== -->
     <section id="auth-gate-screen" class="max-w-xl mx-auto my-4 sm:my-8 bg-white border-2 border-navy-900/15 rounded-3xl p-6 sm:p-10 shadow-md text-center space-y-6">
       <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-2xl shadow-sm">
         <i class="fa-solid fa-lock"></i>
@@ -222,7 +237,7 @@
           กรุณาลงทะเบียนหรือเข้าสู่ระบบก่อนเข้าใช้งาน
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          ระบบบันทึกสถิติคะแนนรายบุคคล ระบบสุ่มไม่ซ้ำข้อที่ผ่านแล้ว และจัดอันดับคะแนนรวมอย่างเป็นทางการ
+          ระบบยกเลิกการเข้าสอบแบบ Guest เพื่อบันทึกสถิติคะแนนรายบุคคล ระบบสุ่มไม่ซ้ำข้อที่ผ่านแล้ว และจัดอันดับคะแนนรวมอย่างเป็นทางการ
         </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -243,354 +258,370 @@
     </section>
 
     <div id="authenticated-workspace" class="hidden">
-      <!-- ==================== VIEW 1: สนามสอบจำลอง ==================== -->
-      <section id="view-exam" class="space-y-6">
-        <div id="exam-lobby" class="space-y-6">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-md">
-                  <i class="fa-solid fa-check-circle mr-1"></i>ระบบสุ่มไม่ซ้ำข้อที่ผ่านแล้ว
-                </span>
-                <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-md">
-                  เกณฑ์ผ่าน 60%+
-                </span>
-              </div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">พร้อมเข้าสู่สนามสอบจำลอง เตรียมทหาร / จปร.</h2>
-              <p id="lobby-pool-status" class="text-xs sm:text-sm text-slate-600 mt-1">
-                กำลังโหลดข้อมูลคลังข้อสอบ...
-              </p>
-            </div>
-            <button onclick="resetMasteredPoolForUser()" class="self-start md:self-center bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shrink-0">
-              <i class="fa-solid fa-rotate-left text-amber-600 mr-1.5"></i>รีเซ็ตประวัติข้อที่ผ่านแล้ว
-            </button>
-          </div>
+    <!-- ==================== VIEW 1: สนามสอบจำลอง (EXAM LOBBY / ROOM / REPORT) ==================== -->
+    <section id="view-exam" class="space-y-6">
 
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
-                  <i class="fa-solid fa-medal text-amber-600"></i>
-                  <span>1. เลือกเหล่าทัพที่ต้องการสอบ (4 เหล่าเตรียมทหาร)</span>
-                </h3>
-                <span class="text-xs text-slate-400">กรองข้อสอบแยกตามเหล่าทัพ</span>
-              </div>
-              <div id="corps-filter-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-100">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
-                  <i class="fa-solid fa-filter text-sky-600"></i>
-                  <span>2. เลือกหมวดวิชาที่ต้องการทดสอบ</span>
-                </h3>
-                <span class="text-xs text-slate-400">คลิกเพื่อเลือกขอบเขตข้อสอบ</span>
-              </div>
-              <div id="subject-filter-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
-                <i class="fa-solid fa-stopwatch text-emerald-600"></i>
-                <span>3. เลือกโหมดจับเวลาและเริ่มทำข้อสอบ</span>
-              </h3>
-              <span class="text-xs text-slate-400">จับเวลาจริง • ตรวจคำตอบทันที</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <button onclick="launchExam(30, 50)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="bg-navy-900 group-hover:bg-amber-400 text-amber-400 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">สนามจริงเต็มรูปแบบ</span>
-                  <i class="fa-solid fa-fire text-amber-500"></i>
-                </div>
-                <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">30 ข้อ / 50 นาที</div>
-                <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">จำลองเวลาสอบจริงเต็มพิกัด</p>
-              </button>
-
-              <button onclick="launchExam(20, 35)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="bg-sky-100 group-hover:bg-amber-400 text-sky-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">มาตรฐาน</span>
-                  <i class="fa-solid fa-bolt text-sky-600 group-hover:text-amber-400"></i>
-                </div>
-                <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">20 ข้อ / 35 นาที</div>
-                <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ฝึกบริหารเวลาและความแม่นยำ</p>
-              </button>
-
-              <button onclick="launchExam(10, 20)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="bg-emerald-100 group-hover:bg-amber-400 text-emerald-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">เก็บจุดอ่อน</span>
-                  <i class="fa-solid fa-crosshairs text-emerald-600 group-hover:text-amber-400"></i>
-                </div>
-                <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">10 ข้อ / 20 นาที</div>
-                <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ซ้อมรายบทแบบกระชับ</p>
-              </button>
-
-              <button onclick="launchExam(5, 10)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="bg-amber-100 group-hover:bg-amber-400 text-amber-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">ชุดทดลอง</span>
-                  <i class="fa-solid fa-play text-amber-600 group-hover:text-amber-400"></i>
-                </div>
-                <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">5 ข้อ / 10 นาที</div>
-                <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ทดสอบระบบอย่างรวดเร็ว</p>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1B. ห้องสอบจริง -->
-        <div id="exam-active-room" class="hidden space-y-5">
-          <div class="bg-white border-2 border-navy-900/15 rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span id="exam-progress-pill" class="bg-navy-900 text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl">
-                ข้อที่ 1 / 10
-              </span>
-              <span id="exam-subject-pill" class="text-xs sm:text-sm font-semibold text-navy-900 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-                ฟิสิกส์ • กลศาสตร์
-              </span>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <div class="bg-amber-50 border border-amber-300 px-4 py-1.5 rounded-xl flex items-center gap-2">
-                <i class="fa-regular fa-clock text-amber-700"></i>
-                <span id="exam-timer-text" class="font-mono font-bold text-lg sm:text-xl text-navy-900">20:00</span>
-              </div>
-              <button onclick="finishAndGradeExam(false)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition">
-                <i class="fa-solid fa-paper-plane mr-1.5"></i>ส่งคำตอบ
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs">
-            <div class="text-[11px] text-slate-500 mb-2 flex items-center justify-between">
-              <span>แผนผังข้อสอบ (คลิกเลขข้อเพื่อข้ามได้ทันที)</span>
-              <span><span class="inline-block w-2.5 h-2.5 rounded-xs bg-emerald-200 border border-emerald-500 mr-1"></span>ตอบแล้ว</span>
-            </div>
-            <div id="exam-nav-grid" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="question-corps-tag" class="bg-navy-900 text-amber-400 text-xs font-extrabold px-3 py-1 rounded-lg">
-                  ทบ. (จปร.)
-                </span>
-                <span id="question-source-tag" class="bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold px-3 py-1 rounded-lg">
-                  อ้างอิงแนวข้อสอบ จปร. ปี 67
-                </span>
-              </div>
-              <span id="question-code-tag" class="font-mono text-xs text-slate-400">#PHY-01</span>
-            </div>
-
-            <div id="question-prompt-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></div>
-            <div id="question-svg-box" class="hidden my-5 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col items-center justify-center"></div>
-            <div id="question-choices-box" class="space-y-3 mt-6"></div>
-
-            <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
-              <button onclick="stepQuestion(-1)" id="btn-question-prev" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition disabled:opacity-40">
-                <i class="fa-solid fa-arrow-left mr-1.5"></i>ข้อก่อนหน้า
-              </button>
-              <button onclick="stepQuestion(1)" id="btn-question-next" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-xs">
-                ข้อถัดไป<i class="fa-solid fa-arrow-right ml-1.5 text-amber-400"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 1C. หน้าสรุปผลคะแนน & เฉลยละเอียด -->
-        <div id="exam-report-room" class="hidden space-y-6">
-          <div class="bg-white border-2 border-navy-900/15 rounded-2xl p-6 sm:p-8 shadow-sm print-card">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 pb-6">
-              <div>
-                <span class="bg-navy-900 text-amber-400 text-xs font-bold px-3 py-1 rounded-full uppercase">รายงานผลการทดสอบ</span>
-                <h2 id="report-headline" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">สรุปคะแนนสอบ</h2>
-                <p id="report-subline" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
-              </div>
-              <div class="flex items-center gap-3">
-                <div class="bg-slate-50 border border-slate-200 px-5 py-3.5 rounded-2xl text-center">
-                  <div class="text-xs text-slate-500">คะแนนที่ได้</div>
-                  <div id="report-score-fraction" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0 / 10</div>
-                </div>
-                <div id="report-percent-card" class="bg-emerald-100 border border-emerald-300 px-5 py-3.5 rounded-2xl text-center">
-                  <div class="text-xs text-emerald-800 font-semibold">ความแม่นยำ</div>
-                  <div id="report-score-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-800">0%</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-3 mt-5 no-print">
-              <button onclick="returnToExamLobby()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
-                <i class="fa-solid fa-rotate-right text-amber-400 mr-1.5"></i>ทำข้อสอบชุดใหม่
-              </button>
-              <button onclick="switchView('analytics')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
-                <i class="fa-solid fa-chart-pie text-emerald-600 mr-1.5"></i>ดูกราฟวิเคราะห์จุดอ่อน
-              </button>
-              <button onclick="window.print()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
-                <i class="fa-solid fa-file-pdf text-amber-700 mr-1.5"></i>พิมพ์ / Export เฉลยเป็น PDF
-              </button>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <h3 class="text-base sm:text-lg font-extrabold text-navy-900 flex items-center gap-2">
-              <i class="fa-solid fa-book-open text-amber-600"></i>
-              <span>เฉลยละเอียดและแนวคิดทีละขั้นตอน</span>
-            </h3>
-            <div id="report-solutions-container" class="space-y-4"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== VIEW 2: วิเคราะห์จุดอ่อน-จุดแข็ง ==================== -->
-      <section id="view-analytics" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- 1A. หน้าตั้งค่าก่อนเริ่มสอบ (Exam Lobby) -->
+      <div id="exam-lobby" class="space-y-6">
+        <!-- Smart Pool Status Banner -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-extrabold text-navy-900">วิเคราะห์จุดอ่อน - จุดแข็งรายบทเรียน</h2>
-            <p id="analytics-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              สถิติสะสมของผู้เข้าสอบปัจจุบัน
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-md">
+                <i class="fa-solid fa-check-circle mr-1"></i>ระบบสุ่มไม่ซ้ำข้อที่ผ่านแล้ว
+              </span>
+              <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-md">
+                เกณฑ์ผ่าน 60%+
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900">พร้อมเข้าสู่สนามสอบจำลอง เตรียมทหาร / จปร.</h2>
+            <p id="lobby-pool-status" class="text-xs sm:text-sm text-slate-600 mt-1">
+              กำลังโหลดข้อมูลคลังข้อสอบ...
             </p>
           </div>
-          <button onclick="window.print()" class="no-print self-start bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-2xs">
-            <i class="fa-solid fa-print text-amber-600 mr-1.5"></i>พิมพ์รายงานผล PDF
+          <button onclick="resetMasteredPoolForUser()" class="self-start md:self-center bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shrink-0">
+            <i class="fa-solid fa-rotate-left text-amber-600 mr-1.5"></i>รีเซ็ตประวัติข้อที่ผ่านแล้ว
           </button>
         </div>
 
-        <div id="analytics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        <div id="analytics-recommendation" class="bg-white border-l-4 border-amber-400 border-y border-r border-slate-200 rounded-2xl p-5 text-sm text-slate-700 leading-relaxed shadow-2xs"></div>
-      </section>
-
-      <!-- ==================== VIEW 3: ตารางอันดับคะแนนรวม ==================== -->
-      <section id="view-leaderboard" class="hidden space-y-5">
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col gap-4 print-card">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="bg-navy-900 text-white text-[11px] font-bold px-3 py-0.5 rounded-full">LEADERBOARD</span>
-                <span id="leaderboard-corps-badge" class="bg-amber-400 text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">รวมทุกเหล่าทัพ</span>
-                <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-md">คะแนนรวม</span>
-                <span class="bg-amber-200 text-amber-950 text-[11px] font-bold px-2.5 py-0.5 rounded-md">สูงสุดรายวิชา</span>
-              </div>
-              <h2 id="leaderboard-main-heading" class="text-xl sm:text-2xl font-extrabold text-navy-900">อันดับคะแนนรวม + รายวิชา (รวมทุกเหล่าทัพ)</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                เรียงจากมากไปน้อย • ไฮไลต์สีทองสำหรับผู้ทำคะแนนสูงสุดในแต่ละหมวด
-              </p>
-            </div>
-            <button onclick="window.print()" class="no-print self-start bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
-              <i class="fa-solid fa-file-pdf text-rose-600 mr-1.5"></i>Export ตารางอันดับ PDF
-            </button>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 no-print">
-            <span class="text-xs font-bold text-slate-500 mr-1"><i class="fa-solid fa-medal text-amber-500 mr-1"></i>แยกประกาศผลตามเหล่า:</span>
-            <div id="leaderboard-corps-tabs" class="flex flex-wrap gap-1.5"></div>
-            <button id="btn-leaderboard-admin-toggle" onclick="toggleLeaderboardAdminMode()" class="ml-auto bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-user-shield text-amber-600"></i>
-              <span id="leaderboard-admin-label">โหมดผู้ดูแล: ลบผู้เข้าสอบตัวอย่าง</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs print-card">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-slate-50 text-slate-600 border-b-2 border-slate-200 text-xs">
-                  <th class="py-3.5 px-3 text-center w-14 font-bold">อันดับ</th>
-                  <th class="py-3.5 px-3 font-bold">รหัส</th>
-                  <th class="py-3.5 px-3 font-bold">ชื่อผู้เข้าสอบ</th>
-                  <th class="py-3.5 px-3 text-center font-bold">เหล่า</th>
-                  <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-sky-500 mr-1"></span>กลศาสตร์</th>
-                  <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>คลื่น/แสง</th>
-                  <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></span>ไฟฟ้าฯ</th>
-                  <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1"></span>ของไหลฯ</th>
-                  <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-purple-500 mr-1"></span>ธรณีฯ</th>
-                  <th class="py-3.5 px-3 text-center font-bold text-emerald-800">รวม</th>
-                  <th id="leaderboard-action-th" class="hidden py-3.5 px-3 text-center font-bold text-rose-700 no-print">จัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="leaderboard-table-body" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== VIEW 4: คลังข้อสอบ & นำเข้า JSON ==================== -->
-      <section id="view-bank" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <!-- Subject & Corps Filter Selection -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
           <div>
-            <h2 class="text-xl font-extrabold text-navy-900">คลังข้อสอบ & นำเข้า JSON / พิมพ์ชุดข้อสอบ PDF</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              เพิ่มข้อสอบชุดใหม่เข้าคลัง (เช็กรหัส id ไม่ให้ซ้ำอัตโนมัติ) หรือพิมพ์ชุดข้อสอบแจกนักเรียน
-            </p>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
+                <i class="fa-solid fa-medal text-amber-600"></i>
+                <span>1. เลือกเหล่าทัพที่ต้องการสอบ (4 เหล่าเตรียมทหาร)</span>
+              </h3>
+              <span class="text-xs text-slate-400">กรองข้อสอบแยกตามเหล่าทัพ</span>
+            </div>
+            <div id="corps-filter-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="exportCurrentBankAsJson()" class="bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
-              <i class="fa-solid fa-download text-sky-600 mr-1.5"></i>ดาวน์โหลดคลังข้อสอบ (.json)
+
+          <div class="pt-4 border-t border-slate-100">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
+                <i class="fa-solid fa-filter text-sky-600"></i>
+                <span>2. เลือกหมวดวิชาที่ต้องการทดสอบ</span>
+              </h3>
+              <span class="text-xs text-slate-400">คลิกเพื่อเลือกขอบเขตข้อสอบ</span>
+            </div>
+            <div id="subject-filter-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+
+        <!-- Exam Mode Cards -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
+              <i class="fa-solid fa-stopwatch text-emerald-600"></i>
+              <span>3. เลือกโหมดจับเวลาและเริ่มทำข้อสอบ</span>
+            </h3>
+            <span class="text-xs text-slate-400">จับเวลาจริง • ตรวจคำตอบทันที</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <!-- Mode 1: 30 Q / 50 Min -->
+            <button onclick="launchExam(30, 50)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-navy-900 group-hover:bg-amber-400 text-amber-400 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">สนามจริงเต็มรูปแบบ</span>
+                <i class="fa-solid fa-fire text-amber-500"></i>
+              </div>
+              <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">30 ข้อ / 50 นาที</div>
+              <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">จำลองเวลาสอบจริงเต็มพิกัด</p>
             </button>
-            <button onclick="printFullBankSheet(true)" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
-              <i class="fa-solid fa-print text-amber-400 mr-1.5"></i>พิมพ์ข้อสอบ + เฉลยที่ปลดล็อก (PDF)
+
+            <!-- Mode 2: 20 Q / 35 Min -->
+            <button onclick="launchExam(20, 35)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-sky-100 group-hover:bg-amber-400 text-sky-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">มาตรฐาน</span>
+                <i class="fa-solid fa-bolt text-sky-600 group-hover:text-amber-400"></i>
+              </div>
+              <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">20 ข้อ / 35 นาที</div>
+              <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ฝึกบริหารเวลาและความแม่นยำ</p>
             </button>
-            <button onclick="printFullBankSheet(false)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-              <i class="fa-solid fa-file-lines text-amber-700 mr-1.5"></i>พิมพ์เฉพาะตัวข้อสอบ (PDF)
+
+            <!-- Mode 3: 10 Q / 20 Min -->
+            <button onclick="launchExam(10, 20)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-emerald-100 group-hover:bg-amber-400 text-emerald-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">เก็บจุดอ่อน</span>
+                <i class="fa-solid fa-crosshairs text-emerald-600 group-hover:text-amber-400"></i>
+              </div>
+              <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">10 ข้อ / 20 นาที</div>
+              <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ซ้อมรายบทแบบกระชับ</p>
+            </button>
+
+            <!-- Mode 4: 5 Q / 10 Min -->
+            <button onclick="launchExam(5, 10)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-amber-100 group-hover:bg-amber-400 text-amber-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">ชุดทดลอง</span>
+                <i class="fa-solid fa-play text-amber-600 group-hover:text-amber-400"></i>
+              </div>
+              <div class="text-lg font-extrabold text-navy-900 group-hover:text-white transition">5 ข้อ / 10 นาที</div>
+              <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ทดสอบระบบอย่างรวดเร็ว</p>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. ห้องสอบจริง (Active Quiz Room) -->
+      <div id="exam-active-room" class="hidden space-y-5">
+        <!-- Top Timer & Submit Bar -->
+        <div class="bg-white border-2 border-navy-900/15 rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="exam-progress-pill" class="bg-navy-900 text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl">
+              ข้อที่ 1 / 10
+            </span>
+            <span id="exam-subject-pill" class="text-xs sm:text-sm font-semibold text-navy-900 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+              ฟิสิกส์ • กลศาสตร์
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="bg-amber-50 border border-amber-300 px-4 py-1.5 rounded-xl flex items-center gap-2">
+              <i class="fa-regular fa-clock text-amber-700"></i>
+              <span id="exam-timer-text" class="font-mono font-bold text-lg sm:text-xl text-navy-900">20:00</span>
+            </div>
+            <button onclick="finishAndGradeExam(false)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i>ส่งคำตอบ
             </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-cloud-arrow-up text-navy-900"></i>
-                <span class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">อัปโหลดข้อสอบขึ้นฐานข้อมูลออนไลน์ (เฉพาะผู้ดูแลระบบ)</span>
-              </div>
-              <span id="bank-admin-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
-                <i class="fa-solid fa-lock mr-1"></i>ล็อกสิทธิ์ผู้ดูแล
+        <!-- Question Navigator Grid -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-2xs">
+          <div class="text-[11px] text-slate-500 mb-2 flex items-center justify-between">
+            <span>แผนผังข้อสอบ (คลิกเลขข้อเพื่อข้ามได้ทันที)</span>
+            <span><span class="inline-block w-2.5 h-2.5 rounded-xs bg-emerald-200 border border-emerald-500 mr-1"></span>ตอบแล้ว</span>
+          </div>
+          <div id="exam-nav-grid" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="question-corps-tag" class="bg-navy-900 text-amber-400 text-xs font-extrabold px-3 py-1 rounded-lg">
+                ทบ. (จปร.)
+              </span>
+              <span id="question-source-tag" class="bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold px-3 py-1 rounded-lg">
+                อ้างอิงแนวข้อสอบ จปร. ปี 67
               </span>
             </div>
+            <span id="question-code-tag" class="font-mono text-xs text-slate-400">#PHY-01</span>
+          </div>
 
-            <div id="bank-admin-gate" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-              <p class="text-xs text-slate-600 leading-relaxed">
-                เฉพาะ <strong>พี่แบต นตท.45</strong> เท่านั้นที่สามารถนำเข้าหรืออัปเดตข้อสอบขึ้นฐานข้อมูลกลางได้ (รหัสปลดล็อก: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-bold">AFAPS45</code>)
-              </p>
-              <div class="flex gap-2">
-                <input id="bank-admin-pin-input" type="password" placeholder="กรอกรหัสผู้ดูแลระบบ (AFAPS45)" class="flex-1 bg-white text-slate-900 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navy-900 focus:outline-none" />
-                <button type="button" onclick="unlockBankAdminImport()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-                  ปลดล็อกสิทธิ์
+          <!-- Question Prompt -->
+          <div id="question-prompt-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></div>
+
+          <!-- Crisp SVG Diagram Container -->
+          <div id="question-svg-box" class="hidden my-5 p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col items-center justify-center"></div>
+
+          <!-- 4 Choices (ก, ข, ค, ง) -->
+          <div id="question-choices-box" class="space-y-3 mt-6"></div>
+
+          <!-- Prev / Next Navigation -->
+          <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
+            <button onclick="stepQuestion(-1)" id="btn-question-prev" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition disabled:opacity-40">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i>ข้อก่อนหน้า
+            </button>
+            <button onclick="stepQuestion(1)" id="btn-question-next" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-xs">
+              ข้อถัดไป<i class="fa-solid fa-arrow-right ml-1.5 text-amber-400"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C. หน้าสรุปผลคะแนน & เฉลยละเอียด (Exam Report & Solutions) -->
+      <div id="exam-report-room" class="hidden space-y-6">
+        <div class="bg-white border-2 border-navy-900/15 rounded-2xl p-6 sm:p-8 shadow-sm print-card">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-100 pb-6">
+            <div>
+              <span class="bg-navy-900 text-amber-400 text-xs font-bold px-3 py-1 rounded-full uppercase">รายงานผลการทดสอบ</span>
+              <h2 id="report-headline" class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">สรุปคะแนนสอบ</h2>
+              <p id="report-subline" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-slate-50 border border-slate-200 px-5 py-3.5 rounded-2xl text-center">
+                <div class="text-xs text-slate-500">คะแนนที่ได้</div>
+                <div id="report-score-fraction" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0 / 10</div>
+              </div>
+              <div id="report-percent-card" class="bg-emerald-100 border border-emerald-300 px-5 py-3.5 rounded-2xl text-center">
+                <div class="text-xs text-emerald-800 font-semibold">ความแม่นยำ</div>
+                <div id="report-score-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-800">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 mt-5 no-print">
+            <button onclick="returnToExamLobby()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-rotate-right text-amber-400 mr-1.5"></i>ทำข้อสอบชุดใหม่
+            </button>
+            <button onclick="switchView('analytics')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-chart-pie text-emerald-600 mr-1.5"></i>ดูกราฟวิเคราะห์จุดอ่อน
+            </button>
+            <button onclick="window.print()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-file-pdf text-amber-700 mr-1.5"></i>พิมพ์ / Export เฉลยเป็น PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Step-by-Step Explanations -->
+        <div class="space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-navy-900 flex items-center gap-2">
+            <i class="fa-solid fa-book-open text-amber-600"></i>
+            <span>เฉลยละเอียดและแนวคิดทีละขั้นตอน</span>
+          </h3>
+          <div id="report-solutions-container" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: วิเคราะห์จุดอ่อน-จุดแข็ง (ANALYTICS) ==================== -->
+    <section id="view-analytics" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-navy-900">วิเคราะห์จุดอ่อน - จุดแข็งรายบทเรียน</h2>
+          <p id="analytics-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            สถิติสะสมของผู้เข้าสอบปัจจุบัน
+          </p>
+        </div>
+        <button onclick="window.print()" class="no-print self-start bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-2xs">
+          <i class="fa-solid fa-print text-amber-600 mr-1.5"></i>พิมพ์รายงานผล PDF
+        </button>
+      </div>
+
+      <div id="analytics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <div id="analytics-recommendation" class="bg-white border-l-4 border-amber-400 border-y border-r border-slate-200 rounded-2xl p-5 text-sm text-slate-700 leading-relaxed shadow-2xs"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: ตารางอันดับคะแนนรวม (LEADERBOARD) ==================== -->
+    <section id="view-leaderboard" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col gap-4 print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="bg-navy-900 text-white text-[11px] font-bold px-3 py-0.5 rounded-full">LEADERBOARD</span>
+              <span id="leaderboard-corps-badge" class="bg-amber-400 text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">รวมทุกเหล่าทัพ</span>
+              <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-md">คะแนนรวม</span>
+              <span class="bg-amber-200 text-amber-950 text-[11px] font-bold px-2.5 py-0.5 rounded-md">สูงสุดรายวิชา</span>
+            </div>
+            <h2 id="leaderboard-main-heading" class="text-xl sm:text-2xl font-extrabold text-navy-900">อันดับคะแนนรวม + รายวิชา (รวมทุกเหล่าทัพ)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              เรียงจากมากไปน้อย • ไฮไลต์สีทองสำหรับผู้ทำคะแนนสูงสุดในแต่ละหมวด
+            </p>
+          </div>
+          <button onclick="window.print()" class="no-print self-start bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
+            <i class="fa-solid fa-file-pdf text-rose-600 mr-1.5"></i>Export ตารางอันดับ PDF
+          </button>
+        </div>
+
+        <!-- Corps Filter Tabs for Leaderboard -->
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 no-print">
+          <span class="text-xs font-bold text-slate-500 mr-1"><i class="fa-solid fa-medal text-amber-500 mr-1"></i>แยกประกาศผลตามเหล่า:</span>
+          <div id="leaderboard-corps-tabs" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs print-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b-2 border-slate-200 text-xs">
+                <th class="py-3.5 px-3 text-center w-14 font-bold">อันดับ</th>
+                <th class="py-3.5 px-3 font-bold">รหัส</th>
+                <th class="py-3.5 px-3 font-bold">ชื่อผู้เข้าสอบ</th>
+                <th class="py-3.5 px-3 text-center font-bold">เหล่า</th>
+                <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-sky-500 mr-1"></span>กลศาสตร์</th>
+                <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>คลื่น/แสง</th>
+                <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></span>ไฟฟ้าฯ</th>
+                <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-purple-500 mr-1"></span>ธรณีฯ</th>
+                <th class="py-3.5 px-3 text-center font-bold text-emerald-800">รวม</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: คลังข้อสอบ & นำเข้า JSON (BANK, JSON IMPORT & PDF EXPORT) ==================== -->
+    <section id="view-bank" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div>
+          <h2 class="text-xl font-extrabold text-navy-900">คลังข้อสอบ & นำเข้า JSON / พิมพ์ชุดข้อสอบ PDF</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            เพิ่มข้อสอบชุดใหม่เข้าคลัง (เช็กรหัส id ไม่ให้ซ้ำอัตโนมัติ) หรือพิมพ์ชุดข้อสอบแจกนักเรียน
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportCurrentBankAsJson()" class="bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
+            <i class="fa-solid fa-download text-sky-600 mr-1.5"></i>ดาวน์โหลดคลังข้อสอบ (.json)
+          </button>
+          <button onclick="printFullBankSheet(true)" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
+            <i class="fa-solid fa-print text-amber-400 mr-1.5"></i>พิมพ์ข้อสอบ + เฉลยที่ปลดล็อก (PDF)
+          </button>
+          <button onclick="printFullBankSheet(false)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+            <i class="fa-solid fa-file-lines text-amber-700 mr-1.5"></i>พิมพ์เฉพาะตัวข้อสอบ (PDF)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 no-print">
+        <!-- JSON Paste / File Upload (Admin Only Lock) -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-navy-900"></i>
+              <span class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">อัปโหลดข้อสอบขึ้นฐานข้อมูลออนไลน์ (เฉพาะผู้ดูแลระบบ)</span>
+            </div>
+            <span id="bank-admin-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">
+              <i class="fa-solid fa-lock mr-1"></i>ล็อกสิทธิ์ผู้ดูแล
+            </span>
+          </div>
+
+          <!-- Admin Unlock Gate for Bank Import -->
+          <div id="bank-admin-gate" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <p class="text-xs text-slate-600 leading-relaxed">
+              เฉพาะ <strong>พี่แบต นตท.45</strong> เท่านั้นที่สามารถนำเข้าหรืออัปเดตข้อสอบขึ้นฐานข้อมูลกลางได้ (เมื่ออัปโหลดแล้ว นักเรียนทุกคนที่เปิดเว็บจากมือถือหรือคอมเครื่องไหนจะเห็นข้อสอบชุดใหม่ทันที)
+            </p>
+            <div class="flex gap-2">
+              <input id="bank-admin-pin-input" type="password" placeholder="กรอกรหัสผู้ดูแลระบบ (AFAPS45)" class="flex-1 bg-white text-slate-900 text-xs sm:text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navy-900 focus:outline-none" />
+              <button type="button" onclick="unlockBankAdminImport()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
+                ปลดล็อกสิทธิ์
+              </button>
+            </div>
+          </div>
+
+          <!-- Unlocked JSON Upload Controls -->
+          <div id="bank-admin-import-panel" class="hidden space-y-4">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">วางโค้ด JSON หรือเลือกไฟล์ .json</label>
+              <div class="flex items-center gap-2">
+                <input type="file" id="json-upload-input" accept=".json" class="hidden" onchange="loadJsonFileToTextarea(event)" />
+                <button onclick="document.getElementById('json-upload-input').click()" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                  <i class="fa-solid fa-folder-open mr-1 text-amber-600"></i>เลือกไฟล์ .json
                 </button>
+                <button onclick="lockBankAdminImport()" class="text-[11px] text-slate-400 hover:text-rose-600 underline">ล็อกสิทธิ์</button>
               </div>
             </div>
 
-            <div id="bank-admin-import-panel" class="hidden space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">วางโค้ด JSON หรือเลือกไฟล์ .json</label>
-                <div class="flex items-center gap-2">
-                  <input type="file" id="json-upload-input" accept=".json" class="hidden" onchange="loadJsonFileToTextarea(event)" />
-                  <button onclick="document.getElementById('json-upload-input').click()" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    <i class="fa-solid fa-folder-open mr-1 text-amber-600"></i>เลือกไฟล์ .json
-                  </button>
-                  <button onclick="syncSeedQuestionsToCloud()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
-                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i>ซิงค์ 10 ข้อตั้งต้นขึ้น Cloud
-                  </button>
-                  <button onclick="lockBankAdminImport()" class="text-[11px] text-slate-400 hover:text-rose-600 underline">ล็อกสิทธิ์</button>
-                </div>
-              </div>
+            <!-- Target Corps Selector for JSON Upload -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label for="json-target-corps" class="text-xs font-bold text-navy-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-bullseye text-amber-600"></i>
+                <span>นำเข้าเข้าสู่คลังเหล่าทัพ:</span>
+              </label>
+              <select id="json-target-corps" class="bg-white text-navy-900 font-bold text-xs px-3 py-2 rounded-lg border border-slate-300 focus:border-navy-900 focus:outline-none">
+                <option value="AUTO">อ่านตามค่า "corps" ในไฟล์ JSON (ค่าเริ่มต้น ทบ.)</option>
+                <option value="ทบ.">บังคับเข้าคลัง ทบ. (จปร.) ทั้งชุด</option>
+                <option value="ทร.">บังคับเข้าคลัง ทร. (นายเรือ) ทั้งชุด</option>
+                <option value="ทอ.">บังคับเข้าคลัง ทอ. (นายเรืออากาศ) ทั้งชุด</option>
+                <option value="ตร.">บังคับเข้าคลัง ตร. (นายร้อยตำรวจ) ทั้งชุด</option>
+              </select>
+            </div>
 
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <label for="json-target-corps" class="text-xs font-bold text-navy-900 flex items-center gap-1.5">
-                  <i class="fa-solid fa-bullseye text-amber-600"></i>
-                  <span>นำเข้าเข้าสู่คลังเหล่าทัพ:</span>
-                </label>
-                <select id="json-target-corps" class="bg-white text-navy-900 font-bold text-xs px-3 py-2 rounded-lg border border-slate-300 focus:border-navy-900 focus:outline-none">
-                  <option value="AUTO">อ่านตามค่า "corps" ในไฟล์ JSON (ค่าเริ่มต้น ทบ.)</option>
-                  <option value="ทบ.">บังคับเข้าคลัง ทบ. (จปร.) ทั้งชุด</option>
-                  <option value="ทร.">บังคับเข้าคลัง ทร. (นายเรือ) ทั้งชุด</option>
-                  <option value="ทอ.">บังคับเข้าคลัง ทอ. (นายเรืออากาศ) ทั้งชุด</option>
-                  <option value="ตร.">บังคับเข้าคลัง ตร. (นายร้อยตำรวจ) ทั้งชุด</option>
-                </select>
-              </div>
-
-              <textarea id="json-import-textarea" rows="8" placeholder='[
+            <textarea id="json-import-textarea" rows="8" placeholder='[
   {
     "id": "phy_rtna_68_01",
     "corps": "ทร.",
@@ -605,42 +636,45 @@
   }
 ]' class="w-full bg-slate-50 text-slate-800 font-mono text-xs p-4 rounded-xl border border-slate-300 focus:border-navy-900 focus:bg-white focus:outline-none"></textarea>
 
-              <div class="flex flex-wrap gap-2.5">
-                <button onclick="processJsonImport()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-xs">
-                  <i class="fa-solid fa-cloud-arrow-up text-amber-400 mr-1.5"></i>อัปโหลดขึ้นออนไลน์ทันที
-                </button>
-                <button onclick="insertSampleJsonIntoBox()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
-                  วางตัวอย่าง JSON
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xs">
-            <h3 class="text-sm font-extrabold text-navy-900 flex items-center justify-between">
-              <span>สรุปจำนวนข้อสอบในคลังปัจจุบัน</span>
-              <span id="bank-total-pill" class="bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-3 py-0.5 rounded-full">10 ข้อ</span>
-            </h3>
-            <div id="bank-breakdown-list" class="space-y-2.5"></div>
-
-            <div class="pt-4 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
-              <p class="font-bold text-navy-900">โครงสร้างฟิลด์ JSON มาตรฐาน (รองรับทั้ง 4 เหล่าทัพ):</p>
-              <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">id</code>: รหัสข้อสอบไม่ซ้ำกัน เช่น <code>"phy_68_01"</code></p>
-              <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">corps</code>: ระบุเหล่าทัพ <code>"ทบ."</code>, <code>"ทร."</code>, <code>"ทอ."</code>, <code>"ตร."</code> (หากไม่ระบุ ระบบกำหนดเป็น <code>"ทบ."</code> ให้อัตโนมัติ)</p>
-              <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">subject</code> & <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">topic</code>: วิชาหลักและบทย่อย</p>
-              <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">choices</code>: ตัวเลือก 4 ข้อ (รองรับทั้ง <code>choices</code> และ <code>options</code>)</p>
-              <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">answer</code>: ดัชนีคำตอบที่ถูกต้อง (<code>0</code>=ก, <code>1</code>=ข, <code>2</code>=ค, <code>3</code>=ง)</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="processJsonImport()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-xs">
+                <i class="fa-solid fa-cloud-arrow-up text-amber-400 mr-1.5"></i>อัปโหลดขึ้นออนไลน์ทันที
+              </button>
+              <button onclick="insertSampleJsonIntoBox()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+                วางตัวอย่าง JSON
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
-          <span class="text-xs font-extrabold text-navy-900"><i class="fa-solid fa-layer-group text-amber-600 mr-1.5"></i>แสดงรายการข้อสอบในคลังตามเหล่าทัพ:</span>
-          <div id="bank-corps-filter-bar" class="flex flex-wrap gap-1.5"></div>
-        </div>
+        <!-- Question Bank Summary -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xs">
+          <h3 class="text-sm font-extrabold text-navy-900 flex items-center justify-between">
+            <span>สรุปจำนวนข้อสอบในคลังปัจจุบัน</span>
+            <span id="bank-total-pill" class="bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-3 py-0.5 rounded-full">10 ข้อ</span>
+          </h3>
+          <div id="bank-breakdown-list" class="space-y-2.5"></div>
 
-        <div id="bank-printable-list" class="space-y-4 pt-2"></div>
-      </section>
+          <div class="pt-4 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+            <p class="font-bold text-navy-900">โครงสร้างฟิลด์ JSON มาตรฐาน (รองรับทั้ง 4 เหล่าทัพ):</p>
+            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">id</code>: รหัสข้อสอบไม่ซ้ำกัน เช่น <code>"phy_68_01"</code></p>
+            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">corps</code>: ระบุเหล่าทัพ <code>"ทบ."</code>, <code>"ทร."</code>, <code>"ทอ."</code>, <code>"ตร."</code> (หากไม่ระบุ ระบบกำหนดเป็น <code>"ทบ."</code> ให้อัตโนมัติ)</p>
+            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">subject</code> & <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">topic</code>: วิชาหลักและบทย่อย</p>
+            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">choices</code>: ตัวเลือก 4 ข้อ (รองรับทั้ง <code>choices</code> และ <code>options</code>)</p>
+            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">answer</code>: ดัชนีคำตอบที่ถูกต้อง (<code>0</code>=ก, <code>1</code>=ข, <code>2</code>=ค, <code>3</code>=ง)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Corps Filter Pills -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3 no-print">
+        <span class="text-xs font-extrabold text-navy-900"><i class="fa-solid fa-layer-group text-amber-600 mr-1.5"></i>แสดงรายการข้อสอบในคลังตามเหล่าทัพ:</span>
+        <div id="bank-corps-filter-bar" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Printable Question Sheet Preview (Visible in Print or Bank Preview) -->
+      <div id="bank-printable-list" class="space-y-4 pt-2"></div>
+    </section>
     </div>
 
   </main>
@@ -663,6 +697,7 @@
         </button>
       </div>
 
+      <!-- Modal Mode Switcher Tabs -->
       <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl mt-4 text-xs font-bold">
         <button id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-navy-900 text-white transition">เข้าสู่ระบบ</button>
         <button id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ลงทะเบียน</button>
@@ -670,6 +705,7 @@
         <button id="tab-auth-admin" onclick="switchAuthTab('admin')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ผู้ดูแลระบบ</button>
       </div>
 
+      <!-- TAB 1: LOGIN -->
       <form id="form-auth-login" onsubmit="handleUserLogin(event)" class="space-y-3.5 mt-4">
         <div>
           <label class="block text-xs font-bold text-navy-900 mb-1">รหัสประจำตัวผู้สอบ (Student ID)</label>
@@ -687,6 +723,7 @@
         </p>
       </form>
 
+      <!-- TAB 2: REGISTER (WITH DUPLICATE PREVENTION) -->
       <form id="form-auth-register" onsubmit="handleUserRegister(event)" class="hidden space-y-3 mt-4">
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] text-amber-900">
           <i class="fa-solid fa-shield-halved mr-1 text-amber-600"></i>
@@ -717,6 +754,7 @@
         </button>
       </form>
 
+      <!-- TAB 3: PASSWORD RESET -->
       <form id="form-auth-reset" onsubmit="handlePasswordReset(event)" class="hidden space-y-3 mt-4">
         <p class="text-xs text-slate-600">กรอกรหัสประจำตัวและชื่อ-นามสกุลให้ตรงกับที่ลงทะเบียนไว้เพื่อตั้งรหัสผ่านใหม่</p>
         <div>
@@ -736,9 +774,10 @@
         </button>
       </form>
 
+      <!-- TAB 4: ADMIN DIRECTORY FOR พี่แบต นตท.45 -->
       <div id="panel-auth-admin" class="hidden space-y-3 mt-4">
         <div id="admin-unlock-box" class="space-y-3">
-          <p class="text-xs text-slate-600">สำหรับ <strong>พี่แบต นตท.45</strong> ตรวจสอบรายชื่อนักเรียนที่ลงทะเบียนและรีเซ็ตรหัสผ่านให้ลูกศิษย์ (รหัสผู้ดูแล: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">AFAPS45</code>)</p>
+          <p class="text-xs text-slate-600">สำหรับ <strong>พี่แบต นตท.45</strong> ตรวจสอบรายชื่อนักเรียนที่ลงทะเบียนและรีเซ็ตรหัสผ่านให้ลูกศิษย์ (รหัสผู้ดูแลเริ่มต้น: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">AFAPS45</code>)</p>
           <div class="flex gap-2">
             <input id="admin-pin-input" type="password" placeholder="กรอกรหัสผู้ดูแลระบบ" class="flex-1 bg-slate-50 text-slate-900 text-sm px-3.5 py-2 rounded-xl border border-slate-300 focus:border-navy-900 focus:outline-none" />
             <button type="button" onclick="unlockAdminDirectory()" class="bg-navy-900 text-white text-xs font-bold px-4 py-2 rounded-xl">เปิดดูรายชื่อ</button>
@@ -755,8 +794,20 @@
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT LOGIC (NON-BLOCKING CLOUD SYNC) ==================== -->
-  <script>
+  <!-- ==================== JAVASCRIPT LOGIC (CLOUD REALTIME SYNC) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     // ---------- 1. คลังข้อสอบตั้งต้น (ครอบคลุม 4 เหล่าทัพ: ทบ. / ทร. / ทอ. / ตร.) ----------
     const INITIAL_QUESTIONS = [
       {
@@ -952,9 +1003,9 @@
       { id: "ธรณีวิทยา", icon: "fa-mountain", color: "text-purple-600" }
     ];
 
-    // ---------- 2. STATE & CLOUD DATABASE CONFIG ----------
+    // ---------- 2. STATE & CLOUD DATABASE INIT ----------
     const ADMIN_MASTER_PASS = "AFAPS45";
-    const appId = typeof window.__app_id !== "undefined" ? window.__app_id : "afaps-exam-5cdd5";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "afaps-exam-5cdd5";
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCB4_B4Dn50KAdmUQeCW3XPA0Mxh8jhEdQ",
       authDomain: "afaps-exam-5cdd5.firebaseapp.com",
@@ -968,13 +1019,10 @@
     let db = null;
     let auth = null;
     let cloudUser = null;
-    let firestoreApi = null;
     let isBankAdminUnlocked = false;
     let allQuestions = [...INITIAL_QUESTIONS];
     let usersMap = {};
     let leaderboardList = [...SEED_LEADERBOARD];
-    let deletedLeaderboardIds = [];
-    let isLeaderboardAdminMode = false;
     let activeUser = null;
 
     let selectedCorps = "ทั้งหมด";
@@ -1049,7 +1097,7 @@
         pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>${customText || "ฐานข้อมูลออนไลน์พร้อมใช้งาน"}</span>`;
       } else {
         pill.className = "ml-auto self-center inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0";
-        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${customText || "โหมดใช้งานในเครื่อง"}</span>`;
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${customText || "โหมดออฟไลน์ชั่วคราว"}</span>`;
       }
     }
 
@@ -1137,43 +1185,28 @@
       showToast("คืนค่าโลโก้เริ่มต้นเรียบร้อย", "info");
     };
 
-    // ---------- 5. NON-BLOCKING CLOUD FIRESTORE SYNC (GITHUB PAGES SAFE) ----------
+    // ---------- 5. CLOUD FIRESTORE INITIALIZATION & SYNC ----------
     async function initCloudSync() {
-      const timeoutGuard = setTimeout(() => {
-        if (!cloudUser) {
-          updateSyncPill(false, "โหมดใช้งานในเครื่อง (ตรวจสอบ Firebase Auth/Rules)");
-        }
-      }, 4000);
-
       try {
-        const [appMod, authMod, fsMod] = await Promise.all([
-          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
-          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
-          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
-        ]);
-
-        firestoreApi = fsMod;
         const firebaseConfig =
-          typeof window.__firebase_config !== "undefined"
-            ? JSON.parse(window.__firebase_config)
+          typeof __firebase_config !== "undefined"
+            ? JSON.parse(__firebase_config)
             : DEFAULT_FIREBASE_CONFIG;
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
 
-        const app = appMod.initializeApp(firebaseConfig);
-        auth = authMod.getAuth(app);
-        db = fsMod.getFirestore(app);
-
-        if (typeof window.__initial_auth_token !== "undefined" && window.__initial_auth_token) {
-          await authMod.signInWithCustomToken(auth, window.__initial_auth_token);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
         } else {
-          await authMod.signInAnonymously(auth);
+          await signInAnonymously(auth);
         }
-
         cloudUser = auth.currentUser;
-        clearTimeout(timeoutGuard);
-        updateSyncPill(true, "ออนไลน์ซิงค์ทุกเครื่องแล้ว");
+        updateSyncPill(true, "ฐานข้อมูลออนไลน์พร้อมใช้งาน");
 
-        const qCol = fsMod.collection(db, "artifacts", appId, "public", "data", "questions");
-        fsMod.onSnapshot(qCol, (snapshot) => {
+        // Sync Questions Collection
+        const qCol = collection(db, "artifacts", appId, "public", "data", "questions");
+        onSnapshot(qCol, (snapshot) => {
           const map = new Map();
           INITIAL_QUESTIONS.forEach((q) => map.set(q.id, { ...q, corps: normalizeCorps(q.corps) }));
           snapshot.forEach((docSnap) => {
@@ -1183,16 +1216,16 @@
             }
           });
           allQuestions = Array.from(map.values());
-          localStorage.setItem("afaps_cached_questions", JSON.stringify(allQuestions));
           refreshAllViews();
         }, (err) => {
-          console.warn("Firestore questions permission/network:", err.code || err.message);
-          updateSyncPill(false, "โหมดในเครื่อง (Firestore Rules ล็อก)");
+          console.error("Questions snapshot error:", err);
+          updateSyncPill(false, "เชื่อมต่อฐานข้อมูลข้อสอบไม่สำเร็จ");
         });
 
-        const uCol = fsMod.collection(db, "artifacts", appId, "public", "data", "users");
-        fsMod.onSnapshot(uCol, (snapshot) => {
-          const nextUsers = { ...usersMap };
+        // Sync Users Collection
+        const uCol = collection(db, "artifacts", appId, "public", "data", "users");
+        onSnapshot(uCol, (snapshot) => {
+          const nextUsers = {};
           snapshot.forEach((docSnap) => {
             const u = docSnap.data();
             if (u && u.id) {
@@ -1208,32 +1241,29 @@
           }
           renderAdminUserList();
         }, (err) => {
-          console.warn("Firestore users sync warning:", err.code || err.message);
+          console.error("Users snapshot error:", err);
         });
 
-        const lCol = fsMod.collection(db, "artifacts", appId, "public", "data", "leaderboard");
-        fsMod.onSnapshot(lCol, (snapshot) => {
+        // Sync Leaderboard Collection
+        const lCol = collection(db, "artifacts", appId, "public", "data", "leaderboard");
+        onSnapshot(lCol, (snapshot) => {
           const map = new Map();
-          SEED_LEADERBOARD.forEach((item) => {
-            if (!deletedLeaderboardIds.includes(item.id)) {
-              map.set(item.id, item);
-            }
-          });
+          SEED_LEADERBOARD.forEach((item) => map.set(item.id, item));
           snapshot.forEach((docSnap) => {
             const entry = docSnap.data();
-            if (entry && entry.id && !deletedLeaderboardIds.includes(entry.id)) {
+            if (entry && entry.id) {
               map.set(entry.id, entry);
             }
           });
           leaderboardList = Array.from(map.values());
           renderLeaderboardView();
         }, (err) => {
-          console.warn("Firestore leaderboard sync warning:", err.code || err.message);
+          console.error("Leaderboard snapshot error:", err);
         });
       } catch (error) {
-        clearTimeout(timeoutGuard);
-        console.warn("Cloud sync fallback active:", error.code || error.message);
-        updateSyncPill(false, "โหมดใช้งานในเครื่อง (พร้อมใช้งาน)");
+        console.error("Cloud init fallback:", error);
+        updateSyncPill(false, "โหมดออฟไลน์ชั่วคราว");
+        loadLocalFallbackData();
       }
     }
 
@@ -1244,11 +1274,6 @@
         const cachedQ = JSON.parse(localStorage.getItem("afaps_cached_questions") || "null");
         if (Array.isArray(cachedQ) && cachedQ.length > 0) {
           allQuestions = cachedQ;
-        }
-        const savedDeletedIds = JSON.parse(localStorage.getItem("afaps_deleted_leaderboard_ids") || "[]");
-        if (Array.isArray(savedDeletedIds)) {
-          deletedLeaderboardIds = savedDeletedIds;
-          leaderboardList = SEED_LEADERBOARD.filter((item) => !deletedLeaderboardIds.includes(item.id));
         }
         const savedSessionId = localStorage.getItem("afaps_active_user_id");
         if (savedSessionId && usersMap[savedSessionId]) {
@@ -1264,32 +1289,21 @@
     async function persistUserToCloud(userObj) {
       usersMap[userObj.id] = userObj;
       localStorage.setItem("afaps_cached_users", JSON.stringify(usersMap));
-      if (db && cloudUser && firestoreApi) {
-        try {
-          const ref = firestoreApi.doc(db, "artifacts", appId, "public", "data", "users", userObj.id);
-          await firestoreApi.setDoc(ref, userObj, { merge: true });
-        } catch (err) {
-          console.warn("Cloud user save skipped:", err.message);
-        }
+      if (db && cloudUser) {
+        const ref = doc(db, "artifacts", appId, "public", "data", "users", userObj.id);
+        await setDoc(ref, userObj, { merge: true });
       }
     }
 
     async function persistLeaderboardEntry(entryObj) {
-      deletedLeaderboardIds = deletedLeaderboardIds.filter((id) => id !== entryObj.id);
-      localStorage.setItem("afaps_deleted_leaderboard_ids", JSON.stringify(deletedLeaderboardIds));
-
-      const idx = leaderboardList.findIndex((x) => x.id === entryObj.id);
-      if (idx >= 0) leaderboardList[idx] = entryObj;
-      else leaderboardList.push(entryObj);
-      renderLeaderboardView();
-
-      if (db && cloudUser && firestoreApi) {
-        try {
-          const ref = firestoreApi.doc(db, "artifacts", appId, "public", "data", "leaderboard", entryObj.id);
-          await firestoreApi.setDoc(ref, entryObj, { merge: true });
-        } catch (err) {
-          console.warn("Cloud leaderboard save skipped:", err.message);
-        }
+      if (db && cloudUser) {
+        const ref = doc(db, "artifacts", appId, "public", "data", "leaderboard", entryObj.id);
+        await setDoc(ref, entryObj, { merge: true });
+      } else {
+        const idx = leaderboardList.findIndex((x) => x.id === entryObj.id);
+        if (idx >= 0) leaderboardList[idx] = entryObj;
+        else leaderboardList.push(entryObj);
+        renderLeaderboardView();
       }
     }
 
@@ -1510,12 +1524,8 @@
     window.deleteUserAccount = async function (userId) {
       delete usersMap[userId];
       localStorage.setItem("afaps_cached_users", JSON.stringify(usersMap));
-      if (db && cloudUser && firestoreApi) {
-        try {
-          await firestoreApi.deleteDoc(firestoreApi.doc(db, "artifacts", appId, "public", "data", "users", userId));
-        } catch (err) {
-          console.warn("Cloud delete skipped:", err.message);
-        }
+      if (db && cloudUser) {
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "users", userId));
       }
       renderAdminUserList();
       showToast(`ลบบัญชี ${userId} เรียบร้อยแล้ว`, "info");
@@ -1638,6 +1648,7 @@
       const freshQuestions = shuffleArray(pool.filter((q) => !masteredSet.has(q.id)));
       const masteredQuestions = shuffleArray(pool.filter((q) => masteredSet.has(q.id)));
 
+      // Prioritize unmastered questions first, then fill from mastered if needed
       const combined = [...freshQuestions, ...masteredQuestions];
       const chosen = combined.slice(0, Math.min(requestedCount, combined.length));
 
@@ -1723,6 +1734,7 @@
         })
         .join("");
 
+      // Question Navigator
       const navGrid = document.getElementById("exam-nav-grid");
       navGrid.innerHTML = currentExam.questions
         .map((item, i) => {
@@ -1799,6 +1811,7 @@
       activeUser.topicStats = topicStats;
       await persistUserToCloud(activeUser);
 
+      // Update Leaderboard
       const existingEntry = leaderboardList.find((x) => x.id === activeUser.id) || {
         id: activeUser.id,
         name: activeUser.name,
@@ -1943,64 +1956,13 @@
       }
     }
 
-    // ---------- 10. LEADERBOARD VIEW ----------
-    window.toggleLeaderboardAdminMode = function () {
-      if (isLeaderboardAdminMode || isBankAdminUnlocked) {
-        isLeaderboardAdminMode = false;
-        renderLeaderboardView();
-        showToast("ปิดโหมดจัดการตารางอันดับเรียบร้อย", "info");
-        return;
-      }
-      const pin = prompt("กรอกรหัสผู้ดูแลระบบ (AFAPS45) เพื่อเปิดโหมดลบผู้เข้าสอบ:");
-      if (pin === null) return;
-      if (pin.trim() !== ADMIN_MASTER_PASS) {
-        showToast("รหัสผู้ดูแลระบบไม่ถูกต้อง", "error");
-        return;
-      }
-      isLeaderboardAdminMode = true;
-      renderLeaderboardView();
-      showToast("ปลดล็อกโหมดลบผู้เข้าสอบในตารางอันดับแล้ว", "success");
-    };
-
-    window.deleteLeaderboardEntry = async function (entryId, entryName) {
-      if (!isLeaderboardAdminMode && !isBankAdminUnlocked) {
-        showToast("กรุณาเปิดโหมดผู้ดูแลระบบก่อนลบข้อมูล", "error");
-        return;
-      }
-
-      if (!deletedLeaderboardIds.includes(entryId)) {
-        deletedLeaderboardIds.push(entryId);
-      }
-      localStorage.setItem("afaps_deleted_leaderboard_ids", JSON.stringify(deletedLeaderboardIds));
-      leaderboardList = leaderboardList.filter((item) => item.id !== entryId);
-      renderLeaderboardView();
-
-      if (db && cloudUser && firestoreApi) {
-        try {
-          await firestoreApi.deleteDoc(
-            firestoreApi.doc(db, "artifacts", appId, "public", "data", "leaderboard", entryId)
-          );
-        } catch (err) {
-          console.warn("Cloud leaderboard delete skipped:", err.message);
-        }
-      }
-      showToast(`ลบ "${entryName}" (${entryId}) ออกจากตารางอันดับแล้ว`, "success");
-    };
-
+    // ---------- 10. LEADERBOARD VIEW (CORPS FILTERABLE) ----------
     function renderLeaderboardView() {
       const tabsEl = document.getElementById("leaderboard-corps-tabs");
       const tbody = document.getElementById("leaderboard-table-body");
       const badge = document.getElementById("leaderboard-corps-badge");
       const heading = document.getElementById("leaderboard-main-heading");
-      const actionTh = document.getElementById("leaderboard-action-th");
-      const adminLabel = document.getElementById("leaderboard-admin-label");
       if (!tabsEl || !tbody) return;
-
-      const canManage = isLeaderboardAdminMode || isBankAdminUnlocked;
-      if (actionTh) actionTh.classList.toggle("hidden", !canManage);
-      if (adminLabel) {
-        adminLabel.textContent = canManage ? "เสร็จสิ้นการจัดการ (ซ่อนปุ่มลบ)" : "โหมดผู้ดูแล: ลบผู้เข้าสอบตัวอย่าง";
-      }
 
       tabsEl.innerHTML = CORPS_FILTERS.map((c) => {
         const active = leaderboardCorpsFilter === c.id;
@@ -2015,38 +1977,26 @@
 
       const filtered = leaderboardList
         .filter((row) => leaderboardCorpsFilter === "ทั้งหมด" || normalizeCorps(row.corps) === leaderboardCorpsFilter)
-        .map((row) => {
-          const t = row.topics || {};
-          const mech = t["กลศาสตร์"] || 0;
-          const wave = t["คลื่นและแสง"] || 0;
-          const elec = t["ไฟฟ้าและแม่เหล็ก"] || 0;
-          const fluid = t["ของไหลและความร้อน"] || 0;
-          const geo = t["ธรณีวิทยา"] || 0;
-          const computedTotal = mech + wave + elec + fluid + geo;
-          return {
-            ...row,
-            _scores: { mech, wave, elec, fluid, geo },
-            _computedTotal: computedTotal
-          };
-        })
-        .sort((a, b) => b._computedTotal - a._computedTotal);
+        .sort((a, b) => (b.total || 0) - (a.total || 0));
 
-      const maxMech = Math.max(0, ...filtered.map((r) => r._scores.mech));
-      const maxWave = Math.max(0, ...filtered.map((r) => r._scores.wave));
-      const maxElec = Math.max(0, ...filtered.map((r) => r._scores.elec));
-      const maxFluid = Math.max(0, ...filtered.map((r) => r._scores.fluid));
-      const maxGeo = Math.max(0, ...filtered.map((r) => r._scores.geo));
+      const maxMech = Math.max(0, ...filtered.map((r) => r.topics?.["กลศาสตร์"] || 0));
+      const maxWave = Math.max(0, ...filtered.map((r) => r.topics?.["คลื่นและแสง"] || 0));
+      const maxElec = Math.max(0, ...filtered.map((r) => r.topics?.["ไฟฟ้าและแม่เหล็ก"] || 0));
+      const maxGeo = Math.max(0, ...filtered.map((r) => r.topics?.["ธรณีวิทยา"] || 0));
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${canManage ? 11 : 10}" class="py-8 text-center text-slate-400 text-xs">ยังไม่มีข้อมูลคะแนนในเหล่าทัพนี้</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400 text-xs">ยังไม่มีข้อมูลคะแนนในเหล่าทัพนี้</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered
         .map((row, idx) => {
-          const { mech, wave, elec, fluid, geo } = row._scores;
+          const t = row.topics || {};
+          const mech = t["กลศาสตร์"] || 0;
+          const wave = t["คลื่นและแสง"] || 0;
+          const elec = t["ไฟฟ้าและแม่เหล็ก"] || 0;
+          const geo = t["ธรณีวิทยา"] || 0;
           const isMe = activeUser && row.id === activeUser.id;
-          const safeName = String(row.name || "").replace(/'/g, "\\'");
 
           return `
             <tr class="${isMe ? "bg-amber-50/70 font-semibold" : "hover:bg-slate-50"}">
@@ -2057,18 +2007,8 @@
               <td class="py-3 px-3 text-center ${mech > 0 && mech === maxMech ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${mech}</td>
               <td class="py-3 px-3 text-center ${wave > 0 && wave === maxWave ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${wave}</td>
               <td class="py-3 px-3 text-center ${elec > 0 && elec === maxElec ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${elec}</td>
-              <td class="py-3 px-3 text-center ${fluid > 0 && fluid === maxFluid ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${fluid}</td>
               <td class="py-3 px-3 text-center ${geo > 0 && geo === maxGeo ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${geo}</td>
-              <td class="py-3 px-3 text-center font-extrabold text-emerald-800 bg-emerald-50/60">${row._computedTotal}</td>
-              ${
-                canManage
-                  ? `<td class="py-3 px-3 text-center no-print">
-                      <button onclick="deleteLeaderboardEntry('${row.id}', '${safeName}')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-2.5 py-1 rounded-lg text-xs font-bold transition" title="ลบผู้เข้าสอบรายนี้">
-                        <i class="fa-solid fa-trash-can"></i>
-                      </button>
-                    </td>`
-                  : ""
-              }
+              <td class="py-3 px-3 text-center font-extrabold text-emerald-800 bg-emerald-50/60">${row.total || 0}</td>
             </tr>`;
         })
         .join("");
@@ -2105,29 +2045,6 @@
       badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800";
       badge.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>ล็อกสิทธิ์ผู้ดูแล`;
       renderBankView();
-    };
-
-    window.syncSeedQuestionsToCloud = async function () {
-      if (!isBankAdminUnlocked) {
-        showToast("กรุณาปลดล็อกสิทธิ์ผู้ดูแลระบบก่อน", "error");
-        return;
-      }
-      if (!db || !cloudUser || !firestoreApi) {
-        showToast("ยังไม่ได้เชื่อมต่อ Firestore Cloud กรุณาเปิด Anonymous Auth และ Rules ใน Firebase Console", "warning");
-        return;
-      }
-      try {
-        const batch = firestoreApi.writeBatch(db);
-        INITIAL_QUESTIONS.forEach((qObj) => {
-          const ref = firestoreApi.doc(db, "artifacts", appId, "public", "data", "questions", qObj.id);
-          batch.set(ref, { ...qObj, corps: normalizeCorps(qObj.corps) });
-        });
-        await batch.commit();
-        showToast("ซิงค์ข้อสอบตั้งต้น 10 ข้อขึ้น Firestore Cloud สำเร็จแล้ว!", "success");
-      } catch (err) {
-        console.error("Seed sync error:", err);
-        showToast("ซิงค์ไม่สำเร็จ: กรุณาตรวจสอบ Firestore Rules ใน Firebase Console", "error");
-      }
     };
 
     window.loadJsonFileToTextarea = function (event) {
@@ -2221,28 +2138,27 @@
       }
 
       try {
-        if (db && cloudUser && firestoreApi) {
+        if (db && cloudUser) {
+          // Upload in batches of 400 to respect Firestore writeBatch limits
           for (let i = 0; i < toUpload.length; i += 400) {
-            const batch = firestoreApi.writeBatch(db);
+            const batch = writeBatch(db);
             const chunk = toUpload.slice(i, i + 400);
             chunk.forEach((qObj) => {
-              const ref = firestoreApi.doc(db, "artifacts", appId, "public", "data", "questions", qObj.id);
+              const ref = doc(db, "artifacts", appId, "public", "data", "questions", qObj.id);
               batch.set(ref, qObj);
             });
             await batch.commit();
           }
+        } else {
+          allQuestions = [...allQuestions, ...toUpload];
+          localStorage.setItem("afaps_cached_questions", JSON.stringify(allQuestions));
+          refreshAllViews();
         }
-        allQuestions = [...allQuestions, ...toUpload];
-        localStorage.setItem("afaps_cached_questions", JSON.stringify(allQuestions));
-        refreshAllViews();
         document.getElementById("json-import-textarea").value = "";
-        showToast(`เพิ่มข้อสอบใหม่สำเร็จ ${addedCount} ข้อ (ข้ามข้อซ้ำ ${skippedCount} ข้อ)`, "success");
+        showToast(`อัปโหลดข้อสอบใหม่ขึ้นออนไลน์สำเร็จ ${addedCount} ข้อ (ข้ามข้อซ้ำ ${skippedCount} ข้อ)`, "success");
       } catch (err) {
         console.error("Batch upload error:", err);
-        allQuestions = [...allQuestions, ...toUpload];
-        localStorage.setItem("afaps_cached_questions", JSON.stringify(allQuestions));
-        refreshAllViews();
-        showToast(`บันทึกข้อสอบในเครื่องแล้ว ${addedCount} ข้อ (ยังไม่ได้เปิดสิทธิ์เขียน Firestore Cloud)`, "warning");
+        showToast("เกิดข้อผิดพลาดขณะอัปโหลดขึ้นฐานข้อมูล กรุณาลองใหม่", "error");
       }
     };
 
@@ -2341,18 +2257,12 @@
       window.print();
     };
 
-    // ---------- 12. BOOTSTRAP ON LOAD (INSTANT RENDER, ZERO BLOCKING) ----------
-    function bootstrapApp() {
+    // ---------- 12. BOOTSTRAP ON LOAD ----------
+    window.addEventListener("DOMContentLoaded", () => {
       loadHeaderSettings();
       loadLocalFallbackData();
       initCloudSync();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bootstrapApp);
-    } else {
-      bootstrapApp();
-    }
+    });
   </script>
 </body>
 </html>
