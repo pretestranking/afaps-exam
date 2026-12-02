@@ -484,6 +484,10 @@
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 no-print">
             <span class="text-xs font-bold text-slate-500 mr-1"><i class="fa-solid fa-medal text-amber-500 mr-1"></i>แยกประกาศผลตามเหล่า:</span>
             <div id="leaderboard-corps-tabs" class="flex flex-wrap gap-1.5"></div>
+            <button id="btn-leaderboard-admin-toggle" onclick="toggleLeaderboardAdminMode()" class="ml-auto bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-user-shield text-amber-600"></i>
+              <span id="leaderboard-admin-label">โหมดผู้ดูแล: ลบผู้เข้าสอบตัวอย่าง</span>
+            </button>
           </div>
         </div>
 
@@ -502,6 +506,7 @@
                   <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1"></span>ของไหลฯ</th>
                   <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-purple-500 mr-1"></span>ธรณีฯ</th>
                   <th class="py-3.5 px-3 text-center font-bold text-emerald-800">รวม</th>
+                  <th id="leaderboard-action-th" class="hidden py-3.5 px-3 text-center font-bold text-rose-700 no-print">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="leaderboard-table-body" class="divide-y divide-slate-100"></tbody>
@@ -968,6 +973,8 @@
     let allQuestions = [...INITIAL_QUESTIONS];
     let usersMap = {};
     let leaderboardList = [...SEED_LEADERBOARD];
+    let deletedLeaderboardIds = [];
+    let isLeaderboardAdminMode = false;
     let activeUser = null;
 
     let selectedCorps = "ทั้งหมด";
@@ -1207,10 +1214,14 @@
         const lCol = fsMod.collection(db, "artifacts", appId, "public", "data", "leaderboard");
         fsMod.onSnapshot(lCol, (snapshot) => {
           const map = new Map();
-          SEED_LEADERBOARD.forEach((item) => map.set(item.id, item));
+          SEED_LEADERBOARD.forEach((item) => {
+            if (!deletedLeaderboardIds.includes(item.id)) {
+              map.set(item.id, item);
+            }
+          });
           snapshot.forEach((docSnap) => {
             const entry = docSnap.data();
-            if (entry && entry.id) {
+            if (entry && entry.id && !deletedLeaderboardIds.includes(entry.id)) {
               map.set(entry.id, entry);
             }
           });
@@ -1233,6 +1244,11 @@
         const cachedQ = JSON.parse(localStorage.getItem("afaps_cached_questions") || "null");
         if (Array.isArray(cachedQ) && cachedQ.length > 0) {
           allQuestions = cachedQ;
+        }
+        const savedDeletedIds = JSON.parse(localStorage.getItem("afaps_deleted_leaderboard_ids") || "[]");
+        if (Array.isArray(savedDeletedIds)) {
+          deletedLeaderboardIds = savedDeletedIds;
+          leaderboardList = SEED_LEADERBOARD.filter((item) => !deletedLeaderboardIds.includes(item.id));
         }
         const savedSessionId = localStorage.getItem("afaps_active_user_id");
         if (savedSessionId && usersMap[savedSessionId]) {
@@ -1259,6 +1275,9 @@
     }
 
     async function persistLeaderboardEntry(entryObj) {
+      deletedLeaderboardIds = deletedLeaderboardIds.filter((id) => id !== entryObj.id);
+      localStorage.setItem("afaps_deleted_leaderboard_ids", JSON.stringify(deletedLeaderboardIds));
+
       const idx = leaderboardList.findIndex((x) => x.id === entryObj.id);
       if (idx >= 0) leaderboardList[idx] = entryObj;
       else leaderboardList.push(entryObj);
@@ -1925,12 +1944,63 @@
     }
 
     // ---------- 10. LEADERBOARD VIEW ----------
+    window.toggleLeaderboardAdminMode = function () {
+      if (isLeaderboardAdminMode || isBankAdminUnlocked) {
+        isLeaderboardAdminMode = false;
+        renderLeaderboardView();
+        showToast("ปิดโหมดจัดการตารางอันดับเรียบร้อย", "info");
+        return;
+      }
+      const pin = prompt("กรอกรหัสผู้ดูแลระบบ (AFAPS45) เพื่อเปิดโหมดลบผู้เข้าสอบ:");
+      if (pin === null) return;
+      if (pin.trim() !== ADMIN_MASTER_PASS) {
+        showToast("รหัสผู้ดูแลระบบไม่ถูกต้อง", "error");
+        return;
+      }
+      isLeaderboardAdminMode = true;
+      renderLeaderboardView();
+      showToast("ปลดล็อกโหมดลบผู้เข้าสอบในตารางอันดับแล้ว", "success");
+    };
+
+    window.deleteLeaderboardEntry = async function (entryId, entryName) {
+      if (!isLeaderboardAdminMode && !isBankAdminUnlocked) {
+        showToast("กรุณาเปิดโหมดผู้ดูแลระบบก่อนลบข้อมูล", "error");
+        return;
+      }
+
+      if (!deletedLeaderboardIds.includes(entryId)) {
+        deletedLeaderboardIds.push(entryId);
+      }
+      localStorage.setItem("afaps_deleted_leaderboard_ids", JSON.stringify(deletedLeaderboardIds));
+      leaderboardList = leaderboardList.filter((item) => item.id !== entryId);
+      renderLeaderboardView();
+
+      if (db && cloudUser && firestoreApi) {
+        try {
+          await firestoreApi.deleteDoc(
+            firestoreApi.doc(db, "artifacts", appId, "public", "data", "leaderboard", entryId)
+          );
+        } catch (err) {
+          console.warn("Cloud leaderboard delete skipped:", err.message);
+        }
+      }
+      showToast(`ลบ "${entryName}" (${entryId}) ออกจากตารางอันดับแล้ว`, "success");
+    };
+
     function renderLeaderboardView() {
       const tabsEl = document.getElementById("leaderboard-corps-tabs");
       const tbody = document.getElementById("leaderboard-table-body");
       const badge = document.getElementById("leaderboard-corps-badge");
       const heading = document.getElementById("leaderboard-main-heading");
+      const actionTh = document.getElementById("leaderboard-action-th");
+      const adminLabel = document.getElementById("leaderboard-admin-label");
       if (!tabsEl || !tbody) return;
+
+      const canManage = isLeaderboardAdminMode || isBankAdminUnlocked;
+      if (actionTh) actionTh.classList.toggle("hidden", !canManage);
+      if (adminLabel) {
+        adminLabel.textContent = canManage ? "เสร็จสิ้นการจัดการ (ซ่อนปุ่มลบ)" : "โหมดผู้ดูแล: ลบผู้เข้าสอบตัวอย่าง";
+      }
 
       tabsEl.innerHTML = CORPS_FILTERS.map((c) => {
         const active = leaderboardCorpsFilter === c.id;
@@ -1968,7 +2038,7 @@
       const maxGeo = Math.max(0, ...filtered.map((r) => r._scores.geo));
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400 text-xs">ยังไม่มีข้อมูลคะแนนในเหล่าทัพนี้</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${canManage ? 11 : 10}" class="py-8 text-center text-slate-400 text-xs">ยังไม่มีข้อมูลคะแนนในเหล่าทัพนี้</td></tr>`;
         return;
       }
 
@@ -1976,6 +2046,7 @@
         .map((row, idx) => {
           const { mech, wave, elec, fluid, geo } = row._scores;
           const isMe = activeUser && row.id === activeUser.id;
+          const safeName = String(row.name || "").replace(/'/g, "\\'");
 
           return `
             <tr class="${isMe ? "bg-amber-50/70 font-semibold" : "hover:bg-slate-50"}">
@@ -1989,6 +2060,15 @@
               <td class="py-3 px-3 text-center ${fluid > 0 && fluid === maxFluid ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${fluid}</td>
               <td class="py-3 px-3 text-center ${geo > 0 && geo === maxGeo ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${geo}</td>
               <td class="py-3 px-3 text-center font-extrabold text-emerald-800 bg-emerald-50/60">${row._computedTotal}</td>
+              ${
+                canManage
+                  ? `<td class="py-3 px-3 text-center no-print">
+                      <button onclick="deleteLeaderboardEntry('${row.id}', '${safeName}')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 px-2.5 py-1 rounded-lg text-xs font-bold transition" title="ลบผู้เข้าสอบรายนี้">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </td>`
+                  : ""
+              }
             </tr>`;
         })
         .join("");
