@@ -499,6 +499,7 @@
                   <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-sky-500 mr-1"></span>กลศาสตร์</th>
                   <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1"></span>คลื่น/แสง</th>
                   <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1"></span>ไฟฟ้าฯ</th>
+                  <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1"></span>ของไหลฯ</th>
                   <th class="py-3.5 px-3 text-center font-bold"><span class="inline-block w-2 h-2 rounded-full bg-purple-500 mr-1"></span>ธรณีฯ</th>
                   <th class="py-3.5 px-3 text-center font-bold text-emerald-800">รวม</th>
                 </tr>
@@ -1944,25 +1945,36 @@
 
       const filtered = leaderboardList
         .filter((row) => leaderboardCorpsFilter === "ทั้งหมด" || normalizeCorps(row.corps) === leaderboardCorpsFilter)
-        .sort((a, b) => (b.total || 0) - (a.total || 0));
+        .map((row) => {
+          const t = row.topics || {};
+          const mech = t["กลศาสตร์"] || 0;
+          const wave = t["คลื่นและแสง"] || 0;
+          const elec = t["ไฟฟ้าและแม่เหล็ก"] || 0;
+          const fluid = t["ของไหลและความร้อน"] || 0;
+          const geo = t["ธรณีวิทยา"] || 0;
+          const computedTotal = mech + wave + elec + fluid + geo;
+          return {
+            ...row,
+            _scores: { mech, wave, elec, fluid, geo },
+            _computedTotal: computedTotal
+          };
+        })
+        .sort((a, b) => b._computedTotal - a._computedTotal);
 
-      const maxMech = Math.max(0, ...filtered.map((r) => r.topics?.["กลศาสตร์"] || 0));
-      const maxWave = Math.max(0, ...filtered.map((r) => r.topics?.["คลื่นและแสง"] || 0));
-      const maxElec = Math.max(0, ...filtered.map((r) => r.topics?.["ไฟฟ้าและแม่เหล็ก"] || 0));
-      const maxGeo = Math.max(0, ...filtered.map((r) => r.topics?.["ธรณีวิทยา"] || 0));
+      const maxMech = Math.max(0, ...filtered.map((r) => r._scores.mech));
+      const maxWave = Math.max(0, ...filtered.map((r) => r._scores.wave));
+      const maxElec = Math.max(0, ...filtered.map((r) => r._scores.elec));
+      const maxFluid = Math.max(0, ...filtered.map((r) => r._scores.fluid));
+      const maxGeo = Math.max(0, ...filtered.map((r) => r._scores.geo));
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400 text-xs">ยังไม่มีข้อมูลคะแนนในเหล่าทัพนี้</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400 text-xs">ยังไม่มีข้อมูลคะแนนในเหล่าทัพนี้</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered
         .map((row, idx) => {
-          const t = row.topics || {};
-          const mech = t["กลศาสตร์"] || 0;
-          const wave = t["คลื่นและแสง"] || 0;
-          const elec = t["ไฟฟ้าและแม่เหล็ก"] || 0;
-          const geo = t["ธรณีวิทยา"] || 0;
+          const { mech, wave, elec, fluid, geo } = row._scores;
           const isMe = activeUser && row.id === activeUser.id;
 
           return `
@@ -1974,8 +1986,9 @@
               <td class="py-3 px-3 text-center ${mech > 0 && mech === maxMech ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${mech}</td>
               <td class="py-3 px-3 text-center ${wave > 0 && wave === maxWave ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${wave}</td>
               <td class="py-3 px-3 text-center ${elec > 0 && elec === maxElec ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${elec}</td>
+              <td class="py-3 px-3 text-center ${fluid > 0 && fluid === maxFluid ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${fluid}</td>
               <td class="py-3 px-3 text-center ${geo > 0 && geo === maxGeo ? "bg-amber-100/80 font-extrabold text-amber-950" : ""}">${geo}</td>
-              <td class="py-3 px-3 text-center font-extrabold text-emerald-800 bg-emerald-50/60">${row.total || 0}</td>
+              <td class="py-3 px-3 text-center font-extrabold text-emerald-800 bg-emerald-50/60">${row._computedTotal}</td>
             </tr>`;
         })
         .join("");
