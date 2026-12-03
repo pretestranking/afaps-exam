@@ -2080,8 +2080,16 @@
       try {
         return JSON.parse(cleaned);
       } catch (_) {
-        const unescaped = cleaned.replace(/\\"/g, '"');
-        return JSON.parse(unescaped);
+        try {
+          const unescaped = cleaned.replace(/\\"/g, '"');
+          return JSON.parse(unescaped);
+        } catch (finalErr) {
+          // Fallback JS array/object literal evaluation for minor trailing commas or unescaped quotes
+          if (cleaned.startsWith("[") || cleaned.startsWith("{")) {
+            return (new Function("return (" + cleaned + ");"))();
+          }
+          throw finalErr;
+        }
       }
     }
 
