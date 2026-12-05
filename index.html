@@ -85,11 +85,11 @@
   <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 no-print"></div>
 
-  <!-- ==================== CLEAN LIGHT HEADER ==================== -->
+  <!-- ==================== CLEAN LIGHT HEADER & SYNCED BRANDING ==================== -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-xs no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
 
-      <!-- Left: Logo Frame + Editable Title & Attribution -->
+      <!-- Left: Logo Frame + Editable Title, Subtitle & Attribution -->
       <div class="flex items-center gap-4">
         <div class="shrink-0 flex flex-col items-center">
           <div id="logo-frame" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 border-2 border-navy-900/15 shadow-xs flex items-center justify-center overflow-hidden">
@@ -109,10 +109,10 @@
               <polygon points="50,26 56,42 73,42 59,52 64,68 50,58 36,68 41,52 27,42 44,42" fill="url(#goldGrad)" />
               <path d="M34 22 Q50 14 66 22 L62 27 H38 Z" fill="#FFFFFF" />
             </svg>
-            <img id="custom-logo-img" src="" alt="โลโก้สถาบัน" class="hidden w-full h-full object-cover" />
+            <img id="custom-logo-img" src="" alt="โลโก้หรือแบรนเนอร์สถาบัน" class="hidden w-full h-full object-cover" />
           </div>
           <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
-          <button onclick="document.getElementById('logo-file-input').click()" class="mt-1.5 w-full bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white border border-slate-300 text-[11px] font-semibold py-0.5 px-2 rounded-lg transition flex items-center justify-center gap-1">
+          <button type="button" onclick="document.getElementById('logo-file-input').click()" class="mt-1.5 w-full bg-slate-100 hover:bg-navy-900 text-navy-900 hover:text-white border border-slate-300 text-[11px] font-semibold py-0.5 px-2 rounded-lg transition flex items-center justify-center gap-1">
             <i class="fa-solid fa-camera text-[10px]"></i>
             <span>เลือกภาพ</span>
           </button>
@@ -131,7 +131,7 @@
             <span id="header-bank-count" class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-full">
               คลังข้อสอบ 10 ข้อ
             </span>
-            <button onclick="toggleHeaderEditor()" title="แก้ไขหัวข้อและเครดิต" class="text-xs text-slate-400 hover:text-navy-900 transition px-1.5 py-0.5 rounded-lg hover:bg-slate-100">
+            <button type="button" onclick="toggleHeaderEditor()" title="แก้ไขหัวข้อและคำอธิบาย" class="text-xs text-slate-400 hover:text-navy-900 transition px-1.5 py-0.5 rounded-lg hover:bg-slate-100">
               <i class="fa-solid fa-pen-to-square"></i>
             </button>
           </div>
@@ -150,11 +150,11 @@
               <input id="edit-title-input" type="text" placeholder="ชื่อหัวข้อหลัก" class="sm:col-span-2 bg-white text-slate-900 text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:outline-none" />
               <input id="edit-attribution-input" type="text" placeholder="เครดิตผู้จัดทำ" class="bg-white text-slate-900 text-xs sm:text-sm px-3 py-1.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:outline-none" />
             </div>
-            <input id="edit-subtitle-input" type="text" placeholder="คำอธิบายรอง" class="w-full bg-white text-slate-700 text-xs px-3 py-1.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:outline-none" />
+            <input id="edit-subtitle-input" type="text" placeholder="ข้อความแนะนำ / รายละเอียดเว็บไซต์" class="w-full bg-white text-slate-700 text-xs px-3 py-1.5 rounded-lg border border-slate-300 focus:border-navy-900 focus:outline-none" />
             <div class="flex items-center gap-2">
-              <button onclick="saveHeaderEditor()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">บันทึก</button>
-              <button onclick="toggleHeaderEditor()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg">ยกเลิก</button>
-              <button id="btn-reset-logo" onclick="resetCustomLogo()" class="hidden ml-auto text-xs text-rose-600 font-semibold hover:underline">รีเซ็ตโลโก้เดิม</button>
+              <button type="button" onclick="saveHeaderEditor()" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg">บันทึกและซิงค์ทุกคน</button>
+              <button type="button" onclick="toggleHeaderEditor()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-lg">ยกเลิก</button>
+              <button type="button" id="btn-reset-logo" onclick="resetCustomLogo()" class="hidden ml-auto text-xs text-rose-600 font-semibold hover:underline">รีเซ็ตโลโก้เดิม</button>
             </div>
           </div>
         </div>
@@ -171,11 +171,11 @@
             <div id="active-user-display" class="font-bold text-navy-900 mt-1">ยังไม่ได้เข้าสู่ระบบ</div>
           </div>
         </div>
-        <button id="btn-header-login" onclick="openAuthModal('login')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btn-header-login" onclick="openAuthModal('login')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
           <i class="fa-solid fa-right-to-bracket text-amber-400"></i>
           <span>เข้าสู่ระบบ</span>
         </button>
-        <button id="btn-header-logout" onclick="handleLogout()" class="hidden bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btn-header-logout" onclick="handleLogout()" class="hidden bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
           <i class="fa-solid fa-right-from-bracket"></i>
           <span>ออกจากระบบ</span>
         </button>
@@ -185,19 +185,19 @@
     <!-- Clean Light Navigation Bar -->
     <div class="bg-slate-50/90 border-t border-slate-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1.5 py-2">
-        <button onclick="switchView('exam')" id="nav-exam" class="nav-btn bg-navy-900 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0 shadow-xs">
+        <button type="button" onclick="switchView('exam')" id="nav-exam" class="nav-btn bg-navy-900 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0 shadow-xs">
           <i class="fa-solid fa-pen-ruler text-amber-400"></i>
           <span>สนามสอบจำลอง</span>
         </button>
-        <button onclick="switchView('analytics')" id="nav-analytics" class="nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0">
+        <button type="button" onclick="switchView('analytics')" id="nav-analytics" class="nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0">
           <i class="fa-solid fa-chart-pie text-emerald-600"></i>
           <span>วิเคราะห์จุดอ่อน-จุดแข็ง</span>
         </button>
-        <button onclick="switchView('leaderboard')" id="nav-leaderboard" class="nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0">
+        <button type="button" onclick="switchView('leaderboard')" id="nav-leaderboard" class="nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0">
           <i class="fa-solid fa-trophy text-amber-500"></i>
           <span>ตารางอันดับคะแนน</span>
         </button>
-        <button onclick="switchView('bank')" id="nav-bank" class="nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0">
+        <button type="button" onclick="switchView('bank')" id="nav-bank" class="nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-4 py-2 rounded-xl transition flex items-center gap-2 shrink-0">
           <i class="fa-solid fa-database text-sky-600"></i>
           <span>คลังข้อสอบ & นำเข้า JSON</span>
         </button>
@@ -211,6 +211,11 @@
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Optional wide banner synced via Firestore site_branding -->
+    <div id="synced-banner-box" class="hidden mb-6 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs no-print">
+      <img id="synced-banner-img" src="" alt="แบรนเนอร์ประชาสัมพันธ์สถาบัน" class="w-full max-h-64 object-cover" />
+    </div>
 
     <!-- ==================== MANDATORY AUTH GATE ==================== -->
     <section id="auth-gate-screen" class="max-w-xl mx-auto my-4 sm:my-8 bg-white border-2 border-navy-900/15 rounded-3xl p-6 sm:p-10 shadow-md text-center space-y-6">
@@ -229,19 +234,19 @@
         </p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-        <button onclick="openAuthModal('login')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+        <button type="button" onclick="openAuthModal('login')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-right-to-bracket text-amber-400"></i>
           <span>เข้าสู่ระบบ (Login)</span>
         </button>
-        <button onclick="openAuthModal('register')" class="bg-amber-400 hover:bg-amber-500 text-navy-950 font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+        <button type="button" onclick="openAuthModal('register')" class="bg-amber-400 hover:bg-amber-500 text-navy-950 font-extrabold text-sm py-3.5 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-user-plus"></i>
           <span>ลงทะเบียนใหม่ (Register)</span>
         </button>
       </div>
       <div class="pt-3 border-t border-slate-100 flex items-center justify-center gap-4 text-xs text-slate-500">
-        <button onclick="openAuthModal('reset')" class="hover:text-navy-900 underline">ลืมรหัสผ่าน / รีเซ็ตรหัส</button>
+        <button type="button" onclick="openAuthModal('reset')" class="hover:text-navy-900 underline">ลืมรหัสผ่าน / รีเซ็ตรหัส</button>
         <span>•</span>
-        <button onclick="openAuthModal('admin')" class="hover:text-navy-900 underline">จัดการบัญชีนักเรียน (พี่แบต)</button>
+        <button type="button" onclick="openAuthModal('admin')" class="hover:text-navy-900 underline">จัดการบัญชีนักเรียน (พี่แบต)</button>
       </div>
     </section>
 
@@ -265,7 +270,7 @@
                 กำลังโหลดข้อมูลคลังข้อสอบ...
               </p>
             </div>
-            <button onclick="resetMasteredPoolForUser()" class="self-start md:self-center bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shrink-0">
+            <button type="button" onclick="resetMasteredPoolForUser()" class="self-start md:self-center bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shrink-0">
               <i class="fa-solid fa-rotate-left text-amber-600 mr-1.5"></i>รีเซ็ตประวัติข้อที่ผ่านแล้ว
             </button>
           </div>
@@ -304,7 +309,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <button onclick="launchExam(30, 50)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <button type="button" onclick="launchExam(30, 50)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
                 <div class="flex items-center justify-between mb-2">
                   <span class="bg-navy-900 group-hover:bg-amber-400 text-amber-400 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">สนามจริงเต็มรูปแบบ</span>
                   <i class="fa-solid fa-fire text-amber-500"></i>
@@ -313,7 +318,7 @@
                 <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">จำลองเวลาสอบจริงเต็มพิกัด</p>
               </button>
 
-              <button onclick="launchExam(20, 35)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <button type="button" onclick="launchExam(20, 35)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
                 <div class="flex items-center justify-between mb-2">
                   <span class="bg-sky-100 group-hover:bg-amber-400 text-sky-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">มาตรฐาน</span>
                   <i class="fa-solid fa-bolt text-sky-600 group-hover:text-amber-400"></i>
@@ -322,7 +327,7 @@
                 <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ฝึกบริหารเวลาและความแม่นยำ</p>
               </button>
 
-              <button onclick="launchExam(10, 20)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <button type="button" onclick="launchExam(10, 20)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
                 <div class="flex items-center justify-between mb-2">
                   <span class="bg-emerald-100 group-hover:bg-amber-400 text-emerald-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">เก็บจุดอ่อน</span>
                   <i class="fa-solid fa-crosshairs text-emerald-600 group-hover:text-amber-400"></i>
@@ -331,7 +336,7 @@
                 <p class="text-xs text-slate-500 group-hover:text-slate-300 mt-1 transition">ซ้อมรายบทแบบกระชับ</p>
               </button>
 
-              <button onclick="launchExam(5, 10)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
+              <button type="button" onclick="launchExam(5, 10)" class="group bg-slate-50 hover:bg-navy-900 border-2 border-slate-200 hover:border-navy-900 rounded-2xl p-4 text-left transition shadow-2xs">
                 <div class="flex items-center justify-between mb-2">
                   <span class="bg-amber-100 group-hover:bg-amber-400 text-amber-900 group-hover:text-navy-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full transition">ชุดทดลอง</span>
                   <i class="fa-solid fa-play text-amber-600 group-hover:text-amber-400"></i>
@@ -359,7 +364,7 @@
                 <i class="fa-regular fa-clock text-amber-700"></i>
                 <span id="exam-timer-text" class="font-mono font-bold text-lg sm:text-xl text-navy-900">20:00</span>
               </div>
-              <button onclick="finishAndGradeExam(false)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition">
+              <button type="button" onclick="finishAndGradeExam(false)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition">
                 <i class="fa-solid fa-paper-plane mr-1.5"></i>ส่งคำตอบ
               </button>
             </div>
@@ -391,10 +396,10 @@
             <div id="question-choices-box" class="space-y-3 mt-6"></div>
 
             <div class="flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
-              <button onclick="stepQuestion(-1)" id="btn-question-prev" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition disabled:opacity-40">
+              <button type="button" onclick="stepQuestion(-1)" id="btn-question-prev" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition disabled:opacity-40">
                 <i class="fa-solid fa-arrow-left mr-1.5"></i>ข้อก่อนหน้า
               </button>
-              <button onclick="stepQuestion(1)" id="btn-question-next" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-xs">
+              <button type="button" onclick="stepQuestion(1)" id="btn-question-next" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-xs">
                 ข้อถัดไป<i class="fa-solid fa-arrow-right ml-1.5 text-amber-400"></i>
               </button>
             </div>
@@ -422,13 +427,13 @@
             </div>
 
             <div class="flex flex-wrap gap-3 mt-5 no-print">
-              <button onclick="returnToExamLobby()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              <button type="button" onclick="returnToExamLobby()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
                 <i class="fa-solid fa-rotate-right text-amber-400 mr-1.5"></i>ทำข้อสอบชุดใหม่
               </button>
-              <button onclick="switchView('analytics')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              <button type="button" onclick="switchView('analytics')" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
                 <i class="fa-solid fa-chart-pie text-emerald-600 mr-1.5"></i>ดูกราฟวิเคราะห์จุดอ่อน
               </button>
-              <button onclick="window.print()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+              <button type="button" onclick="window.print()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
                 <i class="fa-solid fa-file-pdf text-amber-700 mr-1.5"></i>พิมพ์ / Export เฉลยเป็น PDF
               </button>
             </div>
@@ -453,7 +458,7 @@
               หัวข้อตรงกับตารางอันดับคะแนน (กลศาสตร์ • คลื่น/แสง • ไฟฟ้าฯ • ธรณีฯ) • คงไว้แม้มีการลบข้อสอบออกจากชุดสอบใหม่
             </p>
           </div>
-          <button onclick="window.print()" class="no-print self-start bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-2xs">
+          <button type="button" onclick="window.print()" class="no-print self-start bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-2xs">
             <i class="fa-solid fa-print text-amber-600 mr-1.5"></i>พิมพ์รายงานผล PDF
           </button>
         </div>
@@ -478,7 +483,7 @@
                 เรียงจากมากไปน้อย • ไฮไลต์สีทองสำหรับผู้ทำคะแนนสูงสุดในแต่ละหมวด
               </p>
             </div>
-            <button onclick="window.print()" class="no-print self-start bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
+            <button type="button" onclick="window.print()" class="no-print self-start bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
               <i class="fa-solid fa-file-pdf text-rose-600 mr-1.5"></i>Export ตารางอันดับ PDF
             </button>
           </div>
@@ -521,13 +526,13 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="exportCurrentBankAsJson()" class="bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
+            <button type="button" onclick="exportCurrentBankAsJson()" class="bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
               <i class="fa-solid fa-download text-sky-600 mr-1.5"></i>ดาวน์โหลดคลังข้อสอบ (.json)
             </button>
-            <button onclick="printFullBankSheet(true)" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
+            <button type="button" onclick="printFullBankSheet(true)" class="bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition shadow-2xs">
               <i class="fa-solid fa-print text-amber-400 mr-1.5"></i>พิมพ์ข้อสอบ + เฉลยที่ปลดล็อก (PDF)
             </button>
-            <button onclick="printFullBankSheet(false)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+            <button type="button" onclick="printFullBankSheet(false)" class="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
               <i class="fa-solid fa-file-lines text-amber-700 mr-1.5"></i>พิมพ์เฉพาะตัวข้อสอบ (PDF)
             </button>
           </div>
@@ -565,10 +570,10 @@
                 <label class="text-xs font-extrabold text-navy-900 uppercase tracking-wider">วางโค้ด JSON หรือเลือกไฟล์ .json</label>
                 <div class="flex items-center gap-2">
                   <input type="file" id="json-upload-input" accept=".json,application/json,text/plain" class="hidden" onchange="loadJsonFileToTextarea(event)" />
-                  <button onclick="document.getElementById('json-upload-input').click()" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                  <button type="button" onclick="document.getElementById('json-upload-input').click()" class="bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
                     <i class="fa-solid fa-folder-open mr-1 text-amber-600"></i>เลือกไฟล์ .json
                   </button>
-                  <button onclick="lockBankAdminImport()" class="text-[11px] text-slate-400 hover:text-rose-600 underline">ล็อกสิทธิ์</button>
+                  <button type="button" onclick="lockBankAdminImport()" class="text-[11px] text-slate-400 hover:text-rose-600 underline">ล็อกสิทธิ์</button>
                 </div>
               </div>
 
@@ -589,10 +594,10 @@
               <textarea id="json-import-textarea" rows="7" placeholder='วางโค้ด JSON ที่นี่ หรือกด "เลือกไฟล์ .json" (รองรับไฟล์ข้อสอบ 60 ข้อ และแก้แท็ก SVG/Escaped Quotes อัตโนมัติ)' class="w-full bg-slate-50 text-slate-800 font-mono text-xs p-4 rounded-xl border border-slate-300 focus:border-navy-900 focus:bg-white focus:outline-none"></textarea>
 
               <div class="flex flex-wrap gap-2.5">
-                <button onclick="processJsonImport()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-xs">
+                <button type="button" onclick="processJsonImport()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-xs">
                   <i class="fa-solid fa-cloud-arrow-up text-amber-400 mr-1.5"></i>อัปโหลดขึ้นออนไลน์ทันที
                 </button>
-                <button onclick="insertSampleJsonIntoBox()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+                <button type="button" onclick="insertSampleJsonIntoBox()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
                   วางตัวอย่าง JSON
                 </button>
               </div>
@@ -701,16 +706,16 @@
             <p id="auth-modal-subtitle" class="text-[11px] text-slate-500">ตรวจสอบรหัสและชื่อไม่ซ้ำซ้อน • ปกป้องด้วยรหัสผ่าน</p>
           </div>
         </div>
-        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-lg">
+        <button type="button" onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-lg">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl mt-4 text-xs font-bold">
-        <button id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-navy-900 text-white transition">เข้าสู่ระบบ</button>
-        <button id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ลงทะเบียน</button>
-        <button id="tab-auth-reset" onclick="switchAuthTab('reset')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ลืมรหัสผ่าน</button>
-        <button id="tab-auth-admin" onclick="switchAuthTab('admin')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ผู้ดูแลระบบ</button>
+        <button type="button" id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-navy-900 text-white transition">เข้าสู่ระบบ</button>
+        <button type="button" id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ลงทะเบียน</button>
+        <button type="button" id="tab-auth-reset" onclick="switchAuthTab('reset')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ลืมรหัสผ่าน</button>
+        <button type="button" id="tab-auth-admin" onclick="switchAuthTab('admin')" class="py-2 rounded-lg text-slate-600 hover:text-navy-900 transition">ผู้ดูแลระบบ</button>
       </div>
 
       <form id="form-auth-login" onsubmit="handleUserLogin(event)" class="space-y-3.5 mt-4">
@@ -972,7 +977,7 @@
       { id: "ธรณีวิทยา", label: "เฉพาะวิชาธรณีวิทยา", icon: "fa-earth-asia", badgeClass: "bg-emerald-100 text-emerald-800" }
     ];
 
-    // ตรงกับคอลัมน์รายวิชาในตารางอันดับคะแนนทั้ง 4 หมวด: กลศาสตร์ • คลื่น/แสง • ไฟฟ้าฯ • ธรณีฯ
+    // Aligned with the 4 columns in the leaderboard table: กลศาสตร์ • คลื่น/แสง • ไฟฟ้าฯ • ธรณีฯ
     const ANALYTICS_TOPICS = [
       { id: "กลศาสตร์", boardLabel: "กลศาสตร์", icon: "fa-rocket", color: "text-sky-600" },
       { id: "คลื่นและแสง", boardLabel: "คลื่น/แสง", icon: "fa-wave-square", color: "text-emerald-600" },
@@ -1013,6 +1018,14 @@
     let leaderboardList = [...SEED_LEADERBOARD];
     let activeUser = null;
     let pendingDeleteTask = null;
+
+    let brandingState = {
+      title: "คลังข้อสอบฟิสิกส์ & ธรณีวิทยา เตรียมทหาร / จปร.",
+      subtitle: "ระบบฝึกทำข้อสอบจับเวลาจริง • สุ่มไม่ซ้ำข้อที่ผ่านแล้ว • วิเคราะห์จุดอ่อน-จุดแข็งรายบท",
+      attribution: "พี่แบต นตท.45",
+      logoDataUrl: "",
+      bannerDataUrl: ""
+    };
 
     let selectedCorps = "ทั้งหมด";
     let selectedSubject = "ทั้งหมด";
@@ -1090,48 +1103,143 @@
       if (!pill) return;
       if (online) {
         pill.className = "ml-auto self-center inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0";
-        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>${customText || "ฐานข้อมูลออนไลน์พร้อมใช้งาน"}</span>`;
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>${customText || "ออนไลน์ซิงค์ทุกเครื่อง"}</span>`;
       } else {
         pill.className = "ml-auto self-center inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0";
         pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${customText || "โหมดออฟไลน์ชั่วคราว"}</span>`;
       }
     }
 
-    function rebuildMergedQuestions() {
-      const map = new Map();
-      INITIAL_QUESTIONS.forEach((q) => {
-        if (!deletedSeedIds.has(q.id) && !archivedQuestionsMap.has(q.id)) {
-          map.set(q.id, { ...q, corps: normalizeCorps(q.corps) });
+    // ==================== REAL-TIME BRANDING & BANNER SYNC ====================
+    function applyBrandingToDOM(data = {}) {
+      brandingState = {
+        ...brandingState,
+        title: typeof data.title === "string" && data.title.trim() ? data.title.trim() : brandingState.title,
+        subtitle: typeof data.subtitle === "string" && data.subtitle.trim() ? data.subtitle.trim() : brandingState.subtitle,
+        attribution: typeof data.attribution === "string" && data.attribution.trim() ? data.attribution.trim() : brandingState.attribution,
+        logoDataUrl: typeof data.logoDataUrl === "string" ? data.logoDataUrl : brandingState.logoDataUrl,
+        bannerDataUrl: typeof data.bannerDataUrl === "string" ? data.bannerDataUrl : brandingState.bannerDataUrl
+      };
+
+      const titleEl = document.getElementById("site-title-text");
+      const subEl = document.getElementById("site-subtitle-text");
+      const attrEl = document.getElementById("attribution-text");
+
+      if (titleEl) {
+        titleEl.textContent = brandingState.title;
+        document.title = `${brandingState.title} - ${brandingState.attribution}`;
+        localStorage.setItem("afaps_site_title", brandingState.title);
+      }
+      if (subEl) {
+        subEl.textContent = brandingState.subtitle;
+        localStorage.setItem("afaps_site_subtitle", brandingState.subtitle);
+      }
+      if (attrEl) {
+        attrEl.textContent = brandingState.attribution;
+        localStorage.setItem("afaps_site_attr", brandingState.attribution);
+      }
+
+      const logoImg = document.getElementById("custom-logo-img");
+      const defaultSvg = document.getElementById("default-logo-svg");
+      const resetBtn = document.getElementById("btn-reset-logo");
+
+      if (brandingState.logoDataUrl) {
+        if (logoImg) {
+          logoImg.src = brandingState.logoDataUrl;
+          logoImg.classList.remove("hidden");
         }
-      });
-      cloudQuestionsMap.forEach((q, id) => {
-        if (!deletedSeedIds.has(id) && !archivedQuestionsMap.has(id)) {
-          map.set(id, { ...q, corps: normalizeCorps(q.corps) });
+        if (defaultSvg) defaultSvg.classList.add("hidden");
+        if (resetBtn) resetBtn.classList.remove("hidden");
+        localStorage.setItem("afaps_custom_logo", brandingState.logoDataUrl);
+      } else {
+        if (logoImg) {
+          logoImg.src = "";
+          logoImg.classList.add("hidden");
         }
+        if (defaultSvg) defaultSvg.classList.remove("hidden");
+        if (resetBtn) resetBtn.classList.add("hidden");
+        localStorage.removeItem("afaps_custom_logo");
+      }
+
+      const bannerBox = document.getElementById("synced-banner-box");
+      const bannerImg = document.getElementById("synced-banner-img");
+      if (brandingState.bannerDataUrl) {
+        if (bannerImg) bannerImg.src = brandingState.bannerDataUrl;
+        if (bannerBox) bannerBox.classList.remove("hidden");
+        localStorage.setItem("afaps_custom_banner", brandingState.bannerDataUrl);
+      } else {
+        if (bannerImg) bannerImg.src = "";
+        if (bannerBox) bannerBox.classList.add("hidden");
+        localStorage.removeItem("afaps_custom_banner");
+      }
+    }
+
+    async function saveBrandingToFirestore(partialData) {
+      const nextState = {
+        ...brandingState,
+        ...partialData,
+        updatedAt: new Date().toISOString(),
+        updatedBy: activeUser ? activeUser.id : (cloudUser ? cloudUser.uid : "system")
+      };
+      applyBrandingToDOM(nextState);
+
+      if (!db || !cloudUser) {
+        showToast("บันทึกในเครื่องแล้ว (กำลังรอการเชื่อมต่อฐานข้อมูลออนไลน์)", "warning");
+        return;
+      }
+
+      try {
+        const brandingRef = doc(db, "artifacts", appId, "public", "data", "settings", "site_branding");
+        await setDoc(brandingRef, nextState, { merge: true });
+        showToast("บันทึกและซิงค์แบรนเนอร์/ข้อความไปยังทุกเครื่องแล้ว", "success");
+      } catch (err) {
+        console.error("Branding Firestore save error:", err);
+        showToast("บันทึกในเครื่องแล้ว แต่ซิงค์ขึ้นฐานข้อมูลไม่สำเร็จ", "error");
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 720, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("ไม่สามารถอ่านไฟล์รูปภาพได้"));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("ไฟล์รูปภาพไม่ถูกต้อง"));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              reject(new Error("ไม่สามารถสร้างบริบท Canvas ได้"));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+            let q = quality;
+            let out = canvas.toDataURL("image/jpeg", q);
+            while (out.length > 480000 && q > 0.45) {
+              q = Number((q - 0.1).toFixed(2));
+              out = canvas.toDataURL("image/jpeg", q);
+            }
+            resolve(out);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
       });
-      allQuestions = Array.from(map.values());
-      localStorage.setItem("afaps_cached_questions", JSON.stringify(allQuestions));
-      localStorage.setItem("afaps_archived_questions", JSON.stringify(Object.fromEntries(archivedQuestionsMap)));
-      refreshAllViews();
     }
 
     function loadHeaderSettings() {
       try {
-        const savedTitle = localStorage.getItem("afaps_site_title");
-        const savedSub = localStorage.getItem("afaps_site_subtitle");
-        const savedAttr = localStorage.getItem("afaps_site_attr");
-        const savedLogo = localStorage.getItem("afaps_custom_logo");
-
-        if (savedTitle) document.getElementById("site-title-text").textContent = savedTitle;
-        if (savedSub) document.getElementById("site-subtitle-text").textContent = savedSub;
-        if (savedAttr) document.getElementById("attribution-text").textContent = savedAttr;
-        if (savedLogo) {
-          document.getElementById("default-logo-svg").classList.add("hidden");
-          const img = document.getElementById("custom-logo-img");
-          img.src = savedLogo;
-          img.classList.remove("hidden");
-          document.getElementById("btn-reset-logo").classList.remove("hidden");
-        }
+        applyBrandingToDOM({
+          title: localStorage.getItem("afaps_site_title") || brandingState.title,
+          subtitle: localStorage.getItem("afaps_site_subtitle") || brandingState.subtitle,
+          attribution: localStorage.getItem("afaps_site_attr") || brandingState.attribution,
+          logoDataUrl: localStorage.getItem("afaps_custom_logo") || "",
+          bannerDataUrl: localStorage.getItem("afaps_custom_banner") || ""
+        });
       } catch (err) {
         console.error(err);
       }
@@ -1153,50 +1261,53 @@
       }
     };
 
-    window.saveHeaderEditor = function () {
+    window.saveHeaderEditor = async function () {
       const title = document.getElementById("edit-title-input").value.trim();
-      const sub = document.getElementById("edit-subtitle-input").value.trim();
-      const attr = document.getElementById("edit-attribution-input").value.trim();
-      if (title) {
-        document.getElementById("site-title-text").textContent = title;
-        localStorage.setItem("afaps_site_title", title);
-      }
-      if (sub) {
-        document.getElementById("site-subtitle-text").textContent = sub;
-        localStorage.setItem("afaps_site_subtitle", sub);
-      }
-      if (attr) {
-        document.getElementById("attribution-text").textContent = attr;
-        localStorage.setItem("afaps_site_attr", attr);
-      }
+      const subtitle = document.getElementById("edit-subtitle-input").value.trim();
+      const attribution = document.getElementById("edit-attribution-input").value.trim();
+      await saveBrandingToFirestore({
+        title: title || brandingState.title,
+        subtitle: subtitle || brandingState.subtitle,
+        attribution: attribution || brandingState.attribution
+      });
       window.toggleHeaderEditor();
-      showToast("บันทึกข้อมูลหัวข้อและเครดิตเรียบร้อย", "success");
     };
 
-    window.handleLogoUpload = function (event) {
+    window.handleLogoUpload = async function (event) {
       const file = event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        document.getElementById("default-logo-svg").classList.add("hidden");
-        const img = document.getElementById("custom-logo-img");
-        img.src = dataUrl;
-        img.classList.remove("hidden");
-        document.getElementById("btn-reset-logo").classList.remove("hidden");
-        localStorage.setItem("afaps_custom_logo", dataUrl);
-        showToast("อัปโหลดรูปโลโก้เรียบร้อยแล้ว", "success");
-      };
-      reader.readAsDataURL(file);
+      try {
+        const compressed = await compressImageFile(file, 720, 0.8);
+        await saveBrandingToFirestore({ logoDataUrl: compressed });
+      } catch (err) {
+        console.error("Logo upload error:", err);
+        showToast("ไม่สามารถประมวลผลรูปภาพได้ กรุณาเลือกรูปใหม่", "error");
+      } finally {
+        event.target.value = "";
+      }
     };
 
-    window.resetCustomLogo = function () {
-      localStorage.removeItem("afaps_custom_logo");
-      document.getElementById("custom-logo-img").classList.add("hidden");
-      document.getElementById("default-logo-svg").classList.remove("hidden");
-      document.getElementById("btn-reset-logo").classList.add("hidden");
-      showToast("คืนค่าโลโก้เริ่มต้นเรียบร้อย", "info");
+    window.resetCustomLogo = async function () {
+      await saveBrandingToFirestore({ logoDataUrl: "", bannerDataUrl: "" });
     };
+
+    function rebuildMergedQuestions() {
+      const map = new Map();
+      INITIAL_QUESTIONS.forEach((q) => {
+        if (!deletedSeedIds.has(q.id) && !archivedQuestionsMap.has(q.id)) {
+          map.set(q.id, { ...q, corps: normalizeCorps(q.corps) });
+        }
+      });
+      cloudQuestionsMap.forEach((q, id) => {
+        if (!deletedSeedIds.has(id) && !archivedQuestionsMap.has(id)) {
+          map.set(id, { ...q, corps: normalizeCorps(q.corps) });
+        }
+      });
+      allQuestions = Array.from(map.values());
+      localStorage.setItem("afaps_cached_questions", JSON.stringify(allQuestions));
+      localStorage.setItem("afaps_archived_questions", JSON.stringify(Object.fromEntries(archivedQuestionsMap)));
+      refreshAllViews();
+    }
 
     async function initCloudSync() {
       try {
@@ -1214,7 +1325,16 @@
           await signInAnonymously(auth);
         }
         cloudUser = auth.currentUser;
-        updateSyncPill(true, "ฐานข้อมูลออนไลน์พร้อมใช้งาน");
+        updateSyncPill(true, "ออนไลน์ซิงค์ทุกเครื่อง");
+
+        const brandingRef = doc(db, "artifacts", appId, "public", "data", "settings", "site_branding");
+        onSnapshot(brandingRef, (docSnap) => {
+          if (docSnap.exists()) {
+            applyBrandingToDOM(docSnap.data());
+          }
+        }, (err) => {
+          console.error("Branding snapshot error:", err);
+        });
 
         const archCol = collection(db, "artifacts", appId, "public", "data", "archived_questions");
         onSnapshot(archCol, (snapshot) => {
@@ -1578,7 +1698,7 @@
               <div class="font-bold text-navy-900">${escapeHtml(u.name)} <span class="font-mono text-amber-700">(${escapeHtml(u.id)})</span></div>
               <div class="text-slate-500 mt-0.5">รหัสผ่าน: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-800">${escapeHtml(u.password)}</code> • ผ่านแล้ว ${(u.masteredIds || []).length} ข้อ</div>
             </div>
-            <button onclick="deleteUserAccount('${escapeHtml(u.id)}')" class="text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg font-semibold transition" title="ลบบัญชี">
+            <button type="button" onclick="deleteUserAccount('${escapeHtml(u.id)}')" class="text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg font-semibold transition" title="ลบบัญชี">
               <i class="fa-solid fa-trash-can"></i>
             </button>
           </div>`
@@ -1638,7 +1758,7 @@
         const count = c.id === "ทั้งหมด" ? allQuestions.length : allQuestions.filter((q) => normalizeCorps(q.corps) === c.id).length;
         const active = selectedCorps === c.id;
         return `
-          <button onclick="selectExamCorps('${c.id}')" class="p-3 rounded-xl border-2 text-left transition ${
+          <button type="button" onclick="selectExamCorps('${c.id}')" class="p-3 rounded-xl border-2 text-left transition ${
           active ? "border-navy-900 bg-navy-900 text-white shadow-xs" : "border-slate-200 bg-slate-50 hover:border-navy-900/40 text-slate-800"
         }">
             <div class="text-xs font-extrabold">${c.label}</div>
@@ -1651,7 +1771,7 @@
         const count = s.id === "ทั้งหมด" ? filteredByCorps.length : filteredByCorps.filter((q) => q.subject === s.id).length;
         const active = selectedSubject === s.id;
         return `
-          <button onclick="selectExamSubject('${s.id}')" class="p-3.5 rounded-xl border-2 text-left transition flex items-center justify-between ${
+          <button type="button" onclick="selectExamSubject('${s.id}')" class="p-3.5 rounded-xl border-2 text-left transition flex items-center justify-between ${
           active ? "border-navy-900 bg-navy-900 text-white shadow-xs" : "border-slate-200 bg-slate-50 hover:border-navy-900/40 text-slate-800"
         }">
             <div class="flex items-center gap-2.5">
@@ -1783,7 +1903,7 @@
         .map((choiceText, idx) => {
           const isSelected = chosenIdx === idx;
           return `
-            <button onclick="selectChoiceForQuestion('${q.id}', ${idx})" class="w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 ${
+            <button type="button" onclick="selectChoiceForQuestion('${q.id}', ${idx})" class="w-full text-left p-4 rounded-xl border-2 transition flex items-center gap-3 ${
             isSelected
               ? "border-navy-900 bg-navy-900 text-white font-bold shadow-xs"
               : "border-slate-200 bg-slate-50 hover:bg-white hover:border-navy-900/40 text-slate-800"
@@ -1804,7 +1924,7 @@
           let cls = "bg-slate-100 text-slate-600 border-slate-200";
           if (answered) cls = "bg-emerald-100 text-emerald-900 border-emerald-400 font-bold";
           if (isCurrent) cls += " ring-2 ring-navy-900";
-          return `<button onclick="jumpToQuestion(${i})" class="w-8 h-8 rounded-lg border text-xs transition ${cls}">${i + 1}</button>`;
+          return `<button type="button" onclick="jumpToQuestion(${i})" class="w-8 h-8 rounded-lg border text-xs transition ${cls}">${i + 1}</button>`;
         })
         .join("");
 
@@ -2048,7 +2168,7 @@
 
       tabsEl.innerHTML = CORPS_FILTERS.map((c) => {
         const active = leaderboardCorpsFilter === c.id;
-        return `<button onclick="setLeaderboardCorpsFilter('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+        return `<button type="button" onclick="setLeaderboardCorpsFilter('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
           active ? "bg-navy-900 text-amber-400 shadow-2xs" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
         }">${c.label}</button>`;
       }).join("");
@@ -2552,7 +2672,7 @@
 
       filterBar.innerHTML = CORPS_FILTERS.map((c) => {
         const active = bankCorpsFilter === c.id;
-        return `<button onclick="setBankCorpsFilter('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+        return `<button type="button" onclick="setBankCorpsFilter('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
           active ? "bg-navy-900 text-amber-400" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
         }">${c.label}</button>`;
       }).join("");
@@ -2573,7 +2693,7 @@
             const canViewSolution = adminCanManage || masteredSet.has(q.id);
             const choices = q.choices || q.options || [];
             const deleteButtonHtml = adminCanManage
-              ? `<button onclick="promptDeleteSingleQuestion('${escapeHtml(q.id)}')" class="no-print bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 text-xs font-bold px-2.5 py-1 rounded-lg transition flex items-center gap-1" title="ลบข้อสอบข้อนี้ออกจากชุดสอบใหม่">
+              ? `<button type="button" onclick="promptDeleteSingleQuestion('${escapeHtml(q.id)}')" class="no-print bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 text-xs font-bold px-2.5 py-1 rounded-lg transition flex items-center gap-1" title="ลบข้อสอบข้อนี้ออกจากชุดสอบใหม่">
                   <i class="fa-solid fa-trash-can"></i>
                   <span>ลบข้อนี้</span>
                 </button>`
@@ -2605,7 +2725,7 @@
                       </div>`
                     : `<div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2 no-print">
                         <span><i class="fa-solid fa-lock text-amber-600 mr-1.5"></i><strong>ล็อกเฉลย:</strong> ต้องเข้าทำข้อสอบข้อนี้ให้ผ่านในสนามสอบจำลองก่อนจึงจะเปิดดูเฉลยได้</span>
-                        <button onclick="switchView('exam')" class="bg-navy-900 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">ไปสนามสอบ</button>
+                        <button type="button" onclick="switchView('exam')" class="bg-navy-900 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">ไปสนามสอบ</button>
                       </div>`
                 }
               </div>`;
@@ -2632,7 +2752,7 @@
                 </div>
                 ${
                   adminCanManage
-                    ? `<button onclick="restoreArchivedQuestion('${escapeHtml(q.id)}')" class="bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 font-bold px-3 py-1.5 rounded-lg transition shrink-0">
+                    ? `<button type="button" onclick="restoreArchivedQuestion('${escapeHtml(q.id)}')" class="bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 font-bold px-3 py-1.5 rounded-lg transition shrink-0">
                         <i class="fa-solid fa-rotate-left mr-1"></i>กู้คืนเข้าคลัง
                       </button>`
                     : ""
