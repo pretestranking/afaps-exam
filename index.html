@@ -77,7 +77,7 @@
               คลังข้อสอบฟิสิกส์ & ธรณีวิทยา เตรียมทหาร / จปร.
             </h1>
             <p id="site-subtitle-text" class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              ระบบฝึกทำข้อสอบจับเวลาจริง • สุ่มไม่ซ้ำข้อที่ผ่านแล้ว • วิเคราะห์จุดอ่อน-จุดแข็งรายบท
+              ระบบฝึกทำข้อสอบจับเวลาจริง • สุ่มไม่ซ้ำข้อที่ผ่านแล้ว • วิเคราะห์จุดอ่อน-จุดแข็งรายหัวข้อ
             </p>
           </div>
 
@@ -109,7 +109,7 @@
         </div>
       </div>
 
-      <!-- User Profile Status -->
+      <!-- User Profile Status & Log in / Log out -->
       <div class="flex items-center justify-between lg:justify-end gap-2.5 border-t lg:border-t-0 border-slate-100 pt-3 lg:pt-0">
         <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl">
           <div class="w-9 h-9 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center font-bold text-sm shadow-xs">
@@ -117,16 +117,16 @@
           </div>
           <div class="text-xs">
             <div class="text-slate-400 leading-none">สถานะผู้เข้าสอบ</div>
-            <div id="active-user-display" class="font-bold text-navy-900 mt-1">ยังไม่ได้เข้าสู่ระบบ</div>
+            <div id="active-user-display" class="font-bold text-rose-600 mt-1">ยังไม่ได้เข้าสู่ระบบ</div>
           </div>
         </div>
-        <button id="btn-header-login" onclick="openAuthModal('login')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
+        <button id="btn-header-login" type="button" onclick="openAuthModal('login')" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
           <i class="fa-solid fa-right-to-bracket text-amber-400"></i>
-          <span>เข้าสู่ระบบ</span>
+          <span>Log in</span>
         </button>
-        <button id="btn-header-logout" onclick="handleLogout()" class="hidden bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
+        <button id="btn-header-logout" type="button" onclick="handleLogout()" class="hidden bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0">
           <i class="fa-solid fa-right-from-bracket"></i>
-          <span>ออกจากระบบ</span>
+          <span>Log out</span>
         </button>
       </div>
     </div>
@@ -168,12 +168,23 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
             <h2 class="text-lg font-extrabold text-navy-900">ตั้งค่าสนามสอบจำลอง (Mock Exam)</h2>
-            <p class="text-xs text-slate-500">เลือกเหล่าทัพ หมวดวิชา และจำนวนข้อ ระบบจะคัดข้อสอบที่ยังไม่เคยทำผ่านมาก่อน</p>
+            <p class="text-xs text-slate-500">เลือกเหล่าทัพ หัวข้อฟิสิกส์ และจำนวนข้อ ระบบจะคัดข้อสอบที่ยังไม่เคยทำผ่านมาก่อน</p>
           </div>
           <div class="text-xs bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-xl font-semibold">
             <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
             ทำผ่านแล้ว <span id="setup-mastered-count" class="font-extrabold">0</span> / <span id="setup-total-count" class="font-extrabold">10</span> ข้อ
           </div>
+        </div>
+
+        <!-- Login Required Notice when not logged in -->
+        <div id="exam-login-required-banner" class="bg-rose-50 border border-rose-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-rose-900">
+            <i class="fa-solid fa-lock text-rose-600 text-base shrink-0"></i>
+            <span><strong>ต้องเข้าสู่ระบบก่อนสอบ:</strong> ผู้ที่ยังไม่ Log in จะไม่สามารถเริ่มทำข้อสอบได้ กรุณาเข้าสู่ระบบก่อนครับ</span>
+          </div>
+          <button type="button" onclick="openAuthModal('login')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 transition">
+            Log in เพื่อเข้าสอบ
+          </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -188,13 +199,31 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">2. เลือกหมวดวิชา</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">2. เลือกหัวข้อวิชา</label>
             <select id="exam-topic-select" onchange="updateAvailableExamCount()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navy-900 focus:outline-none focus:border-navy-900">
-              <option value="ALL">ทุกหมวดวิชา (ฟิสิกส์ & ธรณีวิทยา)</option>
-              <option value="กลศาสตร์">กลศาสตร์</option>
-              <option value="คลื่น/แสง">คลื่น / เสียง / แสง</option>
-              <option value="ไฟฟ้าฯ">ไฟฟ้า & แม่เหล็ก</option>
-              <option value="ธรณีฯ">สสาร ความร้อน & ธรณีวิทยา</option>
+              <option value="ALL">ทุกหัวข้อ (รวมทั้งหมด)</option>
+              <optgroup label="1. กลุ่มกลศาสตร์">
+                <option value="การวัดและเวกเตอร์">การวัดและเวกเตอร์</option>
+                <option value="การเคลื่อนที่แนวตรง">การเคลื่อนที่แนวตรง</option>
+                <option value="แรงและกฎการเคลื่อนที่ของนิวตัน">แรงและกฎการเคลื่อนที่ของนิวตัน</option>
+                <option value="สมดุลกล">สมดุลกล</option>
+                <option value="งานและพลังงาน">งานและพลังงาน</option>
+                <option value="โมเมนตัมและการชน">โมเมนตัมและการชน</option>
+                <option value="การเคลื่อนที่แนวโค้ง">การเคลื่อนที่แนวโค้ง (โพรเจกไทล์/วงกลม/SHM)</option>
+                <option value="การเคลื่อนที่แบบหมุน">การเคลื่อนที่แบบหมุน</option>
+              </optgroup>
+              <optgroup label="2. กลุ่มคลื่น เสียง และแสง">
+                <option value="คลื่นกล">คลื่นกล</option>
+                <option value="เสียง">เสียง</option>
+                <option value="แสง">แสง</option>
+              </optgroup>
+              <optgroup label="3. กลุ่มไฟฟ้า ความร้อน และสสาร">
+                <option value="ไฟฟ้า">ไฟฟ้า (ไฟฟ้าสถิต/กระแสตรง/แม่เหล็กไฟฟ้า)</option>
+                <option value="ความร้อนและของไหล">ความร้อนและของไหล</option>
+              </optgroup>
+              <optgroup label="4. ธรณีวิทยา">
+                <option value="ธรณีฯ">ธรณีฯ</option>
+              </optgroup>
             </select>
           </div>
           <div>
@@ -218,7 +247,7 @@
           </div>
           <div class="flex items-center gap-2.5">
             <button onclick="resetUserMastered()" class="text-xs text-slate-500 hover:text-rose-600 underline px-2 py-1">ล้างประวัติข้อที่ทำผ่านแล้ว</button>
-            <button onclick="startMockExam()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition flex items-center gap-2">
+            <button id="btn-start-exam" onclick="startMockExam()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition flex items-center gap-2">
               <i class="fa-solid fa-play text-amber-400"></i>
               <span>เริ่มทำข้อสอบจับเวลา</span>
             </button>
@@ -231,7 +260,7 @@
         <div class="bg-navy-900 text-white rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div class="flex items-center gap-3">
             <span id="exam-progress-badge" class="bg-amber-400 text-navy-950 font-extrabold text-xs px-3 py-1 rounded-full">ข้อที่ 1 / 10</span>
-            <span id="exam-current-meta" class="text-xs text-slate-300">ทบ. • กลศาสตร์</span>
+            <span id="exam-current-meta" class="text-xs text-slate-300">ทบ. • แรงและกฎการเคลื่อนที่ของนิวตัน</span>
           </div>
           <div class="flex items-center gap-4">
             <div class="flex items-center gap-2 bg-navy-800 border border-slate-700 px-3.5 py-1.5 rounded-xl">
@@ -304,22 +333,22 @@
       </div>
     </section>
 
-    <!-- VIEW 2: ANALYTICS (4-TOPIC ALIGNED) -->
+    <!-- VIEW 2: ANALYTICS (DETAILED TOPIC BREAKDOWN) -->
     <section id="view-analytics" class="hidden space-y-6">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
-            <h2 class="text-lg font-extrabold text-navy-900">วิเคราะห์จุดอ่อน-จุดแข็งรายหมวดวิชา</h2>
-            <p class="text-xs text-slate-500">จัดกลุ่ม 4 หมวดหลักตรงกับตารางอันดับคะแนน (กลศาสตร์, คลื่น/แสง, ไฟฟ้าฯ, ธรณีฯ)</p>
+            <h2 class="text-lg font-extrabold text-navy-900">วิเคราะห์จุดอ่อน-จุดแข็งรายหัวข้อละเอียด</h2>
+            <p class="text-xs text-slate-500">แยกตามกลุ่มใหญ่และหัวข้อย่อยทั้ง 13 หัวข้อฟิสิกส์ + ธรณีฯ เพื่อชี้จุดที่ต้องเร่งเก็บคะแนน</p>
           </div>
           <span id="analytics-user-tag" class="text-xs font-bold bg-slate-100 text-navy-900 px-3 py-1.5 rounded-xl border border-slate-200">
-            ผู้เข้าสอบ: ทั่วไป
+            ผู้เข้าสอบ: ยังไม่ได้เข้าสู่ระบบ
           </span>
         </div>
 
-        <div id="analytics-topic-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
         <div id="analytics-advice-box" class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-950"></div>
+
+        <div id="analytics-topic-groups" class="space-y-6"></div>
       </div>
     </section>
 
@@ -329,7 +358,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
             <h2 class="text-lg font-extrabold text-navy-900">ตารางอันดับคะแนนผู้เข้าสอบ (Top Ranking)</h2>
-            <p class="text-xs text-slate-500">ไฮไลต์สีทองสำหรับผู้ทำคะแนนสูงสุดในแต่ละหมวดวิชา (ซิงค์เรียลไทม์)</p>
+            <p class="text-xs text-slate-500">ไฮไลต์สีทองสำหรับผู้ทำคะแนนสูงสุดในแต่ละกลุ่มวิชา (ซิงค์เรียลไทม์)</p>
           </div>
           <div id="leaderboard-corps-filter" class="flex flex-wrap gap-1.5"></div>
         </div>
@@ -341,9 +370,9 @@
                 <th class="py-3 px-3 rounded-tl-xl">อันดับ</th>
                 <th class="py-3 px-3">ชื่อผู้เข้าสอบ</th>
                 <th class="py-3 px-3">เหล่า</th>
-                <th class="py-3 px-3 text-center">กลศาสตร์</th>
-                <th class="py-3 px-3 text-center">คลื่น/แสง</th>
-                <th class="py-3 px-3 text-center">ไฟฟ้าฯ</th>
+                <th class="py-3 px-3 text-center">กลุ่มกลศาสตร์</th>
+                <th class="py-3 px-3 text-center">กลุ่มคลื่น เสียง แสง</th>
+                <th class="py-3 px-3 text-center">กลุ่มไฟฟ้า ความร้อน สสาร</th>
                 <th class="py-3 px-3 text-center">ธรณีฯ</th>
                 <th class="py-3 px-3 text-right rounded-tr-xl">คะแนนรวม</th>
               </tr>
@@ -365,14 +394,14 @@
           <div>
             <h3 class="text-sm font-extrabold text-navy-900">ระบบสิทธิ์ผู้ดูแลคลังข้อสอบ (Owner Lock)</h3>
             <p id="admin-status-desc" class="text-xs text-slate-500 mt-0.5">
-              นักเรียนสามารถดูคลังข้อสอบได้ ส่วนการนำเข้า JSON ลบข้อสอบ หรือแก้ไขแบรนเนอร์ สงวนสิทธิ์เฉพาะเจ้าของระบบ
+              กรอกรหัสผ่านผู้ดูแลในช่องด้านขวาเพื่อปลดล็อกการนำเข้า JSON ลบข้อสอบ หรือแก้ไขแบรนเนอร์
             </p>
           </div>
         </div>
 
-        <!-- Unlock Controls -->
+        <!-- Unlock Controls (Password input left blank for manual typing) -->
         <div id="admin-unlock-form" class="flex flex-wrap items-center gap-2">
-          <input id="admin-pin-input" type="password" placeholder="รหัสผู้ดูแล (AFAPS45)" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy-900" />
+          <input id="admin-pin-input" type="password" value="" placeholder="พิมพ์รหัสผ่านผู้ดูแล" autocomplete="new-password" class="bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-navy-900" />
           <button onclick="unlockAdminMode()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition">
             ปลดล็อกสิทธิ์ผู้ดูแล
           </button>
@@ -395,7 +424,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-extrabold text-navy-900 flex items-center gap-2">
               <i class="fa-solid fa-file-code text-sky-600"></i>
-              <span>นำเข้าข้อสอบชุดใหม่ด้วย JSON (รองรับ SVG อัตโนมัติ)</span>
+              <span>นำเข้าข้อสอบชุดใหม่ด้วย JSON (จัดหมวดหัวข้อละเอียดให้อัตโนมัติ)</span>
             </h3>
             <label class="cursor-pointer bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold px-3 py-1.5 rounded-xl transition">
               <i class="fa-solid fa-folder-open mr-1"></i>เลือกไฟล์ .json
@@ -427,7 +456,7 @@
             </div>
           </div>
 
-          <textarea id="json-import-textarea" rows="8" placeholder='วางโค้ด JSON ข้อสอบที่นี่ เช่น [{"id":"crma67_101","corps":"ทบ.","topic":"กลศาสตร์","question":"...","svg":"<svg ...>...</svg>","choices":["ก","ข","ค","ง"],"answer":0,"explanation":"..."}]' class="w-full font-mono text-xs bg-slate-900 text-emerald-300 p-3.5 rounded-xl border border-slate-700 focus:outline-none"></textarea>
+          <textarea id="json-import-textarea" rows="8" placeholder='วางโค้ด JSON ข้อสอบที่นี่ เช่น [{"id":"crma67_101","corps":"ทบ.","topic":"แรงและกฎการเคลื่อนที่ของนิวตัน","question":"...","svg":"<svg ...>...</svg>","choices":["ก","ข","ค","ง"],"answer":0,"explanation":"..."}]' class="w-full font-mono text-xs bg-slate-900 text-emerald-300 p-3.5 rounded-xl border border-slate-700 focus:outline-none"></textarea>
 
           <div class="flex flex-wrap gap-2.5">
             <button onclick="processJsonImport()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-xs">
@@ -451,12 +480,8 @@
           <div id="bank-breakdown-list" class="space-y-2.5"></div>
 
           <div class="pt-4 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
-            <p class="font-bold text-navy-900">โครงสร้างฟิลด์ JSON ที่รองรับ:</p>
-            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">id</code>: รหัสข้อสอบไม่ซ้ำกัน</p>
-            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">corps</code>: <code>"ทบ."</code>, <code>"ทร."</code>, <code>"ทอ."</code>, <code>"ตร."</code></p>
-            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">svg</code>: โค้ดแผนภาพ <code>&lt;svg&gt;...&lt;/svg&gt;</code> (ซ่อมเครื่องหมาย <code>"</code> ให้อัตโนมัติ)</p>
-            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">choices</code>: รองรับ 4–5 ตัวเลือก</p>
-            <p>• <code class="bg-slate-100 text-navy-900 px-1.5 py-0.5 rounded">answer</code>: ดัชนีคำตอบ (<code>0</code>=ข้อ 1, <code>1</code>=ข้อ 2 ...)</p>
+            <p class="font-bold text-navy-900">หัวข้อย่อยที่ระบบรองรับ:</p>
+            <p class="leading-relaxed">การวัดและเวกเตอร์ • การเคลื่อนที่แนวตรง • แรงและกฎการเคลื่อนที่ของนิวตัน • สมดุลกล • งานและพลังงาน • โมเมนตัมและการชน • การเคลื่อนที่แนวโค้ง • การเคลื่อนที่แบบหมุน • คลื่นกล • เสียง • แสง • ไฟฟ้า • ความร้อนและของไหล • ธรณีฯ</p>
           </div>
         </div>
       </div>
@@ -468,7 +493,7 @@
           <div id="bank-corps-filter-bar" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div class="flex items-center gap-2">
-          <input id="bank-search-input" type="text" oninput="renderBankView()" placeholder="ค้นหารหัส #id หรือคำในโจทย์..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-navy-900" />
+          <input id="bank-search-input" type="text" oninput="renderBankView()" placeholder="ค้นหารหัส #id หัวข้อ หรือคำในโจทย์..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-navy-900" />
           <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-300">
             <i class="fa-solid fa-print mr-1"></i>พิมพ์ PDF
           </button>
@@ -502,7 +527,7 @@
           </div>
           <div>
             <h3 class="text-base font-extrabold text-navy-900">ลงทะเบียน / เข้าสู่ระบบผู้เข้าสอบ</h3>
-            <p class="text-[11px] text-slate-500">บันทึกสถิติรายบุคคลและอันดับคะแนนออนไลน์</p>
+            <p class="text-[11px] text-slate-500">ต้องเข้าสู่ระบบก่อนจึงจะเข้าทำข้อสอบและบันทึกคะแนนได้</p>
           </div>
         </div>
         <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-lg px-1">
@@ -519,11 +544,11 @@
       <div id="form-auth-login" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัวผู้เข้าสอบ (Student ID)</label>
-          <input id="login-student-id" type="text" placeholder="เช่น 68001 หรือ AFAPS45" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+          <input id="login-student-id" type="text" value="" placeholder="เช่น 68001" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน / PIN</label>
-          <input id="login-password" type="password" placeholder="กรอกรหัสผ่าน" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+          <input id="login-password" type="password" value="" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
         </div>
         <button onclick="submitLogin()" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-2.5 rounded-xl transition">
           เข้าสู่ระบบสนามสอบ
@@ -534,11 +559,11 @@
       <div id="form-auth-register" class="hidden space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัว (ตั้งเองไม่ซ้ำ)</label>
-          <input id="reg-student-id" type="text" placeholder="เช่น 68105" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+          <input id="reg-student-id" type="text" value="" placeholder="เช่น 68105" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล หรือ นามเรียกขาน</label>
-          <input id="reg-fullname" type="text" placeholder="เช่น นตท.กิตติพงศ์ ใจกล้า" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+          <input id="reg-fullname" type="text" value="" placeholder="เช่น นตท.กิตติพงศ์ ใจกล้า" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
@@ -552,7 +577,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">ตั้งรหัสผ่าน</label>
-            <input id="reg-password" type="password" placeholder="อย่างน้อย 4 ตัว" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+            <input id="reg-password" type="password" value="" placeholder="อย่างน้อย 4 ตัว" autocomplete="new-password" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
           </div>
         </div>
         <button onclick="submitRegister()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-2.5 rounded-xl transition">
@@ -574,7 +599,6 @@
       getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot, writeBatch
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Embedded Project Firebase Config (afaps-exam-5cdd5) with Canvas Runtime Fallback
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyCB4_B4Dn50KAdmUQeCW3XPA0Mxh8jhEdQ",
       authDomain: "afaps-exam-5cdd5.firebaseapp.com",
@@ -592,14 +616,115 @@
     const ADMIN_MASTER_PASS = "AFAPS45";
 
     const CORPS_FILTERS = ["ALL", "ทบ.", "ทร.", "ทอ.", "ตร."];
-    const ANALYTICS_TOPICS = ["กลศาสตร์", "คลื่น/แสง", "ไฟฟ้าฯ", "ธรณีฯ"];
+
+    const TOPIC_GROUPS = [
+      {
+        groupKey: "กลศาสตร์",
+        groupTitle: "1. กลุ่มกลศาสตร์ (ออกเยอะสุด ห้ามพลาด)",
+        subtopics: [
+          "การวัดและเวกเตอร์",
+          "การเคลื่อนที่แนวตรง",
+          "แรงและกฎการเคลื่อนที่ของนิวตัน",
+          "สมดุลกล",
+          "งานและพลังงาน",
+          "โมเมนตัมและการชน",
+          "การเคลื่อนที่แนวโค้ง",
+          "การเคลื่อนที่แบบหมุน"
+        ]
+      },
+      {
+        groupKey: "คลื่น/แสง",
+        groupTitle: "2. กลุ่มคลื่น เสียง และแสง",
+        subtopics: [
+          "คลื่นกล",
+          "เสียง",
+          "แสง"
+        ]
+      },
+      {
+        groupKey: "ไฟฟ้าฯ",
+        groupTitle: "3. กลุ่มไฟฟ้า ความร้อน และสสาร",
+        subtopics: [
+          "ไฟฟ้า",
+          "ความร้อนและของไหล"
+        ]
+      },
+      {
+        groupKey: "ธรณีฯ",
+        groupTitle: "4. หมวดธรณีวิทยา",
+        subtopics: [
+          "ธรณีฯ"
+        ]
+      }
+    ];
+
+    const ALL_SUBTOPICS = TOPIC_GROUPS.flatMap((g) => g.subtopics);
+    const LEADERBOARD_BUCKETS = ["กลศาสตร์", "คลื่น/แสง", "ไฟฟ้าฯ", "ธรณีฯ"];
+
+    function createEmptyTopicStats() {
+      const obj = {};
+      ALL_SUBTOPICS.forEach((t) => {
+        obj[t] = { correct: 0, total: 0 };
+      });
+      return obj;
+    }
+
+    function normalizeTopicStats(raw) {
+      const base = createEmptyTopicStats();
+      if (!raw || typeof raw !== "object") return base;
+
+      Object.entries(raw).forEach(([key, val]) => {
+        const correct = Number(val?.correct || 0);
+        const total = Number(val?.total || 0);
+        if (base[key]) {
+          base[key].correct += correct;
+          base[key].total += total;
+        } else {
+          const mapped = mapDetailedTopic(key, "", "");
+          base[mapped].correct += correct;
+          base[mapped].total += total;
+        }
+      });
+      return base;
+    }
+
+    function mapDetailedTopic(rawTopic, rawSubject, questionText = "") {
+      const t = String(rawTopic || "").trim();
+      if (ALL_SUBTOPICS.includes(t)) return t;
+
+      const combined = `${t} ${rawSubject || ""} ${questionText || ""}`.toLowerCase();
+
+      if (/ธรณี|หิน|แร่|แผ่นดินไหว|เปลือกโลก|แก่นโลก|แมนเทิล|ภูเขาไฟ/.test(combined)) return "ธรณีฯ";
+      if (/เลขนัย|เปลี่ยนหน่วย|หน่วยเอสไอ|เวกเตอร์|บวกเวกเตอร์|ลบเวกเตอร์|ผลคูณเวกเตอร์/.test(combined)) return "การวัดและเวกเตอร์";
+      if (/แนวตรง|เครื่องเคาะ|กราฟ.*ความเร็ว|ความหน่วง|เบรก|ตกอิสระ|โยน.*แนวดิ่ง/.test(combined)) return "การเคลื่อนที่แนวตรง";
+      if (/กฎ.*นิวตัน|แรงเสียดทาน|ลิฟต์|ระบบรอก|แรงดึง|สัมประสิทธิ์ความเสียดทาน/.test(combined)) return "แรงและกฎการเคลื่อนที่ของนิวตัน";
+      if (/สมดุล|ทอร์ก|จุดศูนย์ถ่วง|จุดศูนย์กลางมวล|คาน/.test(combined)) return "สมดุลกล";
+      if (/งานและพลังงาน|พลังงานจลน์|พลังงานศักย์|อนุรักษ์พลังงาน|กำลัง/.test(combined)) return "งานและพลังงาน";
+      if (/โมเมนตัม|การชน|การดล|แรงดล|ยืดหยุ่น|ไม่ยืดหยุ่น|ถุงทราย/.test(combined)) return "โมเมนตัมและการชน";
+      if (/โพรเจกไทล์|วงกลม|ดาวเทียม|ฮาร์มอนิก|shm|ซิมเปิล|ลูกตุ้ม|สปริง/.test(combined)) return "การเคลื่อนที่แนวโค้ง";
+      if (/การเคลื่อนที่แบบหมุน|โมเมนต์ความเฉื่อย|ทอร์กเชิงมุม|โมเมนตัมเชิงมุม|ความเร็วเชิงมุม/.test(combined)) return "การเคลื่อนที่แบบหมุน";
+      if (/เสียง|โซนาร์|ความเข้มเสียง|ระดับเสียง|บีตส์|ดอปเพลอร์/.test(combined)) return "เสียง";
+      if (/แสง|เลนส์|กระจก|การหักเห|การสะท้อน|การมองเห็น|สเปกตรัม/.test(combined)) return "แสง";
+      if (/คลื่นกล|สันคลื่น|ท้องคลื่น|ความยาวคลื่น|แทรกสอด|เลี้ยวเบน|ซ้อนทับ/.test(combined)) return "คลื่นกล";
+      if (/ไฟฟ้า|แม่เหล็ก|ตัวต้านทาน|กฎของโอห์ม|กระแส|แรงดัน|ศักย์ไฟฟ้า|ไฟฟ้าสถิต|อิเล็กตรอน/.test(combined)) return "ไฟฟ้า";
+      if (/ความร้อน|ของไหล|อุณหภูมิ|ความร้อนแฝง|แรงลอยตัว|ความดัน|ปาสคาล|อาร์คิมิดีส|ความหนาแน่น/.test(combined)) return "ความร้อนและของไหล";
+
+      return "แรงและกฎการเคลื่อนที่ของนิวตัน";
+    }
+
+    function getGroupKeyForSubtopic(subtopic) {
+      for (const g of TOPIC_GROUPS) {
+        if (g.subtopics.includes(subtopic)) return g.groupKey;
+      }
+      return "กลศาสตร์";
+    }
 
     const INITIAL_QUESTIONS = [
       {
         id: "seed_rta_01",
         corps: "ทบ.",
         subject: "ฟิสิกส์",
-        topic: "กลศาสตร์",
+        topic: "แรงและกฎการเคลื่อนที่ของนิวตัน",
         source: "แนวข้อสอบ จปร. (ทบ.)",
         question: "วัตถุมวล 4 กิโลกรัม วางอยู่บนพื้นระดับที่มีสัมประสิทธิ์ความเสียดทานจลน์ 0.25 ถูกดึงด้วยแรงคงที่ 20 นิวตัน ในแนวขนานกับพื้น จงหาความเร่งของวัตถุนี้ (กำหนด g = 10 m/s²)",
         svg: '<svg viewBox="0 0 340 120" width="340" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="90" x2="320" y2="90" stroke="#0f172a" stroke-width="2.5"/><rect x="110" y="42" width="75" height="48" rx="4" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><text x="132" y="71" font-size="13" font-weight="bold" fill="#0f172a">4 kg</text><line x1="185" y1="66" x2="255" y2="66" stroke="#dc2626" stroke-width="2.5"/><polygon points="255,66 245,61 245,71" fill="#dc2626"/><text x="200" y="57" font-size="13" font-weight="bold" fill="#dc2626">F = 20 N</text></svg>',
@@ -611,7 +736,7 @@
         id: "seed_rta_02",
         corps: "ทบ.",
         subject: "ฟิสิกส์",
-        topic: "กลศาสตร์",
+        topic: "การเคลื่อนที่แนวโค้ง",
         source: "แนวข้อสอบ จปร. (ทบ.)",
         question: "ยิงวัตถุจากพื้นราบด้วยความเร็วต้น 40 เมตรต่อวินาที ทำมุม 30 องศากับแนวระดับ วัตถุจะขึ้นไปได้สูงสุดกี่เมตร (กำหนด g = 10 m/s²)",
         svg: "",
@@ -635,7 +760,7 @@
         id: "seed_rtn_01",
         corps: "ทร.",
         subject: "ฟิสิกส์",
-        topic: "ธรณีฯ",
+        topic: "ความร้อนและของไหล",
         source: "แนวข้อสอบ นายเรือ (ทร.)",
         question: "วัตถุชิ้นหนึ่งลอยอยู่ในน้ำทะเลที่มีความหนาแน่น 1,025 kg/m³ โดยมีปริมาตรส่วนที่จมอยู่ใต้น้ำคิดเป็น 80% ของปริมาตรทั้งหมด จงหาความหนาแน่นของวัตถุนี้",
         svg: "",
@@ -647,7 +772,7 @@
         id: "seed_rtn_02",
         corps: "ทร.",
         subject: "ฟิสิกส์",
-        topic: "คลื่น/แสง",
+        topic: "เสียง",
         source: "แนวข้อสอบ นายเรือ (ทร.)",
         question: "เรือสำรวจส่งคลื่นโซนาร์ลงไปในทะเล ได้รับสัญญาณสะท้อนกลับจากพื้นทะเลในเวลา 1.6 วินาที ถ้าอัตราเร็วเสียงในน้ำทะเลเท่ากับ 1,500 m/s ทะเลบริเวณนี้ลึกเท่าใด",
         svg: "",
@@ -659,7 +784,7 @@
         id: "seed_rtaf_01",
         corps: "ทอ.",
         subject: "ฟิสิกส์",
-        topic: "กลศาสตร์",
+        topic: "การเคลื่อนที่แนวโค้ง",
         source: "แนวข้อสอบ นายเรืออากาศ (ทอ.)",
         question: "เครื่องบินขับไล่บินตีลังกาเป็นวงกลมในแนวดิ่งรัศมี 500 เมตร ด้วยอัตราเร็วคงตัว 100 m/s ขณะอยู่ที่จุดต่ำสุดของวงกลม นักบินมวล 70 kg จะมีแรงปฏิกิริยาจากที่นั่งกระทำต่อตัวเท่าใด (g = 10 m/s²)",
         svg: "",
@@ -671,7 +796,7 @@
         id: "seed_rtaf_02",
         corps: "ทอ.",
         subject: "ฟิสิกส์",
-        topic: "ไฟฟ้าฯ",
+        topic: "ไฟฟ้า",
         source: "แนวข้อสอบ นายเรืออากาศ (ทอ.)",
         question: "อิเล็กตรอนเคลื่อนที่ตั้งฉากเข้าไปในสนามแม่เหล็กสม่ำเสมอขนาด 0.02 เทสลา ด้วยความเร็ว 4 × 10⁶ m/s ขนาดของแรงแม่เหล็กที่กระทำต่ออิเล็กตรอนเป็นเท่าใด (ประจุอิเล็กตรอน 1.6 × 10⁻¹⁹ C)",
         svg: "",
@@ -683,7 +808,7 @@
         id: "seed_rpca_01",
         corps: "ตร.",
         subject: "ฟิสิกส์",
-        topic: "ไฟฟ้าฯ",
+        topic: "ไฟฟ้า",
         source: "แนวข้อสอบ นายร้อยตำรวจ (ตร.)",
         question: "ตัวต้านทานขนาด 6 โอห์ม และ 12 โอห์ม ต่อขนานกัน แล้วนำไปต่ออนุกรมกับตัวต้านทาน 4 โอห์ม เข้ากับแหล่งกำเนิดไฟฟ้า 24 โวลต์ กระแสไฟฟ้าที่ไหลผ่านแหล่งกำเนิดมีค่ากี่แอมแปร์",
         svg: "",
@@ -695,7 +820,7 @@
         id: "seed_rpca_02",
         corps: "ตร.",
         subject: "ฟิสิกส์",
-        topic: "คลื่น/แสง",
+        topic: "แสง",
         source: "แนวข้อสอบ นายร้อยตำรวจ (ตร.)",
         question: "วางวัตถุหน้าเลนส์นูนความยาวโฟกัส 15 เซนติเมตร ที่ระยะห่างจากเลนส์ 30 เซนติเมตร ภาพที่เกิดขึ้นจะมีลักษณะอย่างไร",
         svg: "",
@@ -728,7 +853,7 @@
     let db = null;
     let auth = null;
     let cloudUser = null;
-    let currentUser = null; // { studentId, name, corps }
+    let currentUser = null;
     let isBankAdminUnlocked = false;
 
     let cloudQuestionsMap = new Map();
@@ -737,13 +862,13 @@
     let allQuestions = [...INITIAL_QUESTIONS];
 
     let userMasteredIds = new Set(JSON.parse(localStorage.getItem("afaps_mastered_ids") || "[]"));
-    let userTopicStats = JSON.parse(localStorage.getItem("afaps_topic_stats") || '{"กลศาสตร์":{"correct":0,"total":0},"คลื่น/แสง":{"correct":0,"total":0},"ไฟฟ้าฯ":{"correct":0,"total":0},"ธรณีฯ":{"correct":0,"total":0}}');
+    let userTopicStats = normalizeTopicStats(JSON.parse(localStorage.getItem("afaps_topic_stats") || "{}"));
     let leaderboardMap = new Map(SEED_LEADERBOARD.map((x) => [x.id, x]));
     let usersRegistryMap = new Map();
 
     let brandingState = {
       title: "คลังข้อสอบฟิสิกส์ & ธรณีวิทยา เตรียมทหาร / จปร.",
-      subtitle: "ระบบฝึกทำข้อสอบจับเวลาจริง • สุ่มไม่ซ้ำข้อที่ผ่านแล้ว • วิเคราะห์จุดอ่อน-จุดแข็งรายบท",
+      subtitle: "ระบบฝึกทำข้อสอบจับเวลาจริง • สุ่มไม่ซ้ำข้อที่ผ่านแล้ว • วิเคราะห์จุดอ่อน-จุดแข็งรายหัวข้อ",
       attribution: "พี่แบต นตท.45",
       logoDataUrl: "",
       bannerDataUrl: ""
@@ -752,7 +877,6 @@
     let currentBankCorpsFilter = "ALL";
     let currentLeaderboardCorpsFilter = "ALL";
 
-    // Active Exam State
     let activeExam = {
       questions: [],
       answers: [],
@@ -811,20 +935,25 @@
       return "bg-emerald-100 text-emerald-900 border-emerald-300";
     }
 
-    function mapToAnalyticsTopic(rawTopic, rawSubject) {
-      const combined = `${rawTopic || ""} ${rawSubject || ""}`;
-      if (/คลื่น|เสียง|แสง|ทัศน|เลนส์|กระจก/.test(combined)) return "คลื่น/แสง";
-      if (/ไฟฟ้า|แม่เหล็ก|วงจร|ประจุ|ตัวต้านทาน/.test(combined)) return "ไฟฟ้าฯ";
-      if (/ธรณี|หิน|แร่|แผ่นดิน|ของไหล|ความร้อน|แก๊ส|สสาร|อุณหภูมิ/.test(combined)) return "ธรณีฯ";
-      return "กลศาสตร์";
-    }
-
     function isAuthorizedAdmin() {
       return isBankAdminUnlocked === true;
     }
 
+    function updateExamAuthGate() {
+      const isLoggedIn = Boolean(currentUser);
+      const banner = document.getElementById("exam-login-required-banner");
+      const startBtn = document.getElementById("btn-start-exam");
+
+      if (banner) banner.classList.toggle("hidden", isLoggedIn);
+      if (startBtn) {
+        startBtn.disabled = !isLoggedIn;
+        startBtn.classList.toggle("opacity-50", !isLoggedIn);
+        startBtn.classList.toggle("cursor-not-allowed", !isLoggedIn);
+      }
+    }
+
     // =========================================================================
-    // ROBUST JSON & SVG PARSER (Fixes quote escaping, control chars & SVG tags)
+    // ROBUST JSON & SVG PARSER
     // =========================================================================
     function extractJsonSlice(text) {
       const trimmed = String(text || "")
@@ -887,7 +1016,6 @@
     }
 
     function escapeUnescapedSvgQuotes(rawJson) {
-      // Matches "svg": "..." up to either the next JSON key OR the closing brace } of the question object
       return rawJson.replace(
         /"svg"\s*:\s*"([\s\S]*?)"(?=\s*(?:,\s*"[a-zA-Z0-9_]+"|\}))/g,
         (_, inner) => {
@@ -954,12 +1082,10 @@
     function parseFlexibleJson(rawText) {
       const sliced = extractJsonSlice(rawText);
 
-      // 1. Standard strict JSON first
       try {
         return JSON.parse(sliced);
       } catch (_) {}
 
-      // 2. Normalize curly quotes and raw newlines inside strings
       const normalized = sanitizeJsonControlChars(
         sliced
           .replace(/[\u201C\u201D]/g, '"')
@@ -969,7 +1095,6 @@
         return JSON.parse(normalized);
       } catch (_) {}
 
-      // 3. Repair unescaped quotes inside "svg": "<svg ...>" + stray Markdown/LaTeX markers + trailing commas
       const repaired = escapeUnescapedSvgQuotes(
         normalized
           .replace(/\$\$/g, "")
@@ -990,7 +1115,6 @@
       let s = svgStr.trim();
       if (!s || !s.includes("<svg")) return "";
 
-      // Ensure any unclosed <text ...> tags before the next <text or </svg> are closed cleanly
       s = s.replace(/<text([^>]*)>([\s\S]*?)(?=<text\b|<\/svg>|<\/text>|$)/gi, (match, attrs, inner) => {
         if (match.toLowerCase().endsWith("</text>")) return match;
         const cleanInner = inner.trim();
@@ -1010,12 +1134,12 @@
       const mergedMap = new Map();
       INITIAL_QUESTIONS.forEach((q) => {
         if (!deletedSeedIds.has(q.id) && !archivedQuestionsMap.has(q.id)) {
-          mergedMap.set(q.id, q);
+          mergedMap.set(q.id, { ...q, topic: mapDetailedTopic(q.topic, q.subject, q.question) });
         }
       });
       cloudQuestionsMap.forEach((q, id) => {
         if (!archivedQuestionsMap.has(id)) {
-          mergedMap.set(id, q);
+          mergedMap.set(id, { ...q, topic: mapDetailedTopic(q.topic, q.subject, q.question) });
         }
       });
       allQuestions = Array.from(mergedMap.values());
@@ -1093,11 +1217,13 @@
         const cleanSvg = repairSvgMarkup(rawItem.svg || "");
         if (cleanSvg) svgCount += 1;
 
+        const cleanTopic = mapDetailedTopic(rawItem.topic, rawItem.subject, rawItem.question);
+
         const cleanObj = {
           id: qId,
           corps: finalCorps,
-          subject: String(rawItem.subject || "ฟิสิกส์"),
-          topic: String(rawItem.topic || "กลศาสตร์"),
+          subject: String(rawItem.subject || (cleanTopic === "ธรณีฯ" ? "ธรณีวิทยา" : "ฟิสิกส์")),
+          topic: cleanTopic,
           source: String(rawItem.source || `คลังข้อสอบ ${getCorpsFullName(finalCorps)}`),
           question: String(rawItem.question),
           svg: cleanSvg,
@@ -1261,7 +1387,7 @@
           id: "sample_svg_01",
           corps: "ทบ.",
           subject: "ฟิสิกส์",
-          topic: "กลศาสตร์",
+          topic: "แรงและกฎการเคลื่อนที่ของนิวตัน",
           question: "กล่องมวล 2 กิโลกรัม วางบนพื้นราบมีแรงผลัก F = 10 นิวตัน ดังรูป จงหาความเร่งของกล่อง (พื้นลื่น)",
           svg: '<svg viewBox="0 0 320 110" width="320" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="85" x2="300" y2="85" stroke="#0f172a" stroke-width="2"/><rect x="110" y="40" width="65" height="45" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/><text x="128" y="67" font-size="13" font-weight="bold">2 kg</text><line x1="50" y1="62" x2="108" y2="62" stroke="#dc2626" stroke-width="2.5"/><polygon points="108,62 98,57 98,67" fill="#dc2626"/><text x="52" y="52" font-size="12" font-weight="bold" fill="#dc2626">F = 10 N</text></svg>',
           choices: ["2 m/s²", "5 m/s²", "10 m/s²", "20 m/s²"],
@@ -1283,7 +1409,7 @@
     };
 
     // =========================================================================
-    // BRANDING SYNC (Firestore site_branding + Image Compression)
+    // BRANDING SYNC
     // =========================================================================
     function applyBrandingToDom() {
       document.getElementById("site-title-text").textContent = brandingState.title || "คลังข้อสอบฟิสิกส์ & ธรณีวิทยา เตรียมทหาร / จปร.";
@@ -1407,19 +1533,22 @@
     }
 
     window.unlockAdminMode = function () {
-      const pin = document.getElementById("admin-pin-input").value.trim();
+      const inputEl = document.getElementById("admin-pin-input");
+      const pin = inputEl ? inputEl.value.trim() : "";
       if (pin !== ADMIN_MASTER_PASS) {
         showToast("รหัสผ่านผู้ดูแลไม่ถูกต้อง", "error");
         return;
       }
       isBankAdminUnlocked = true;
-      document.getElementById("admin-pin-input").value = "";
+      if (inputEl) inputEl.value = "";
       syncAdminUiVisibility();
       showToast("ปลดล็อกสิทธิ์ผู้ดูแลระบบสำเร็จ", "success");
     };
 
     window.lockAdminMode = function () {
       isBankAdminUnlocked = false;
+      const inputEl = document.getElementById("admin-pin-input");
+      if (inputEl) inputEl.value = "";
       toggleHeaderEditor(false);
       syncAdminUiVisibility();
       showToast("ล็อกสิทธิ์ผู้ดูแลเรียบร้อยแล้ว", "info");
@@ -1430,6 +1559,7 @@
     // =========================================================================
     window.openAuthModal = function (tab = "login") {
       switchAuthTab(tab);
+      document.getElementById("login-password").value = "";
       document.getElementById("auth-modal").classList.remove("hidden");
     };
 
@@ -1451,19 +1581,23 @@
 
     function applyUserSession(userObj) {
       currentUser = userObj;
+      const statusEl = document.getElementById("active-user-display");
       if (userObj) {
         localStorage.setItem("afaps_current_user", JSON.stringify(userObj));
-        document.getElementById("active-user-display").textContent = `${userObj.name} (${userObj.corps})`;
+        statusEl.textContent = `${userObj.name} (${userObj.corps})`;
+        statusEl.className = "font-bold text-navy-900 mt-1";
         document.getElementById("analytics-user-tag").textContent = `ผู้เข้าสอบ: ${userObj.name} (${userObj.corps})`;
         document.getElementById("btn-header-login").classList.add("hidden");
         document.getElementById("btn-header-logout").classList.remove("hidden");
       } else {
         localStorage.removeItem("afaps_current_user");
-        document.getElementById("active-user-display").textContent = "ยังไม่ได้เข้าสู่ระบบ";
-        document.getElementById("analytics-user-tag").textContent = "ผู้เข้าสอบ: ทั่วไป (บันทึกในเครื่อง)";
+        statusEl.textContent = "ยังไม่ได้เข้าสู่ระบบ";
+        statusEl.className = "font-bold text-rose-600 mt-1";
+        document.getElementById("analytics-user-tag").textContent = "ผู้เข้าสอบ: ยังไม่ได้เข้าสู่ระบบ";
         document.getElementById("btn-header-login").classList.remove("hidden");
         document.getElementById("btn-header-logout").classList.add("hidden");
       }
+      updateExamAuthGate();
     }
 
     window.submitRegister = async function () {
@@ -1490,6 +1624,7 @@
           console.error("Register cloud error:", err);
         }
       }
+      document.getElementById("reg-password").value = "";
       applyUserSession({ studentId, name, corps });
       closeAuthModal();
       showToast(`ยินดีต้อนรับ ${name} เข้าสู่ระบบ!`, "success");
@@ -1508,6 +1643,7 @@
           showToast("รหัสผ่านไม่ถูกต้อง", "error");
           return;
         }
+        document.getElementById("login-password").value = "";
         applyUserSession({ studentId: found.studentId, name: found.name, corps: found.corps });
         closeAuthModal();
         showToast(`เข้าสู่ระบบสำเร็จ: ${found.name}`, "success");
@@ -1517,9 +1653,13 @@
     };
 
     window.handleLogout = function () {
+      clearInterval(activeExam.timerInterval);
+      document.getElementById("exam-active-panel").classList.add("hidden");
+      document.getElementById("exam-result-panel").classList.add("hidden");
+      document.getElementById("exam-setup-panel").classList.remove("hidden");
       lockAdminMode();
       applyUserSession(null);
-      showToast("ออกจากระบบเรียบร้อยแล้ว", "info");
+      showToast("ออกจากระบบเรียบร้อยแล้ว (ไม่สามารถทำข้อสอบได้จนกว่าจะ Log in ใหม่)", "info");
     };
 
     // =========================================================================
@@ -1536,6 +1676,7 @@
         }
       });
 
+      if (viewName === "exam") updateExamAuthGate();
       if (viewName === "analytics") renderAnalyticsView();
       if (viewName === "leaderboard") renderLeaderboardView();
       if (viewName === "bank") renderBankView();
@@ -1551,7 +1692,8 @@
 
       return allQuestions.filter((q) => {
         if (corps !== "ALL" && q.corps !== corps) return false;
-        if (topic !== "ALL" && mapToAnalyticsTopic(q.topic, q.subject) !== topic) return false;
+        const qSubtopic = mapDetailedTopic(q.topic, q.subject, q.question);
+        if (topic !== "ALL" && qSubtopic !== topic) return false;
         if (onlyUnmastered && userMasteredIds.has(q.id)) return false;
         return true;
       });
@@ -1571,6 +1713,12 @@
     };
 
     window.startMockExam = function () {
+      if (!currentUser) {
+        showToast("กรุณา Log in ก่อนเข้าทำข้อสอบครับ", "error");
+        openAuthModal("login");
+        return;
+      }
+
       const pool = getFilteredExamPool();
       if (pool.length === 0) {
         showToast("ไม่พบข้อสอบตามเงื่อนไขที่เลือก (ลองยกเลิกติ๊ก 'เฉพาะข้อที่ยังไม่เคยตอบถูก')", "warning");
@@ -1582,7 +1730,7 @@
       activeExam.questions = shuffled;
       activeExam.answers = new Array(shuffled.length).fill(null);
       activeExam.currentIndex = 0;
-      activeExam.totalSeconds = shuffled.length * 120; // 2 mins per question
+      activeExam.totalSeconds = shuffled.length * 120;
       activeExam.secondsLeft = activeExam.totalSeconds;
 
       document.getElementById("exam-setup-panel").classList.add("hidden");
@@ -1614,9 +1762,10 @@
       const idx = activeExam.currentIndex;
       const q = activeExam.questions[idx];
       const total = activeExam.questions.length;
+      const subtopic = mapDetailedTopic(q.topic, q.subject, q.question);
 
       document.getElementById("exam-progress-badge").textContent = `ข้อที่ ${idx + 1} / ${total}`;
-      document.getElementById("exam-current-meta").textContent = `${getCorpsFullName(q.corps)} • ${q.topic}`;
+      document.getElementById("exam-current-meta").textContent = `${getCorpsFullName(q.corps)} • ${subtopic}`;
       document.getElementById("exam-question-text").textContent = q.question;
 
       const svgBox = document.getElementById("exam-question-svg");
@@ -1686,17 +1835,19 @@
       const total = activeExam.questions.length;
       let correctCount = 0;
 
-      const sessionTopicGains = { "กลศาสตร์": 0, "คลื่น/แสง": 0, "ไฟฟ้าฯ": 0, "ธรณีฯ": 0 };
+      const sessionBucketGains = { "กลศาสตร์": 0, "คลื่น/แสง": 0, "ไฟฟ้าฯ": 0, "ธรณีฯ": 0 };
 
       activeExam.questions.forEach((q, idx) => {
         const userAns = activeExam.answers[idx];
         const isCorrect = userAns === q.answer;
-        const aTopic = mapToAnalyticsTopic(q.topic, q.subject);
-        userTopicStats[aTopic].total += 1;
+        const subtopic = mapDetailedTopic(q.topic, q.subject, q.question);
+        const bucket = getGroupKeyForSubtopic(subtopic);
+
+        userTopicStats[subtopic].total += 1;
         if (isCorrect) {
           correctCount += 1;
-          userTopicStats[aTopic].correct += 1;
-          sessionTopicGains[aTopic] += 1;
+          userTopicStats[subtopic].correct += 1;
+          sessionBucketGains[bucket] += 1;
           userMasteredIds.add(q.id);
         }
       });
@@ -1704,7 +1855,6 @@
       localStorage.setItem("afaps_mastered_ids", JSON.stringify(Array.from(userMasteredIds)));
       localStorage.setItem("afaps_topic_stats", JSON.stringify(userTopicStats));
 
-      // Update Leaderboard if logged in
       if (currentUser) {
         const prev = leaderboardMap.get(currentUser.studentId) || {
           id: currentUser.studentId,
@@ -1712,8 +1862,8 @@
           corps: currentUser.corps,
           scores: { "กลศาสตร์": 0, "คลื่น/แสง": 0, "ไฟฟ้าฯ": 0, "ธรณีฯ": 0 }
         };
-        ANALYTICS_TOPICS.forEach((t) => {
-          prev.scores[t] = (prev.scores[t] || 0) + sessionTopicGains[t];
+        LEADERBOARD_BUCKETS.forEach((b) => {
+          prev.scores[b] = (prev.scores[b] || 0) + sessionBucketGains[b];
         });
         leaderboardMap.set(currentUser.studentId, prev);
         if (db && cloudUser) {
@@ -1734,7 +1884,7 @@
       document.getElementById("result-time-val").textContent = `${String(em).padStart(2, "0")}:${String(es).padStart(2, "0")}`;
       document.getElementById("result-summary-subtitle").textContent = currentUser
         ? `บันทึกคะแนนของ ${currentUser.name} ลงตารางอันดับเรียบร้อยแล้ว`
-        : "เข้าสู่ระบบเพื่อบันทึกคะแนนขึ้นตารางอันดับรวมทุกเครื่อง";
+        : "บันทึกผลลงเครื่องแล้ว";
 
       const thaiLabels = ["ก.", "ข.", "ค.", "ง.", "จ."];
       document.getElementById("result-explanations-list").innerHTML = activeExam.questions
@@ -1742,13 +1892,14 @@
           const userAns = activeExam.answers[idx];
           const isCorrect = userAns === q.answer;
           const cleanSvg = repairSvgMarkup(q.svg || "");
+          const subtopic = mapDetailedTopic(q.topic, q.subject, q.question);
           return `
             <div class="bg-white border ${isCorrect ? "border-emerald-300" : "border-rose-300"} rounded-2xl p-5 space-y-3 shadow-2xs">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold ${isCorrect ? "text-emerald-700 bg-emerald-50" : "text-rose-700 bg-rose-50"} px-3 py-1 rounded-full">
                   ข้อที่ ${idx + 1}: ${isCorrect ? "ตอบถูกต้อง" : "ตอบผิด"}
                 </span>
-                <span class="text-xs text-slate-400">${escapeHtml(q.corps)} • ${escapeHtml(q.topic)}</span>
+                <span class="text-xs text-slate-500 font-semibold">${escapeHtml(q.corps)} • ${escapeHtml(subtopic)}</span>
               </div>
               <p class="text-sm font-semibold text-slate-900 whitespace-pre-line">${escapeHtml(q.question)}</p>
               ${cleanSvg ? `<div class="svg-container flex justify-center">${cleanSvg}</div>` : ""}
@@ -1772,42 +1923,97 @@
     window.returnToExamSetup = function () {
       document.getElementById("exam-result-panel").classList.add("hidden");
       document.getElementById("exam-setup-panel").classList.remove("hidden");
+      updateExamAuthGate();
     };
 
     // =========================================================================
-    // ANALYTICS VIEW
+    // ANALYTICS VIEW (DETAILED SUBTOPIC BREAKDOWN)
     // =========================================================================
     function renderAnalyticsView() {
-      const container = document.getElementById("analytics-topic-cards");
-      let weakestTopic = null;
-      let lowestPct = 101;
+      const groupsContainer = document.getElementById("analytics-topic-groups");
+      const weakTopics = [];
+      const strongTopics = [];
 
-      container.innerHTML = ANALYTICS_TOPICS.map((topic) => {
+      ALL_SUBTOPICS.forEach((topic) => {
         const st = userTopicStats[topic] || { correct: 0, total: 0 };
-        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
-        if (st.total > 0 && pct < lowestPct) {
-          lowestPct = pct;
-          weakestTopic = topic;
+        if (st.total > 0) {
+          const pct = Math.round((st.correct / st.total) * 100);
+          if (pct < 60) weakTopics.push({ topic, pct, ...st });
+          else if (pct >= 80) strongTopics.push({ topic, pct, ...st });
         }
+      });
+
+      weakTopics.sort((a, b) => a.pct - b.pct);
+      strongTopics.sort((a, b) => b.pct - a.pct);
+
+      groupsContainer.innerHTML = TOPIC_GROUPS.map((grp) => {
+        const cardsHtml = grp.subtopics.map((topic) => {
+          const st = userTopicStats[topic] || { correct: 0, total: 0 };
+          const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+          let badgeCls = "bg-slate-200 text-slate-700";
+          let barCls = "bg-slate-400";
+          let statusText = "ยังไม่มีข้อมูล";
+
+          if (st.total > 0) {
+            if (pct >= 80) {
+              badgeCls = "bg-emerald-100 text-emerald-800";
+              barCls = "bg-emerald-600";
+              statusText = "จุดแข็ง";
+            } else if (pct >= 60) {
+              badgeCls = "bg-sky-100 text-sky-800";
+              barCls = "bg-sky-600";
+              statusText = "พอใช้ได้";
+            } else {
+              badgeCls = "bg-rose-100 text-rose-800";
+              barCls = "bg-rose-600";
+              statusText = "จุดอ่อน (ควรซ้อมเพิ่ม)";
+            }
+          }
+
+          return `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="font-extrabold text-xs sm:text-sm text-navy-900 leading-snug">${escapeHtml(topic)}</span>
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${badgeCls}">${st.total > 0 ? `${pct}%` : "-"}</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div class="${barCls} h-full transition-all" style="width: ${pct}%"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+                <span>ถูก <strong class="text-slate-800">${st.correct}</strong> / ${st.total} ข้อ</span>
+                <span class="font-semibold ${pct < 60 && st.total > 0 ? "text-rose-600" : ""}">${statusText}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
         return `
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-sm text-navy-900">${topic}</span>
-              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${pct >= 70 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">${pct}%</span>
-            </div>
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-              <div class="bg-navy-900 h-full transition-all" style="width: ${pct}%"></div>
-            </div>
-            <div class="text-xs text-slate-500">ตอบถูก <span class="font-bold text-slate-800">${st.correct}</span> จาก ${st.total} ข้อ</div>
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-navy-900 border-l-4 border-amber-400 pl-2.5">${escapeHtml(grp.groupTitle)}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">${cardsHtml}</div>
           </div>
         `;
       }).join("");
 
       const adviceBox = document.getElementById("analytics-advice-box");
-      if (weakestTopic) {
-        adviceBox.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-600 mr-1.5"></i><strong>คำแนะนำจุดที่ควรเร่งเสริม:</strong> หมวด <strong>${weakestTopic}</strong> มีความแม่นยำอยู่ที่ <strong>${lowestPct}%</strong> แนะนำให้เลือกฝึกทำเฉพาะหมวด <strong>${weakestTopic}</strong> ในสนามสอบจำลองเพิ่มอีก 10–20 ข้อครับ`;
+      if (weakTopics.length > 0 || strongTopics.length > 0) {
+        const weakText = weakTopics.length > 0
+          ? weakTopics.slice(0, 3).map((w) => `<strong>${escapeHtml(w.topic)}</strong> (${w.pct}%)`).join(", ")
+          : "ยังไม่พบหัวข้อที่ต่ำกว่า 60%";
+        const strongText = strongTopics.length > 0
+          ? strongTopics.slice(0, 3).map((s) => `<strong>${escapeHtml(s.topic)}</strong> (${s.pct}%)`).join(", ")
+          : "ฝึกทำเพิ่มเพื่อสร้างจุดแข็ง";
+
+        adviceBox.innerHTML = `
+          <div class="space-y-1">
+            <div><i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i><strong>จุดอ่อนที่ควรเร่งเสริม:</strong> ${weakText}</div>
+            <div><i class="fa-solid fa-medal text-emerald-700 mr-1.5"></i><strong>จุดแข็งปัจจุบัน:</strong> ${strongText}</div>
+          </div>
+        `;
       } else {
-        adviceBox.innerHTML = `<i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>ยังไม่มีสถิติการทำข้อสอบ ลองเข้าสู่ <strong>สนามสอบจำลอง</strong> เพื่อประเมินจุดอ่อน-จุดแข็งรายวิชาได้เลยครับ`;
+        adviceBox.innerHTML = `<i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>ยังไม่มีสถิติรายหัวข้อ กรุณา Log in แล้วเข้าสู่ <strong>สนามสอบจำลอง</strong> เพื่อประเมินจุดอ่อน-จุดแข็งรายหัวข้อได้เลยครับ`;
       }
     }
 
@@ -1827,21 +2033,21 @@
       }
 
       const maxPerTopic = {};
-      ANALYTICS_TOPICS.forEach((t) => {
+      LEADERBOARD_BUCKETS.forEach((t) => {
         maxPerTopic[t] = Math.max(1, ...rows.map((r) => r.scores?.[t] || 0));
       });
 
       rows.sort((a, b) => {
-        const sumA = ANALYTICS_TOPICS.reduce((acc, t) => acc + (a.scores?.[t] || 0), 0);
-        const sumB = ANALYTICS_TOPICS.reduce((acc, t) => acc + (b.scores?.[t] || 0), 0);
+        const sumA = LEADERBOARD_BUCKETS.reduce((acc, t) => acc + (a.scores?.[t] || 0), 0);
+        const sumB = LEADERBOARD_BUCKETS.reduce((acc, t) => acc + (b.scores?.[t] || 0), 0);
         return sumB - sumA;
       });
 
       const tbody = document.getElementById("leaderboard-table-body");
       tbody.innerHTML = rows
         .map((r, idx) => {
-          const total = ANALYTICS_TOPICS.reduce((acc, t) => acc + (r.scores?.[t] || 0), 0);
-          const topicCells = ANALYTICS_TOPICS.map((t) => {
+          const total = LEADERBOARD_BUCKETS.reduce((acc, t) => acc + (r.scores?.[t] || 0), 0);
+          const topicCells = LEADERBOARD_BUCKETS.map((t) => {
             const val = r.scores?.[t] || 0;
             const isTop = val > 0 && val === maxPerTopic[t];
             return `<td class="py-3 px-3 text-center ${isTop ? "bg-amber-50 font-extrabold text-amber-800" : "text-slate-600"}">${val}${isTop ? ' <i class="fa-solid fa-crown text-amber-500 text-[10px]"></i>' : ""}</td>`;
@@ -1896,7 +2102,15 @@
       const searchTerm = (document.getElementById("bank-search-input")?.value || "").trim().toLowerCase();
       const filtered = allQuestions.filter((q) => {
         if (currentBankCorpsFilter !== "ALL" && q.corps !== currentBankCorpsFilter) return false;
-        if (searchTerm && !q.id.toLowerCase().includes(searchTerm) && !q.question.toLowerCase().includes(searchTerm)) return false;
+        const subtopic = mapDetailedTopic(q.topic, q.subject, q.question);
+        if (
+          searchTerm &&
+          !q.id.toLowerCase().includes(searchTerm) &&
+          !subtopic.toLowerCase().includes(searchTerm) &&
+          !q.question.toLowerCase().includes(searchTerm)
+        ) {
+          return false;
+        }
         return true;
       });
 
@@ -1910,13 +2124,14 @@
         listEl.innerHTML = filtered
           .map((q, idx) => {
             const cleanSvg = repairSvgMarkup(q.svg || "");
+            const subtopic = mapDetailedTopic(q.topic, q.subject, q.question);
             return `
               <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-extrabold bg-navy-900 text-white px-2.5 py-0.5 rounded-lg">#${idx + 1}</span>
                     <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${getCorpsBadgeStyle(q.corps)}">${escapeHtml(q.corps)}</span>
-                    <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">${escapeHtml(q.topic)}</span>
+                    <span class="text-xs font-semibold text-navy-900 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">${escapeHtml(subtopic)}</span>
                     <span class="text-[11px] font-mono text-slate-400">id: ${escapeHtml(q.id)}</span>
                     ${cleanSvg ? '<span class="text-[11px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full"><i class="fa-solid fa-image mr-1"></i>มีภาพประกอบ</span>' : ""}
                   </div>
@@ -1952,7 +2167,6 @@
           .join("");
       }
 
-      // Archived Snapshot Section (Admin Only)
       const archiveSec = document.getElementById("archived-questions-section");
       const archivedItems = Array.from(archivedQuestionsMap.values());
       if (adminUnlocked && archivedItems.length > 0) {
@@ -1985,7 +2199,9 @@
     // INITIALIZE FIREBASE & REAL-TIME LISTENERS
     // =========================================================================
     async function initApp() {
-      // Load local fallbacks immediately
+      const adminPinEl = document.getElementById("admin-pin-input");
+      if (adminPinEl) adminPinEl.value = "";
+
       const savedBranding = localStorage.getItem("afaps_site_branding");
       if (savedBranding) {
         try {
@@ -1998,7 +2214,11 @@
       if (savedUser) {
         try {
           applyUserSession(JSON.parse(savedUser));
-        } catch (_) {}
+        } catch (_) {
+          applyUserSession(null);
+        }
+      } else {
+        applyUserSession(null);
       }
 
       rebuildMergedQuestions();
@@ -2018,7 +2238,6 @@
           if (!user) return;
           cloudUser = user;
 
-          // 1. Sync Site Branding
           onSnapshot(doc(db, "artifacts", appId, "public", "data", "settings", "site_branding"), (snap) => {
             if (snap.exists()) {
               brandingState = { ...brandingState, ...snap.data() };
@@ -2027,7 +2246,6 @@
             }
           });
 
-          // 2. Sync Cloud Questions
           onSnapshot(collection(db, "artifacts", appId, "public", "data", "questions"), (snap) => {
             cloudQuestionsMap.clear();
             snap.forEach((d) => {
@@ -2039,7 +2257,6 @@
             rebuildMergedQuestions();
           });
 
-          // 3. Sync Deleted Seed IDs
           onSnapshot(collection(db, "artifacts", appId, "public", "data", "deleted_questions"), (snap) => {
             deletedSeedIds.clear();
             snap.forEach((d) => deletedSeedIds.add(d.id));
@@ -2047,14 +2264,12 @@
             rebuildMergedQuestions();
           });
 
-          // 4. Sync Archived Snapshot Questions
           onSnapshot(collection(db, "artifacts", appId, "public", "data", "archived_questions"), (snap) => {
             archivedQuestionsMap.clear();
             snap.forEach((d) => archivedQuestionsMap.set(d.id, { ...d.data(), id: d.id }));
             rebuildMergedQuestions();
           });
 
-          // 5. Sync Leaderboard
           onSnapshot(collection(db, "artifacts", appId, "public", "data", "leaderboard"), (snap) => {
             snap.forEach((d) => {
               leaderboardMap.set(d.id, { ...d.data(), id: d.id });
@@ -2064,7 +2279,6 @@
             }
           });
 
-          // 6. Sync Users Registry
           onSnapshot(collection(db, "artifacts", appId, "public", "data", "users"), (snap) => {
             snap.forEach((d) => {
               usersRegistryMap.set(d.id, d.data());
