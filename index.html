@@ -156,7 +156,7 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="bg-slate-50/90 border-t border-slate-200/80">
+    <div id="main-nav-bar" class="hidden bg-slate-50/90 border-t border-slate-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 flex overflow-x-auto hide-scroll gap-1.5 py-2">
         <button onclick="switchView('chapters')" id="nav-chapters" class="nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0">
           <i class="fa-solid fa-book-open text-indigo-600"></i>
@@ -192,6 +192,103 @@
 
   <!-- Main Content Container -->
   <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+    <!-- FULL-FRONT LOGIN / REGISTER GATE (SHOWN BEFORE LOGIN) -->
+    <section id="view-auth-gate" class="py-4 sm:py-8">
+      <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <!-- Left Intro Card -->
+        <div class="bg-navy-900 text-white rounded-3xl p-7 sm:p-8 shadow-lg space-y-5">
+          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-[11px] font-bold text-amber-300">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>AFAPS 4 CORPS EXAM BANK · ph-v2</span>
+          </div>
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+              สนามสอบฟิสิกส์เตรียมทหาร<br/><span class="text-amber-400">ครบทุกบท PH01–PH08</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              เข้าสู่ระบบเพียงครั้งเดียว ใช้งานได้ครบทุกโหมด พร้อมบันทึกพัฒนาการ, XP รายสัปดาห์, ยศ/Level และประวัติการสอบแยกเฉพาะบัญชีของคุณ
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs pt-1">
+            <div class="bg-white/10 rounded-xl p-3">
+              <div class="text-amber-300 font-extrabold text-base">298 ข้อ</div>
+              <div class="text-slate-300 mt-0.5">ข้อสอบจริง 271 • แนว 27</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3">
+              <div class="text-emerald-300 font-extrabold text-base">8 บทเรียน</div>
+              <div class="text-slate-300 mt-0.5">PH01–PH08 + PDF เทียบรูป</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3">
+              <div class="text-sky-300 font-extrabold text-base">7 ระดับยศ</div>
+              <div class="text-slate-300 mt-0.5">เด็กๆ → พร้อมเป็น นตท.</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-3">
+              <div class="text-rose-300 font-extrabold text-base">ส่วนตัว 100%</div>
+              <div class="text-slate-300 mt-0.5">ซิงค์พัฒนาการข้ามเครื่อง</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Login / Register Form -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-lg space-y-5">
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+            <button id="gate-tab-login" type="button" onclick="switchGateAuthTab('login')" class="bg-white text-navy-900 py-2.5 rounded-lg shadow-2xs transition">เข้าสู่ระบบ</button>
+            <button id="gate-tab-register" type="button" onclick="switchGateAuthTab('register')" class="text-slate-600 py-2.5 rounded-lg transition">สมัครสมาชิกใหม่</button>
+          </div>
+
+          <div id="gate-form-login" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัวผู้เข้าสอบ (Student ID)</label>
+              <input id="gate-login-student-id" type="text" value="" placeholder="เช่น 68001" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน / PIN</label>
+              <input id="gate-login-password" type="password" value="" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <button type="button" onclick="submitGateLogin()" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3 rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-to-bracket text-amber-400"></i>
+              <span>เข้าสู่ระบบและเปิดทุกโหมด</span>
+            </button>
+          </div>
+
+          <div id="gate-form-register" class="hidden space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัว (ตั้งเองไม่ซ้ำ)</label>
+              <input id="gate-reg-student-id" type="text" value="" placeholder="เช่น 68105" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล หรือ นามเรียกขาน</label>
+              <input id="gate-reg-fullname" type="text" value="" placeholder="เช่น นตท.กิตติพงศ์ ใจกล้า" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">เหล่าทัพเป้าหมาย</label>
+                <select id="gate-reg-corps" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold">
+                  <option value="ทบ.">ทบ. (จปร.)</option>
+                  <option value="ทร.">ทร. (นายเรือ)</option>
+                  <option value="ทอ.">ทอ. (นายเรืออากาศ)</option>
+                  <option value="ตร.">ตร. (นายร้อยตำรวจ)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">ตั้งรหัสผ่าน</label>
+                <input id="gate-reg-password" type="password" value="" placeholder="อย่างน้อย 4 ตัว" autocomplete="new-password" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+              </div>
+            </div>
+            <button type="button" onclick="submitGateRegister()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 rounded-xl transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>ลงทะเบียนและเริ่มใช้งาน</span>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 text-center text-[11px] text-slate-500">
+            สำหรับผู้ดูแลคลังข้อสอบ:
+            <button type="button" onclick="openBankAsAdminGate()" class="text-navy-900 font-bold underline hover:text-amber-700 ml-1">ปลดล็อกสิทธิ์ผู้ดูแล (Owner Lock)</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- VIEW 0: CHAPTER HUB (PH01-PH08) -->
     <section id="view-chapters" class="hidden space-y-6">
@@ -1184,30 +1281,115 @@
     let archivedQuestionsMap = new Map();
     let allQuestions = [...INITIAL_QUESTIONS];
 
-    let userMasteredIds = new Set(loadJsonSafe("afaps_mastered_ids", []));
-    let userMissedIds = new Set(loadJsonSafe("afaps_missed_ids", []));
-    let userTopicStats = normalizeTopicStats(loadJsonSafe("afaps_topic_stats", {}));
-    let userSubtopicStats = loadJsonSafe("afaps_subtopic_stats", {});
-    let userChapterStats = loadJsonSafe("afaps_chapter_stats", {});
-    // Backfill chapter stats from subtopic stats if upgrading from older save
-    if (Object.keys(userChapterStats).length === 0 && Object.keys(userSubtopicStats).length > 0) {
-      Object.values(userSubtopicStats).forEach((st) => {
-        if (!st.chapterId) return;
-        if (!userChapterStats[st.chapterId]) userChapterStats[st.chapterId] = { correct: 0, total: 0 };
-        userChapterStats[st.chapterId].correct += Number(st.correct || 0);
-        userChapterStats[st.chapterId].total += Number(st.total || 0);
-      });
-      safeStorageSet("afaps_chapter_stats", JSON.stringify(userChapterStats));
+    function getUserKey(baseKey) {
+      const uid = currentUser?.studentId ? String(currentUser.studentId).trim() : null;
+      return uid ? `afaps_u_${uid}_${baseKey}` : null;
     }
-    let userSessionHistory = loadJsonSafe("afaps_session_history", []);
-    let weeklyState = loadJsonSafe("afaps_weekly_state", createEmptyWeeklyState());
-    if (weeklyState.weekKey !== getCurrentWeekKey()) {
-      weeklyState = {
-        ...createEmptyWeeklyState(),
-        xpTotal: Number(weeklyState.xpTotal || 0)
+
+    function resetPersonalProgressInMemory() {
+      userMasteredIds = new Set();
+      userMissedIds = new Set();
+      userTopicStats = createEmptyTopicStats();
+      userSubtopicStats = {};
+      userChapterStats = {};
+      userSessionHistory = [];
+      weeklyState = createEmptyWeeklyState();
+    }
+
+    function loadPersonalProgressForUser(studentId) {
+      if (!studentId) {
+        resetPersonalProgressInMemory();
+        return;
+      }
+      const prefix = `afaps_u_${String(studentId).trim()}_`;
+      userMasteredIds = new Set(loadJsonSafe(prefix + "mastered_ids", []));
+      userMissedIds = new Set(loadJsonSafe(prefix + "missed_ids", []));
+      userTopicStats = normalizeTopicStats(loadJsonSafe(prefix + "topic_stats", {}));
+      userSubtopicStats = loadJsonSafe(prefix + "subtopic_stats", {});
+      userChapterStats = loadJsonSafe(prefix + "chapter_stats", {});
+      if (Object.keys(userChapterStats).length === 0 && Object.keys(userSubtopicStats).length > 0) {
+        Object.values(userSubtopicStats).forEach((st) => {
+          if (!st.chapterId) return;
+          if (!userChapterStats[st.chapterId]) userChapterStats[st.chapterId] = { correct: 0, total: 0 };
+          userChapterStats[st.chapterId].correct += Number(st.correct || 0);
+          userChapterStats[st.chapterId].total += Number(st.total || 0);
+        });
+      }
+      userSessionHistory = loadJsonSafe(prefix + "session_history", []);
+      weeklyState = loadJsonSafe(prefix + "weekly_state", createEmptyWeeklyState());
+      if (weeklyState.weekKey !== getCurrentWeekKey()) {
+        weeklyState = {
+          ...createEmptyWeeklyState(),
+          xpTotal: Number(weeklyState.xpTotal || 0)
+        };
+      }
+    }
+
+    async function savePersonalProgressForUser(syncCloud = true) {
+      const uid = currentUser?.studentId ? String(currentUser.studentId).trim() : null;
+      if (!uid) return;
+      const prefix = `afaps_u_${uid}_`;
+      const payload = {
+        masteredIds: Array.from(userMasteredIds),
+        missedIds: Array.from(userMissedIds),
+        topicStats: userTopicStats,
+        subtopicStats: userSubtopicStats,
+        chapterStats: userChapterStats,
+        sessionHistory: userSessionHistory,
+        weeklyState: weeklyState,
+        updatedAt: new Date().toISOString()
       };
-      safeStorageSet("afaps_weekly_state", JSON.stringify(weeklyState));
+      safeStorageSet(prefix + "mastered_ids", JSON.stringify(payload.masteredIds));
+      safeStorageSet(prefix + "missed_ids", JSON.stringify(payload.missedIds));
+      safeStorageSet(prefix + "topic_stats", JSON.stringify(payload.topicStats));
+      safeStorageSet(prefix + "subtopic_stats", JSON.stringify(payload.subtopicStats));
+      safeStorageSet(prefix + "chapter_stats", JSON.stringify(payload.chapterStats));
+      safeStorageSet(prefix + "session_history", JSON.stringify(payload.sessionHistory));
+      safeStorageSet(prefix + "weekly_state", JSON.stringify(payload.weeklyState));
+
+      if (syncCloud && db && cloudUser) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "users", uid), { progress: payload }, { merge: true });
+        } catch (err) {
+          console.error("Progress cloud sync error:", err);
+        }
+      }
     }
+
+    function hydrateProgressFromCloudIfNewer(cloudProgress) {
+      if (!currentUser || !cloudProgress || typeof cloudProgress !== "object") return;
+      const cloudTime = Date.parse(cloudProgress.updatedAt || "") || 0;
+      const localWeekly = weeklyState?.weekKey || "";
+      const cloudWeekly = cloudProgress.weeklyState?.weekKey || "";
+      const cloudTotalXp = Number(cloudProgress.weeklyState?.xpTotal || 0);
+      const localTotalXp = Number(weeklyState?.xpTotal || 0);
+      const shouldTakeCloud = (cloudTotalXp > localTotalXp) || (cloudTime > 0 && localTotalXp === 0 && (cloudProgress.masteredIds?.length || 0) > userMasteredIds.size);
+      if (!shouldTakeCloud && localWeekly === cloudWeekly) return;
+
+      if (Array.isArray(cloudProgress.masteredIds)) userMasteredIds = new Set(cloudProgress.masteredIds);
+      if (Array.isArray(cloudProgress.missedIds)) userMissedIds = new Set(cloudProgress.missedIds);
+      if (cloudProgress.topicStats) userTopicStats = normalizeTopicStats(cloudProgress.topicStats);
+      if (cloudProgress.subtopicStats) userSubtopicStats = cloudProgress.subtopicStats;
+      if (cloudProgress.chapterStats) userChapterStats = cloudProgress.chapterStats;
+      if (Array.isArray(cloudProgress.sessionHistory)) userSessionHistory = cloudProgress.sessionHistory;
+      if (cloudProgress.weeklyState) {
+        weeklyState = cloudProgress.weeklyState.weekKey === getCurrentWeekKey()
+          ? cloudProgress.weeklyState
+          : { ...createEmptyWeeklyState(), xpTotal: Number(cloudProgress.weeklyState.xpTotal || 0) };
+      }
+      savePersonalProgressForUser(false);
+      rebuildMergedQuestions();
+      if (!document.getElementById("view-missions").classList.contains("hidden")) renderMissionsView();
+      if (!document.getElementById("view-analytics").classList.contains("hidden")) renderAnalyticsView();
+    }
+
+    let userMasteredIds = new Set();
+    let userMissedIds = new Set();
+    let userTopicStats = createEmptyTopicStats();
+    let userSubtopicStats = {};
+    let userChapterStats = {};
+    let userSessionHistory = [];
+    let weeklyState = createEmptyWeeklyState();
 
     let leaderboardMap = new Map(SEED_LEADERBOARD.map((x) => [x.id, x]));
     let usersRegistryMap = new Map();
@@ -1850,25 +2032,69 @@
         : "text-slate-600 py-2 rounded-lg";
     };
 
+    let allowBankAdminGateBypass = false;
+
+    window.openBankAsAdminGate = function () {
+      allowBankAdminGateBypass = true;
+      switchView("bank");
+    };
+
+    window.switchGateAuthTab = function (tab) {
+      const isLogin = tab === "login";
+      document.getElementById("gate-form-login").classList.toggle("hidden", !isLogin);
+      document.getElementById("gate-form-register").classList.toggle("hidden", isLogin);
+      document.getElementById("gate-tab-login").className = isLogin
+        ? "bg-white text-navy-900 py-2.5 rounded-lg shadow-2xs transition"
+        : "text-slate-600 py-2.5 rounded-lg transition";
+      document.getElementById("gate-tab-register").className = !isLogin
+        ? "bg-white text-navy-900 py-2.5 rounded-lg shadow-2xs transition"
+        : "text-slate-600 py-2.5 rounded-lg transition";
+    };
+
+    window.submitGateLogin = function () {
+      document.getElementById("login-student-id").value = document.getElementById("gate-login-student-id").value;
+      document.getElementById("login-password").value = document.getElementById("gate-login-password").value;
+      window.submitLogin();
+      document.getElementById("gate-login-password").value = "";
+    };
+
+    window.submitGateRegister = async function () {
+      document.getElementById("reg-student-id").value = document.getElementById("gate-reg-student-id").value;
+      document.getElementById("reg-fullname").value = document.getElementById("gate-reg-fullname").value;
+      document.getElementById("reg-corps").value = document.getElementById("gate-reg-corps").value;
+      document.getElementById("reg-password").value = document.getElementById("gate-reg-password").value;
+      await window.submitRegister();
+      document.getElementById("gate-reg-password").value = "";
+    };
+
     function applyUserSession(userObj) {
       currentUser = userObj;
       const statusEl = document.getElementById("active-user-display");
       if (userObj) {
+        allowBankAdminGateBypass = false;
         safeStorageSet("afaps_current_user", JSON.stringify(userObj));
+        loadPersonalProgressForUser(userObj.studentId);
+        const cloudAcc = usersRegistryMap.get(userObj.studentId);
+        if (cloudAcc?.progress) hydrateProgressFromCloudIfNewer(cloudAcc.progress);
         statusEl.textContent = `${userObj.name} (${userObj.corps})`;
         statusEl.className = "font-bold text-navy-900 mt-1";
-        document.getElementById("analytics-user-tag").textContent = `ผู้เข้าสอบ: ${userObj.name} (${userObj.corps})`;
+        document.getElementById("analytics-user-tag").textContent = `ผู้เข้าสอบ: ${userObj.name} (${userObj.corps}) • ข้อมูลส่วนตัว`;
         document.getElementById("btn-header-login").classList.add("hidden");
         document.getElementById("btn-header-logout").classList.remove("hidden");
       } else {
         safeStorageRemove("afaps_current_user");
+        resetPersonalProgressInMemory();
         statusEl.textContent = "ยังไม่ได้เข้าสู่ระบบ";
         statusEl.className = "font-bold text-rose-600 mt-1";
         document.getElementById("analytics-user-tag").textContent = "ผู้เข้าสอบ: ยังไม่ได้เข้าสู่ระบบ";
         document.getElementById("btn-header-login").classList.remove("hidden");
         document.getElementById("btn-header-logout").classList.add("hidden");
       }
+      rebuildMergedQuestions();
       updateExamAuthGate();
+      // Refresh currently visible view
+      const curView = window.__currentActiveView || "exam";
+      switchView(curView);
     }
 
     window.submitRegister = async function () {
@@ -1928,18 +2154,27 @@
       document.getElementById("exam-active-panel").classList.add("hidden");
       document.getElementById("exam-result-panel").classList.add("hidden");
       document.getElementById("exam-setup-panel").classList.remove("hidden");
+      allowBankAdminGateBypass = false;
+      window.__currentActiveView = "exam";
       lockAdminMode();
       applyUserSession(null);
-      showToast("ออกจากระบบเรียบร้อยแล้ว (ไม่สามารถทำข้อสอบได้จนกว่าจะ Log in ใหม่)", "info");
+      showToast("ออกจากระบบและซ่อนสถิติส่วนตัวเรียบร้อยแล้ว", "info");
     };
 
     // =========================================================================
     // NAVIGATION & VIEWS
     // =========================================================================
     window.switchView = function (viewName) {
+      window.__currentActiveView = viewName;
+      const isAdminBypass = (viewName === "bank" && (isAuthorizedAdmin() || allowBankAdminGateBypass));
+      const needsAuth = !currentUser && !isAdminBypass;
+
+      const navBar = document.getElementById("main-nav-bar");
+      if (navBar) navBar.classList.toggle("hidden", needsAuth && !isAdminBypass);
+
       ["chapters", "exam", "missions", "analytics", "leaderboard", "bank"].forEach((v) => {
         const sec = document.getElementById(`view-${v}`);
-        if (sec) sec.classList.toggle("hidden", v !== viewName);
+        if (sec) sec.classList.toggle("hidden", needsAuth || v !== viewName);
         const btn = document.getElementById(`nav-${v}`);
         if (!btn) return;
         if (v === viewName) {
@@ -1948,6 +2183,12 @@
           btn.className = "nav-btn text-slate-600 hover:bg-white hover:text-navy-900 font-medium text-xs sm:text-sm px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0";
         }
       });
+
+      const gate = document.getElementById("view-auth-gate");
+      if (gate) {
+        gate.classList.toggle("hidden", !needsAuth);
+        if (needsAuth) return;
+      }
 
       if (viewName === "chapters") renderChaptersView();
       if (viewName === "exam") updateExamAuthGate();
@@ -2245,7 +2486,7 @@
       );
       if (!ok) return;
       userMasteredIds.clear();
-      safeStorageSet("afaps_mastered_ids", "[]");
+      await savePersonalProgressForUser(true);
       rebuildMergedQuestions();
       showToast("ล้างประวัติข้อที่ผ่านแล้วเรียบร้อย", "info");
     };
@@ -2519,13 +2760,7 @@
       });
       if (userSessionHistory.length > 20) userSessionHistory = userSessionHistory.slice(0, 20);
 
-      safeStorageSet("afaps_mastered_ids", JSON.stringify(Array.from(userMasteredIds)));
-      safeStorageSet("afaps_missed_ids", JSON.stringify(Array.from(userMissedIds)));
-      safeStorageSet("afaps_topic_stats", JSON.stringify(userTopicStats));
-      safeStorageSet("afaps_subtopic_stats", JSON.stringify(userSubtopicStats));
-      safeStorageSet("afaps_chapter_stats", JSON.stringify(userChapterStats));
-      safeStorageSet("afaps_session_history", JSON.stringify(userSessionHistory));
-      safeStorageSet("afaps_weekly_state", JSON.stringify(weeklyState));
+      await savePersonalProgressForUser(true);
 
       if (currentUser) {
         const prev = leaderboardMap.get(currentUser.studentId) || {
@@ -3038,6 +3273,13 @@
       const thaiLabels = ["ก.", "ข.", "ค.", "ง.", "จ."];
       const listEl = document.getElementById("bank-printable-list");
 
+      if (!currentUser && !adminUnlocked) {
+        listEl.innerHTML = `<div class="bg-white border border-amber-200 rounded-2xl p-8 text-center text-sm text-amber-900"><i class="fa-solid fa-lock text-amber-600 mr-1.5"></i>กรุณากรอกรหัสผ่านผู้ดูแลด้านบน หรือเข้าสู่ระบบนักเรียนเพื่อเปิดดูรายการข้อสอบ</div>`;
+        const loadMoreWrap = document.getElementById("bank-load-more-wrap");
+        if (loadMoreWrap) loadMoreWrap.classList.add("hidden");
+        return;
+      }
+
       if (filtered.length === 0) {
         listEl.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">ไม่พบข้อสอบในหมวดหมู่ที่เลือก</div>`;
       } else {
@@ -3213,7 +3455,11 @@
 
           onSnapshot(collection(db, "artifacts", appId, "public", "data", "users"), (snap) => {
             snap.forEach((d) => {
-              usersRegistryMap.set(d.id, d.data());
+              const data = d.data();
+              usersRegistryMap.set(d.id, data);
+              if (currentUser && d.id === currentUser.studentId && data?.progress) {
+                hydrateProgressFromCloudIfNewer(data.progress);
+              }
             });
           });
         });
