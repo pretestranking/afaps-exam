@@ -828,6 +828,67 @@
         </button>
       </div>
 
+      <!-- Admin User Management Panel (Hidden until Admin Unlocked) -->
+      <div id="admin-users-panel" class="hidden bg-white border border-slate-200 rounded-2xl p-5 space-y-4 shadow-xs no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
+              <i class="fa-solid fa-users-gear text-indigo-600"></i>
+              <span>จัดการผู้เข้าสอบ (เพิ่ม / แก้ไข / รีเซ็ตรหัสผ่าน / ลบบัญชี)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">ข้อมูลซิงค์กับ Firestore collection <span class="font-mono">users</span> ทุกเครื่องทันที</p>
+          </div>
+          <span id="admin-users-count-pill" class="bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-extrabold px-3 py-1 rounded-full">0 คน</span>
+        </div>
+
+        <!-- Add / Edit User Form -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span id="admin-user-form-title" class="text-xs font-extrabold text-navy-900">เพิ่มผู้เข้าสอบใหม่</span>
+            <button id="admin-user-cancel-edit" type="button" onclick="resetAdminUserForm()" class="hidden text-xs text-slate-500 hover:text-rose-600 underline">ยกเลิกการแก้ไข</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input id="admin-u-id" type="text" value="" placeholder="รหัสประจำตัว เช่น 68001" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-navy-900" />
+            <input id="admin-u-name" type="text" value="" placeholder="ชื่อ-นามสกุล / นามเรียกขาน" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-navy-900" />
+            <select id="admin-u-corps" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+              <option value="ทบ.">ทบ. (จปร.)</option>
+              <option value="ทร.">ทร. (นายเรือ)</option>
+              <option value="ทอ.">ทอ. (นายเรืออากาศ)</option>
+              <option value="ตร.">ตร. (นายร้อยตำรวจ)</option>
+            </select>
+            <input id="admin-u-password" type="text" value="" placeholder="รหัสผ่าน / PIN" autocomplete="off" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-navy-900" />
+            <button type="button" onclick="adminSaveUser()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk text-amber-400"></i>
+              <span id="admin-user-save-label">บันทึกผู้เข้าสอบ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & User Table -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <input id="admin-user-search" type="text" oninput="renderAdminUsersList()" placeholder="ค้นหารหัส ชื่อ หรือเหล่า..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-full sm:w-72 focus:outline-none focus:border-navy-900" />
+          <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer font-medium">
+            <input id="admin-show-passwords" type="checkbox" onchange="renderAdminUsersList()" class="rounded border-slate-300" />
+            <span>แสดงรหัสผ่านในตาราง</span>
+          </label>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="py-2.5 px-3 rounded-tl-lg">รหัสประจำตัว</th>
+                <th class="py-2.5 px-3">ชื่อผู้เข้าสอบ</th>
+                <th class="py-2.5 px-3">เหล่า</th>
+                <th class="py-2.5 px-3">รหัสผ่าน</th>
+                <th class="py-2.5 px-3 text-center">ยศ / XP</th>
+                <th class="py-2.5 px-3 text-right rounded-tr-lg">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Archived Snapshot Questions (Admin Restore Area) -->
       <div id="archived-questions-section" class="hidden bg-slate-50 border border-slate-300 rounded-2xl p-5 space-y-3 no-print">
         <div class="flex items-center justify-between">
@@ -921,7 +982,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, collection, onSnapshot, writeBatch
+      getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot, writeBatch
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const DEFAULT_FIREBASE_CONFIG = {
@@ -1979,6 +2040,9 @@
       document.getElementById("admin-unlock-form").classList.toggle("hidden", unlocked);
       document.getElementById("admin-unlocked-bar").classList.toggle("hidden", !unlocked);
       document.getElementById("admin-import-panel").classList.toggle("hidden", !unlocked);
+      const usersPanel = document.getElementById("admin-users-panel");
+      if (usersPanel) usersPanel.classList.toggle("hidden", !unlocked);
+      if (unlocked) renderAdminUsersList();
       document.getElementById("btn-toggle-header-editor").classList.toggle("hidden", !unlocked);
       document.getElementById("logo-upload-btn").classList.toggle("hidden", !unlocked);
       renderBankView();
@@ -2006,6 +2070,161 @@
       syncAdminUiVisibility();
       showToast("ล็อกสิทธิ์ผู้ดูแลเรียบร้อยแล้ว", "info");
     };
+
+    // =========================================================================
+    // ADMIN USER MANAGEMENT (ADD / EDIT / DELETE / RESET PASSWORD)
+    // =========================================================================
+    let editingStudentId = null;
+
+    window.resetAdminUserForm = function () {
+      editingStudentId = null;
+      const idEl = document.getElementById("admin-u-id");
+      if (idEl) { idEl.value = ""; idEl.disabled = false; }
+      document.getElementById("admin-u-name").value = "";
+      document.getElementById("admin-u-corps").value = "ทบ.";
+      document.getElementById("admin-u-password").value = "";
+      document.getElementById("admin-user-form-title").textContent = "เพิ่มผู้เข้าสอบใหม่";
+      document.getElementById("admin-user-save-label").textContent = "บันทึกผู้เข้าสอบ";
+      document.getElementById("admin-user-cancel-edit").classList.add("hidden");
+    };
+
+    window.adminEditUser = function (studentId) {
+      if (!isAuthorizedAdmin()) return;
+      const acc = usersRegistryMap.get(studentId);
+      if (!acc) return;
+      editingStudentId = studentId;
+      const idEl = document.getElementById("admin-u-id");
+      idEl.value = acc.studentId || studentId;
+      idEl.disabled = true;
+      document.getElementById("admin-u-name").value = acc.name || "";
+      document.getElementById("admin-u-corps").value = acc.corps || "ทบ.";
+      document.getElementById("admin-u-password").value = acc.password || "";
+      document.getElementById("admin-user-form-title").textContent = `แก้ไขข้อมูลผู้เข้าสอบ: ${studentId}`;
+      document.getElementById("admin-user-save-label").textContent = "อัปเดตข้อมูล";
+      document.getElementById("admin-user-cancel-edit").classList.remove("hidden");
+      document.getElementById("admin-u-name").focus();
+    };
+
+    window.adminSaveUser = async function () {
+      if (!isAuthorizedAdmin()) {
+        showToast("สงวนสิทธิ์เฉพาะผู้ดูแลระบบเท่านั้น", "error");
+        return;
+      }
+      const studentId = (editingStudentId || document.getElementById("admin-u-id").value).trim();
+      const name = document.getElementById("admin-u-name").value.trim();
+      const corps = document.getElementById("admin-u-corps").value;
+      const password = document.getElementById("admin-u-password").value.trim();
+
+      if (!studentId || !name || password.length < 4) {
+        showToast("กรุณากรอกรหัสประจำตัว ชื่อ และรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)", "warning");
+        return;
+      }
+      if (!editingStudentId && usersRegistryMap.has(studentId)) {
+        showToast("มีรหัสประจำตัวนี้อยู่ในระบบแล้ว กดปุ่มแก้ไขในตารางได้เลย", "warning");
+        return;
+      }
+
+      const existing = usersRegistryMap.get(studentId) || {};
+      const updated = { ...existing, studentId, name, corps, password };
+      usersRegistryMap.set(studentId, updated);
+
+      try {
+        if (db && cloudUser) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "users", studentId), updated, { merge: true });
+          // Sync display name/corps on leaderboard if user already has an entry
+          if (leaderboardMap.has(studentId)) {
+            const lb = leaderboardMap.get(studentId);
+            lb.name = name;
+            lb.corps = corps;
+            await setDoc(doc(db, "artifacts", appId, "public", "data", "leaderboard", studentId), { name, corps }, { merge: true });
+          }
+        }
+        showToast(editingStudentId ? `อัปเดตข้อมูล ${studentId} เรียบร้อยแล้ว` : `เพิ่มผู้เข้าสอบ ${studentId} เรียบร้อยแล้ว`, "success");
+        resetAdminUserForm();
+        renderAdminUsersList();
+      } catch (err) {
+        console.error("Admin save user error:", err);
+        showToast("ไม่สามารถบันทึกข้อมูลผู้เข้าสอบได้", "error");
+      }
+    };
+
+    window.adminDeleteUser = async function (studentId) {
+      if (!isAuthorizedAdmin()) return;
+      const acc = usersRegistryMap.get(studentId);
+      const label = acc ? `${acc.name} (${studentId})` : studentId;
+      const ok = await showConfirmModal(
+        `ยืนยันลบบัญชีผู้เข้าสอบ "${label}" ออกจากระบบ?
+(รวมถึงลบชื่อออกจากตารางอันดับด้วย)`,
+        "ลบผู้เข้าสอบ"
+      );
+      if (!ok) return;
+
+      try {
+        usersRegistryMap.delete(studentId);
+        leaderboardMap.delete(studentId);
+        if (db && cloudUser) {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "users", studentId));
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "leaderboard", studentId));
+        }
+        if (editingStudentId === studentId) resetAdminUserForm();
+        renderAdminUsersList();
+        showToast(`ลบบัญชี ${studentId} เรียบร้อยแล้ว`, "success");
+      } catch (err) {
+        console.error("Admin delete user error:", err);
+        showToast("ไม่สามารถลบบัญชีผู้เข้าสอบได้", "error");
+      }
+    };
+
+    window.renderAdminUsersList = function () {
+      const tbody = document.getElementById("admin-users-tbody");
+      const countPill = document.getElementById("admin-users-count-pill");
+      if (!tbody || !isAuthorizedAdmin()) return;
+
+      const showPw = Boolean(document.getElementById("admin-show-passwords")?.checked);
+      const search = (document.getElementById("admin-user-search")?.value || "").trim().toLowerCase();
+
+      let list = Array.from(usersRegistryMap.entries()).map(([id, data]) => ({ ...data, studentId: data.studentId || id }));
+      list.sort((a, b) => String(a.studentId).localeCompare(String(b.studentId)));
+      if (countPill) countPill.textContent = `${list.length} คน`;
+
+      if (search) {
+        list = list.filter((u) =>
+          String(u.studentId || "").toLowerCase().includes(search) ||
+          String(u.name || "").toLowerCase().includes(search) ||
+          String(u.corps || "").toLowerCase().includes(search)
+        );
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">ไม่พบรายการผู้เข้าสอบ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((u) => {
+        const xp = Number(u.progress?.weeklyState?.xpTotal ?? leaderboardMap.get(u.studentId)?.xpTotal ?? 0);
+        const rank = getRankFromXp(xp);
+        const pwDisplay = showPw ? escapeHtml(u.password || "-") : "••••••";
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-mono font-bold text-navy-900">${escapeHtml(u.studentId)}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(u.name || "-")}</td>
+            <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getCorpsBadgeStyle(u.corps || "ทบ.")}">${escapeHtml(u.corps || "ทบ.")}</span></td>
+            <td class="py-2.5 px-3 font-mono text-slate-600">${pwDisplay}</td>
+            <td class="py-2.5 px-3 text-center">
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${rank.badgeCls}">Lv.${rank.level} · ${xp.toLocaleString()} XP</span>
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+              <button type="button" onclick="adminEditUser('${escapeHtml(u.studentId)}')" class="bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 font-bold px-2.5 py-1 rounded-lg transition">
+                <i class="fa-solid fa-pen"></i> แก้ไข
+              </button>
+              <button type="button" onclick="adminDeleteUser('${escapeHtml(u.studentId)}')" class="bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold px-2.5 py-1 rounded-lg transition">
+                <i class="fa-solid fa-trash-can"></i> ลบ
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
 
     // =========================================================================
     // AUTHENTICATION MODAL & ACCOUNT SYNC
@@ -3461,6 +3680,7 @@
                 hydrateProgressFromCloudIfNewer(data.progress);
               }
             });
+            if (isAuthorizedAdmin()) renderAdminUsersList();
           });
         });
       } catch (err) {
