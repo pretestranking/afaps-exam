@@ -2807,22 +2807,20 @@
       const cleanSvg = repairSvgMarkup(q.svg || "");
       if (!q.hasDiagram || cleanSvg) return "";
       const chMeta = CHAPTER_MAP[q.chapterId];
-      if (!chMeta) {
-        return `<div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-3.5 py-2.5 text-xs font-semibold flex items-center gap-2"><i class="fa-solid fa-image text-amber-600"></i><span>ข้อนี้มีภาพประกอบในข้อสอบต้นฉบับ</span></div>`;
-      }
+      const safeId = escapeHtml(q.id || "");
+      const imgSrc = `./images/${encodeURIComponent(q.id || "")}.png`;
       const pageNum = q.pdfPage ? Number(q.pdfPage) : null;
       const pageLabel = pageNum ? `หน้า ${pageNum}` : "";
-      const directHref = pageNum ? `./pdfs/${chMeta.id}.pdf#page=${pageNum}` : `./pdfs/${chMeta.id}.pdf`;
-      return `
-        <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      const fallbackHtml = chMeta ? `
+        <div class="diagram-fallback hidden bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-3.5 py-2.5 text-xs flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5 font-semibold">
             <i class="fa-solid fa-image text-amber-600"></i>
-            <span>มีรูปประกอบใน PDF ${chMeta.id}</span>
+            <span>ยังโหลดรูปไม่สำเร็จ (${safeId}.png) — ดูรูปสำรองใน PDF ${chMeta.id}</span>
             ${pageNum ? `<span class="bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md">${pageLabel}</span>` : ""}
             <span class="text-amber-800">(${escapeHtml(q.sourceRef || q.id)})</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <a href="${directHref}" target="_blank" rel="noopener noreferrer" class="bg-navy-900 hover:bg-navy-800 text-white font-bold px-3 py-1 rounded-lg transition inline-flex items-center gap-1.5">
+            <a href="${pageNum ? `./pdfs/${chMeta.id}.pdf#page=${pageNum}` : `./pdfs/${chMeta.id}.pdf`}" target="_blank" rel="noopener noreferrer" class="bg-navy-900 hover:bg-navy-800 text-white font-bold px-3 py-1 rounded-lg transition inline-flex items-center gap-1.5">
               <i class="fa-regular fa-file-pdf text-amber-400"></i>
               <span>${pageNum ? `เปิดตรงหน้า ${pageNum}` : `เปิด PDF ${chMeta.id}`}</span>
             </a>
@@ -2831,6 +2829,27 @@
               <span>Drive</span>
             </a>
           </div>
+        </div>
+      ` : `<div class="diagram-fallback hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl px-3.5 py-2.5 text-xs font-semibold items-center gap-2"><i class="fa-solid fa-image text-amber-600"></i><span>ข้อนี้มีภาพประกอบในข้อสอบต้นฉบับ (${safeId})</span></div>`;
+      return `
+        <div class="diagram-img-wrap">
+          <div class="diagram-img-box bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-2 text-[11px] text-slate-500">
+              <span class="font-bold text-slate-700 inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-image text-sky-600"></i>
+                <span>รูปประกอบโจทย์ ${safeId}</span>
+                ${q.sourceRef ? `<span class="text-slate-400 font-normal">(${escapeHtml(q.sourceRef)})</span>` : ""}
+              </span>
+              <a href="${imgSrc}" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:text-sky-900 font-semibold inline-flex items-center gap-1 shrink-0">
+                <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                <span>ขยายรูป</span>
+              </a>
+            </div>
+            <img src="${imgSrc}" alt="รูปประกอบโจทย์ ${safeId}" loading="lazy"
+                 class="w-full max-w-2xl max-h-[420px] object-contain mx-auto rounded-lg bg-white"
+                 onerror="const w=this.closest('.diagram-img-wrap');if(w){const b=w.querySelector('.diagram-img-box');if(b)b.classList.add('hidden');const f=w.querySelector('.diagram-fallback');if(f){f.classList.remove('hidden');f.classList.add('flex');}}" />
+          </div>
+          ${fallbackHtml}
         </div>
       `;
     }
