@@ -474,6 +474,31 @@
           </div>
         </div>
 
+        <!-- Character Level & Rank Progression Banner -->
+        <div id="missions-rank-card" class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-3.5">
+            <div id="missions-rank-icon-box" class="w-12 h-12 rounded-2xl bg-amber-400 text-navy-950 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="missions-rank-title" class="text-sm sm:text-base font-extrabold">เด็กๆ</span>
+                <span id="missions-rank-level" class="text-[11px] font-extrabold bg-amber-400 text-navy-950 px-2.5 py-0.5 rounded-full">Lv.1</span>
+              </div>
+              <div id="missions-rank-sub" class="text-xs text-slate-300 mt-0.5">สะสม XP เพื่อเลื่อนยศและขึ้นอันดับ XP สะสมสูงสุด</div>
+            </div>
+          </div>
+          <div class="w-full sm:w-64 space-y-1.5">
+            <div class="flex justify-between text-[11px] font-bold text-slate-200">
+              <span id="missions-rank-xp-progress">0 / 300 XP</span>
+              <span id="missions-rank-next-label">ถัดไป Lv.2</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+              <div id="missions-rank-bar" class="h-full bg-amber-400 transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
             <div class="text-slate-500">ข้อที่ทำสัปดาห์นี้</div>
@@ -538,28 +563,30 @@
     <!-- VIEW 4: LEADERBOARD -->
     <section id="view-leaderboard" class="hidden space-y-6">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div>
-            <h2 class="text-lg font-extrabold text-navy-900">ตารางอันดับคะแนนผู้เข้าสอบ (Top Ranking)</h2>
-            <p class="text-xs text-slate-500">ไฮไลต์สีทองสำหรับผู้ทำคะแนนสูงสุดในแต่ละกลุ่มวิชา (ซิงค์เรียลไทม์)</p>
+            <h2 class="text-lg font-extrabold text-navy-900">ตารางอันดับผู้เข้าสอบ (Top Ranking)</h2>
+            <p id="leaderboard-subtitle" class="text-xs text-slate-500">แข่งขัน XP รายสัปดาห์ (รีเซ็ตทุกวันจันทร์), XP สะสมพร้อมระดับยศ/Level และคะแนนรายวิชา</p>
           </div>
           <div id="leaderboard-corps-filter" class="flex flex-wrap gap-1.5"></div>
         </div>
 
+        <!-- Leaderboard Mode Switcher -->
+        <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl w-fit">
+          <button onclick="setLeaderboardMode('weekly_xp')" id="lb-mode-weekly_xp" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition bg-navy-900 text-white shadow-2xs">
+            <i class="fa-solid fa-fire text-amber-400 mr-1"></i>XP สัปดาห์นี้
+          </button>
+          <button onclick="setLeaderboardMode('total_xp')" id="lb-mode-total_xp" class="px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-white">
+            <i class="fa-solid fa-crown text-amber-500 mr-1"></i>XP สะสมสูงสุด & Level
+          </button>
+          <button onclick="setLeaderboardMode('subject')" id="lb-mode-subject" class="px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-white">
+            <i class="fa-solid fa-table-columns text-sky-600 mr-1"></i>คะแนนรายวิชา
+          </button>
+        </div>
+
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-navy-900 text-white">
-                <th class="py-3 px-3 rounded-tl-xl">อันดับ</th>
-                <th class="py-3 px-3">ชื่อผู้เข้าสอบ</th>
-                <th class="py-3 px-3">เหล่า</th>
-                <th class="py-3 px-3 text-center">กลุ่มกลศาสตร์</th>
-                <th class="py-3 px-3 text-center">กลุ่มคลื่น เสียง แสง</th>
-                <th class="py-3 px-3 text-center">กลุ่มไฟฟ้า ความร้อน สสาร</th>
-                <th class="py-3 px-3 text-center">ธรณีฯ</th>
-                <th class="py-3 px-3 text-right rounded-tr-xl">คะแนนรวม</th>
-              </tr>
-            </thead>
+            <thead id="leaderboard-table-head"></thead>
             <tbody id="leaderboard-table-body" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
@@ -1080,11 +1107,25 @@
     const INITIAL_QUESTIONS = RAW_PH_V2_QUESTIONS.map((q, i) => normalizeQuestionRecord(q, i, "AUTO")).filter(Boolean);
 
     const SEED_LEADERBOARD = [
-      { id: "seed_u1", name: "นตท.ธนกฤต (ตัวอย่าง)", corps: "ทบ.", scores: { "กลศาสตร์": 18, "คลื่น/แสง": 14, "ไฟฟ้าฯ": 15, "ธรณีฯ": 12 } },
-      { id: "seed_u2", name: "นตท.ภานุพงศ์ (ตัวอย่าง)", corps: "ทอ.", scores: { "กลศาสตร์": 16, "คลื่น/แสง": 16, "ไฟฟ้าฯ": 17, "ธรณีฯ": 10 } },
-      { id: "seed_u3", name: "นตท.ณัฐพล (ตัวอย่าง)", corps: "ทร.", scores: { "กลศาสตร์": 15, "คลื่น/แสง": 15, "ไฟฟ้าฯ": 13, "ธรณีฯ": 14 } },
-      { id: "seed_u4", name: "นตท.ศุภกร (ตัวอย่าง)", corps: "ตร.", scores: { "กลศาสตร์": 14, "คลื่น/แสง": 13, "ไฟฟ้าฯ": 14, "ธรณีฯ": 15 } }
+      { id: "seed_u1", name: "นตท.ธนกฤต (ตัวอย่าง)", corps: "ทบ.", scores: { "กลศาสตร์": 18, "คลื่น/แสง": 14, "ไฟฟ้าฯ": 15, "ธรณีฯ": 12 }, weeklyKey: "SEED", weeklyXp: 420, weeklyAnswered: 32, weeklyMissionsDone: 3, xpTotal: 2350 },
+      { id: "seed_u2", name: "นตท.ภานุพงศ์ (ตัวอย่าง)", corps: "ทอ.", scores: { "กลศาสตร์": 16, "คลื่น/แสง": 16, "ไฟฟ้าฯ": 17, "ธรณีฯ": 10 }, weeklyKey: "SEED", weeklyXp: 360, weeklyAnswered: 26, weeklyMissionsDone: 2, xpTotal: 1980 },
+      { id: "seed_u3", name: "นตท.ณัฐพล (ตัวอย่าง)", corps: "ทร.", scores: { "กลศาสตร์": 15, "คลื่น/แสง": 15, "ไฟฟ้าฯ": 13, "ธรณีฯ": 14 }, weeklyKey: "SEED", weeklyXp: 290, weeklyAnswered: 21, weeklyMissionsDone: 2, xpTotal: 1260 },
+      { id: "seed_u4", name: "นตท.ศุภกร (ตัวอย่าง)", corps: "ตร.", scores: { "กลศาสตร์": 14, "คลื่น/แสง": 13, "ไฟฟ้าฯ": 14, "ธรณีฯ": 15 }, weeklyKey: "SEED", weeklyXp: 210, weeklyAnswered: 15, weeklyMissionsDone: 1, xpTotal: 640 }
     ];
+
+    function getRankFromXp(xpTotal) {
+      const xp = Math.max(0, Number(xpTotal || 0));
+      const level = Math.floor(xp / 300) + 1;
+      const xpInLevel = xp % 300;
+      const pct = Math.min(100, Math.round((xpInLevel / 300) * 100));
+      if (level >= 13) return { level, xp, xpInLevel, pct, title: "พร้อมเป็นนักเรียนเตรียมทหาร", icon: "fa-crown", badgeCls: "bg-amber-100 text-amber-900 border-amber-300" };
+      if (level >= 11) return { level, xp, xpInLevel, pct, title: "หัวหน้าชั้นเรียน", icon: "fa-medal", badgeCls: "bg-orange-100 text-orange-900 border-orange-300" };
+      if (level >= 9) return { level, xp, xpInLevel, pct, title: "หัวหน้าห้อง", icon: "fa-star", badgeCls: "bg-emerald-100 text-emerald-900 border-emerald-300" };
+      if (level >= 7) return { level, xp, xpInLevel, pct, title: "รองหัวหน้าห้อง", icon: "fa-shield", badgeCls: "bg-indigo-100 text-indigo-900 border-indigo-300" };
+      if (level >= 5) return { level, xp, xpInLevel, pct, title: "คนนั่งแถวหน้า", icon: "fa-glasses", badgeCls: "bg-cyan-100 text-cyan-900 border-cyan-300" };
+      if (level >= 3) return { level, xp, xpInLevel, pct, title: "คนธรรมดา", icon: "fa-user", badgeCls: "bg-sky-100 text-sky-900 border-sky-300" };
+      return { level, xp, xpInLevel, pct, title: "เด็กๆ", icon: "fa-seedling", badgeCls: "bg-slate-100 text-slate-700 border-slate-300" };
+    }
 
     // Weekly Key helper (ISO week starting Monday)
     function getCurrentWeekKey() {
@@ -1104,6 +1145,8 @@
         correct: 0,
         chaptersPracticed: [],
         reviewedMissed: 0,
+        weeklyXp: 0,
+        claimedMissions: [],
         xpTotal: 0,
         sessions: []
       };
@@ -1169,6 +1212,7 @@
     let currentBankCorpsFilter = "ALL";
     let currentBankVisibleLimit = BANK_PAGE_SIZE;
     let currentLeaderboardCorpsFilter = "ALL";
+    let currentLeaderboardMode = "weekly_xp";
 
     let activeExam = {
       questions: [],
@@ -2088,11 +2132,18 @@
       const acc = weeklyState.answered > 0 ? Math.round((weeklyState.correct / weeklyState.answered) * 100) : null;
       const chCount = new Set(weeklyState.chaptersPracticed || []).size;
       const totalXp = Number(weeklyState.xpTotal || 0);
-      const level = Math.floor(totalXp / 300) + 1;
+      const rank = getRankFromXp(totalXp);
 
-      document.getElementById("missions-week-label").textContent = `สัปดาห์ปัจจุบัน: ${weeklyState.weekKey} • รีเซ็ตทุกวันจันทร์อัตโนมัติ (ไม่มีพอร์ทัลผู้ปกครอง)`;
-      document.getElementById("missions-xp-pill").innerHTML = `<i class="fa-solid fa-star text-amber-600 mr-1"></i>${totalXp} XP`;
-      document.getElementById("missions-level-pill").textContent = `Lv.${level}`;
+      document.getElementById("missions-week-label").textContent = `สัปดาห์ปัจจุบัน: ${weeklyState.weekKey} • รีเซ็ตภารกิจทุกวันจันทร์อัตโนมัติ (XP สะสมไม่หาย)`;
+      document.getElementById("missions-xp-pill").innerHTML = `<i class="fa-solid fa-star text-amber-600 mr-1"></i>${totalXp.toLocaleString()} XP`;
+      document.getElementById("missions-level-pill").textContent = `Lv.${rank.level}`;
+      document.getElementById("missions-rank-title").textContent = rank.title;
+      document.getElementById("missions-rank-level").textContent = `Lv.${rank.level}`;
+      document.getElementById("missions-rank-icon-box").innerHTML = `<i class="fa-solid ${rank.icon}"></i>`;
+      document.getElementById("missions-rank-sub").textContent = `XP สัปดาห์นี้: ${Number(weeklyState.weeklyXp || 0).toLocaleString()} XP • สะสมรวม: ${totalXp.toLocaleString()} XP`;
+      document.getElementById("missions-rank-xp-progress").textContent = `${rank.xpInLevel} / 300 XP`;
+      document.getElementById("missions-rank-next-label").textContent = `ถัดไป Lv.${rank.level + 1}`;
+      document.getElementById("missions-rank-bar").style.width = `${rank.pct}%`;
       document.getElementById("mission-stat-answered").textContent = weeklyState.answered;
       document.getElementById("mission-stat-chapters").textContent = `${chCount} / 8`;
       document.getElementById("mission-stat-accuracy").textContent = acc !== null ? `${acc}%` : "-";
@@ -2417,13 +2468,27 @@
         }
       });
 
-      // Update weekly mission progress & XP
+      // Update weekly mission progress, weeklyXp & lifetime xpTotal (+ newly completed mission bonuses)
       weeklyState.answered += total;
       weeklyState.correct += correctCount;
       weeklyState.reviewedMissed = (weeklyState.reviewedMissed || 0) + reviewedMissedThisRun;
       const chSet = new Set([...(weeklyState.chaptersPracticed || []), ...sessionChapters]);
       weeklyState.chaptersPracticed = Array.from(chSet);
-      weeklyState.xpTotal = (weeklyState.xpTotal || 0) + (correctCount * 10) + (total * 2);
+
+      let gainedXp = (correctCount * 10) + (total * 2);
+      const claimedSet = new Set(weeklyState.claimedMissions || []);
+      const currentMissions = getWeeklyMissionsData();
+      currentMissions.forEach((m) => {
+        if (m.done && !claimedSet.has(m.id)) {
+          claimedSet.add(m.id);
+          gainedXp += m.xp;
+          showToast(`ภารกิจสำเร็จ! "${m.title}" รับโบนัส +${m.xp} XP`, "success");
+        }
+      });
+      weeklyState.claimedMissions = Array.from(claimedSet);
+      weeklyState.weeklyXp = (weeklyState.weeklyXp || 0) + gainedXp;
+      weeklyState.xpTotal = (weeklyState.xpTotal || 0) + gainedXp;
+      const weeklyMissionsDoneCount = currentMissions.filter((m) => m.done).length;
 
       const elapsed = Math.max(1, activeExam.totalSeconds - activeExam.secondsLeft);
       const em = Math.floor(elapsed / 60);
@@ -2458,6 +2523,11 @@
         LEADERBOARD_BUCKETS.forEach((b) => {
           prev.scores[b] = (prev.scores[b] || 0) + sessionBucketGains[b];
         });
+        prev.weeklyKey = weeklyState.weekKey;
+        prev.weeklyXp = weeklyState.weeklyXp;
+        prev.weeklyAnswered = weeklyState.answered;
+        prev.weeklyMissionsDone = weeklyMissionsDoneCount;
+        prev.xpTotal = weeklyState.xpTotal;
         leaderboardMap.set(currentUser.studentId, prev);
         if (db && cloudUser) {
           try {
@@ -2701,49 +2771,161 @@
     // =========================================================================
     // LEADERBOARD VIEW
     // =========================================================================
+    window.setLeaderboardMode = function (mode) {
+      currentLeaderboardMode = mode;
+      renderLeaderboardView();
+    };
+
     function renderLeaderboardView() {
+      // Update mode buttons
+      ["weekly_xp", "total_xp", "subject"].forEach((m) => {
+        const btn = document.getElementById(`lb-mode-${m}`);
+        if (!btn) return;
+        btn.className = currentLeaderboardMode === m
+          ? "px-3.5 py-2 rounded-lg text-xs font-extrabold transition bg-navy-900 text-white shadow-2xs"
+          : "px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-white";
+      });
+
       const filterBar = document.getElementById("leaderboard-corps-filter");
       filterBar.innerHTML = CORPS_FILTERS.map((c) => {
         const active = currentLeaderboardCorpsFilter === c;
         return `<button onclick="setLeaderboardFilter('${c}')" class="px-3 py-1 rounded-xl text-xs font-bold border transition ${active ? "bg-navy-900 text-white border-navy-900" : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"}">${c === "ALL" ? "ทุกเหล่า" : c}</button>`;
       }).join("");
 
-      let rows = Array.from(leaderboardMap.values());
+      const curWeek = getCurrentWeekKey();
+      let rows = Array.from(leaderboardMap.values()).map((r) => {
+        const isCurrentWeekOrSeed = r.weeklyKey === curWeek || r.weeklyKey === "SEED";
+        const effWeeklyXp = isCurrentWeekOrSeed ? Number(r.weeklyXp || 0) : 0;
+        const effWeeklyAnswered = isCurrentWeekOrSeed ? Number(r.weeklyAnswered || 0) : 0;
+        const effMissionsDone = isCurrentWeekOrSeed ? Number(r.weeklyMissionsDone || 0) : 0;
+        const effTotalXp = Number(r.xpTotal || 0);
+        return { ...r, effWeeklyXp, effWeeklyAnswered, effMissionsDone, effTotalXp };
+      });
+
       if (currentLeaderboardCorpsFilter !== "ALL") {
         rows = rows.filter((r) => r.corps === currentLeaderboardCorpsFilter);
       }
 
+      const thead = document.getElementById("leaderboard-table-head");
+      const tbody = document.getElementById("leaderboard-table-body");
+      const subtitle = document.getElementById("leaderboard-subtitle");
+
+      if (currentLeaderboardMode === "weekly_xp") {
+        if (subtitle) subtitle.textContent = `เรียงตาม XP ภารกิจสัปดาห์นี้ (${curWeek}) — รีเซ็ตทุกวันจันทร์เพื่อให้ทุกคนแข่งได้เท่าเทียมกัน`;
+        rows.sort((a, b) => b.effWeeklyXp - a.effWeeklyXp || b.effTotalXp - a.effTotalXp);
+        thead.innerHTML = `
+          <tr class="bg-navy-900 text-white">
+            <th class="py-3 px-3 rounded-tl-xl">อันดับ</th>
+            <th class="py-3 px-3">ชื่อผู้เข้าสอบ & ยศ</th>
+            <th class="py-3 px-3">เหล่า</th>
+            <th class="py-3 px-3 text-center">ข้อสัปดาห์นี้</th>
+            <th class="py-3 px-3 text-center">ภารกิจสำเร็จ</th>
+            <th class="py-3 px-3 text-right rounded-tr-xl">XP สัปดาห์นี้</th>
+          </tr>
+        `;
+        tbody.innerHTML = rows.map((r, idx) => {
+          const rank = getRankFromXp(r.effTotalXp);
+          const isTop = idx === 0 && r.effWeeklyXp > 0;
+          return `
+            <tr class="hover:bg-slate-50 ${isTop ? "bg-amber-50/60" : ""}">
+              <td class="py-3 px-3 font-extrabold text-navy-900">${isTop ? '<i class="fa-solid fa-crown text-amber-500 mr-1"></i>' : ""}#${idx + 1}</td>
+              <td class="py-3 px-3">
+                <div class="font-bold text-slate-900">${escapeHtml(r.name)}</div>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border mt-0.5 ${rank.badgeCls}"><i class="fa-solid ${rank.icon} text-[9px]"></i>Lv.${rank.level} · ${rank.title}</span>
+              </td>
+              <td class="py-3 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getCorpsBadgeStyle(r.corps)}">${escapeHtml(r.corps)}</span></td>
+              <td class="py-3 px-3 text-center font-semibold text-slate-700">${r.effWeeklyAnswered} ข้อ</td>
+              <td class="py-3 px-3 text-center font-bold ${r.effMissionsDone >= 4 ? "text-emerald-700" : "text-slate-600"}">${r.effMissionsDone} / 4</td>
+              <td class="py-3 px-3 text-right font-extrabold text-amber-700">${r.effWeeklyXp.toLocaleString()} XP</td>
+            </tr>
+          `;
+        }).join("");
+        return;
+      }
+
+      if (currentLeaderboardMode === "total_xp") {
+        if (subtitle) subtitle.textContent = "เรียงตาม XP สะสมตลอดกาลพร้อมระดับ Level และยศพัฒนาการตัวละคร (ทุก 300 XP = +1 Level)";
+        rows.sort((a, b) => b.effTotalXp - a.effTotalXp);
+        thead.innerHTML = `
+          <tr class="bg-navy-900 text-white">
+            <th class="py-3 px-3 rounded-tl-xl">อันดับ</th>
+            <th class="py-3 px-3">ชื่อผู้เข้าสอบ & ยศ</th>
+            <th class="py-3 px-3">เหล่า</th>
+            <th class="py-3 px-3 text-center">Level & ความคืบหน้า</th>
+            <th class="py-3 px-3 text-center">XP สัปดาห์นี้</th>
+            <th class="py-3 px-3 text-right rounded-tr-xl">XP สะสมรวม</th>
+          </tr>
+        `;
+        tbody.innerHTML = rows.map((r, idx) => {
+          const rank = getRankFromXp(r.effTotalXp);
+          const isTop = idx === 0 && r.effTotalXp > 0;
+          return `
+            <tr class="hover:bg-slate-50 ${isTop ? "bg-amber-50/60" : ""}">
+              <td class="py-3 px-3 font-extrabold text-navy-900">${isTop ? '<i class="fa-solid fa-crown text-amber-500 mr-1"></i>' : ""}#${idx + 1}</td>
+              <td class="py-3 px-3">
+                <div class="font-bold text-slate-900">${escapeHtml(r.name)}</div>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border mt-0.5 ${rank.badgeCls}"><i class="fa-solid ${rank.icon} text-[9px]"></i>${rank.title}</span>
+              </td>
+              <td class="py-3 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getCorpsBadgeStyle(r.corps)}">${escapeHtml(r.corps)}</span></td>
+              <td class="py-3 px-3">
+                <div class="max-w-[140px] mx-auto space-y-1">
+                  <div class="flex justify-between text-[10px] font-bold text-navy-900">
+                    <span>Lv.${rank.level}</span>
+                    <span class="text-slate-500">${rank.xpInLevel}/300</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-indigo-600" style="width: ${rank.pct}%"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3 text-center font-semibold text-slate-600">${r.effWeeklyXp.toLocaleString()}</td>
+              <td class="py-3 px-3 text-right font-extrabold text-navy-900">${r.effTotalXp.toLocaleString()} XP</td>
+            </tr>
+          `;
+        }).join("");
+        return;
+      }
+
+      // Default: original 4-bucket subject score leaderboard
+      if (subtitle) subtitle.textContent = "ไฮไลต์สีทองสำหรับผู้ทำคะแนนสูงสุดในแต่ละกลุ่มวิชา (ซิงค์เรียลไทม์)";
+      thead.innerHTML = `
+        <tr class="bg-navy-900 text-white">
+          <th class="py-3 px-3 rounded-tl-xl">อันดับ</th>
+          <th class="py-3 px-3">ชื่อผู้เข้าสอบ</th>
+          <th class="py-3 px-3">เหล่า</th>
+          <th class="py-3 px-3 text-center">กลุ่มกลศาสตร์</th>
+          <th class="py-3 px-3 text-center">กลุ่มคลื่น เสียง แสง</th>
+          <th class="py-3 px-3 text-center">กลุ่มไฟฟ้า ความร้อน สสาร</th>
+          <th class="py-3 px-3 text-center">ธรณีฯ</th>
+          <th class="py-3 px-3 text-right rounded-tr-xl">คะแนนรวม</th>
+        </tr>
+      `;
       const maxPerTopic = {};
       LEADERBOARD_BUCKETS.forEach((t) => {
         maxPerTopic[t] = Math.max(1, ...rows.map((r) => r.scores?.[t] || 0));
       });
-
       rows.sort((a, b) => {
         const sumA = LEADERBOARD_BUCKETS.reduce((acc, t) => acc + (a.scores?.[t] || 0), 0);
         const sumB = LEADERBOARD_BUCKETS.reduce((acc, t) => acc + (b.scores?.[t] || 0), 0);
         return sumB - sumA;
       });
-
-      document.getElementById("leaderboard-table-body").innerHTML = rows
-        .map((r, idx) => {
-          const total = LEADERBOARD_BUCKETS.reduce((acc, t) => acc + (r.scores?.[t] || 0), 0);
-          const topicCells = LEADERBOARD_BUCKETS.map((t) => {
-            const val = r.scores?.[t] || 0;
-            const isTop = val > 0 && val === maxPerTopic[t];
-            return `<td class="py-3 px-3 text-center ${isTop ? "bg-amber-50 font-extrabold text-amber-800" : "text-slate-600"}">${val}${isTop ? ' <i class="fa-solid fa-crown text-amber-500 text-[10px]"></i>' : ""}</td>`;
-          }).join("");
-
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="py-3 px-3 font-extrabold text-navy-900">#${idx + 1}</td>
-              <td class="py-3 px-3 font-bold text-slate-800">${escapeHtml(r.name)}</td>
-              <td class="py-3 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getCorpsBadgeStyle(r.corps)}">${escapeHtml(r.corps)}</span></td>
-              ${topicCells}
-              <td class="py-3 px-3 text-right font-extrabold text-navy-900">${total}</td>
-            </tr>
-          `;
-        })
-        .join("");
+      tbody.innerHTML = rows.map((r, idx) => {
+        const total = LEADERBOARD_BUCKETS.reduce((acc, t) => acc + (r.scores?.[t] || 0), 0);
+        const topicCells = LEADERBOARD_BUCKETS.map((t) => {
+          const val = r.scores?.[t] || 0;
+          const isTop = val > 0 && val === maxPerTopic[t];
+          return `<td class="py-3 px-3 text-center ${isTop ? "bg-amber-50 font-extrabold text-amber-800" : "text-slate-600"}">${val}${isTop ? ' <i class="fa-solid fa-crown text-amber-500 text-[10px]"></i>' : ""}</td>`;
+        }).join("");
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-3 font-extrabold text-navy-900">#${idx + 1}</td>
+            <td class="py-3 px-3 font-bold text-slate-800">${escapeHtml(r.name)}</td>
+            <td class="py-3 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getCorpsBadgeStyle(r.corps)}">${escapeHtml(r.corps)}</span></td>
+            ${topicCells}
+            <td class="py-3 px-3 text-right font-extrabold text-navy-900">${total}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     window.setLeaderboardFilter = function (corps) {
