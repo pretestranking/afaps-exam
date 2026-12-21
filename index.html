@@ -239,8 +239,8 @@
 
           <div id="gate-form-login" class="space-y-3.5">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัวผู้เข้าสอบ (Student ID)</label>
-              <input id="gate-login-student-id" type="text" value="" placeholder="เช่น 68001" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์</label>
+              <input id="gate-login-student-id" type="tel" inputmode="numeric" value="" placeholder="เช่น 0812345678" autocomplete="tel" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน / PIN</label>
@@ -254,8 +254,8 @@
 
           <div id="gate-form-register" class="hidden space-y-3.5">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัว (ตั้งเองไม่ซ้ำ)</label>
-              <input id="gate-reg-student-id" type="text" value="" placeholder="เช่น 68105" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์ (ใช้สำหรับเข้าสู่ระบบ)</label>
+              <input id="gate-reg-student-id" type="tel" inputmode="numeric" value="" placeholder="เช่น 0812345678" autocomplete="tel" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล หรือ นามเรียกขาน</label>
@@ -848,7 +848,7 @@
             <button id="admin-user-cancel-edit" type="button" onclick="resetAdminUserForm()" class="hidden text-xs text-slate-500 hover:text-rose-600 underline">ยกเลิกการแก้ไข</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            <input id="admin-u-id" type="text" value="" placeholder="รหัสประจำตัว เช่น 68001" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-navy-900" />
+            <input id="admin-u-id" type="tel" inputmode="numeric" value="" placeholder="เบอร์โทรศัพท์ เช่น 0812345678" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-navy-900" />
             <input id="admin-u-name" type="text" value="" placeholder="ชื่อ-นามสกุล / นามเรียกขาน" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-navy-900" />
             <select id="admin-u-corps" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
               <option value="ทบ.">ทบ. (จปร.)</option>
@@ -866,7 +866,7 @@
 
         <!-- Search & User Table -->
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <input id="admin-user-search" type="text" oninput="renderAdminUsersList()" placeholder="ค้นหารหัส ชื่อ หรือเหล่า..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-full sm:w-72 focus:outline-none focus:border-navy-900" />
+          <input id="admin-user-search" type="text" oninput="renderAdminUsersList()" placeholder="ค้นหาเบอร์โทร ชื่อ หรือเหล่า..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs w-full sm:w-72 focus:outline-none focus:border-navy-900" />
           <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer font-medium">
             <input id="admin-show-passwords" type="checkbox" onchange="renderAdminUsersList()" class="rounded border-slate-300" />
             <span>แสดงรหัสผ่านในตาราง</span>
@@ -876,7 +876,7 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-slate-100 text-slate-700">
-                <th class="py-2.5 px-3 rounded-tl-lg">รหัสประจำตัว</th>
+                <th class="py-2.5 px-3 rounded-tl-lg">เบอร์โทรศัพท์</th>
                 <th class="py-2.5 px-3">ชื่อผู้เข้าสอบ</th>
                 <th class="py-2.5 px-3">เหล่า</th>
                 <th class="py-2.5 px-3">รหัสผ่าน</th>
@@ -929,8 +929,8 @@
       <!-- Login Form -->
       <div id="form-auth-login" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัวผู้เข้าสอบ (Student ID)</label>
-          <input id="login-student-id" type="text" value="" placeholder="เช่น 68001" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์</label>
+          <input id="login-student-id" type="tel" inputmode="numeric" value="" placeholder="เช่น 0812345678" autocomplete="tel" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่าน / PIN</label>
@@ -944,8 +944,8 @@
       <!-- Register Form -->
       <div id="form-auth-register" class="hidden space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">รหัสประจำตัว (ตั้งเองไม่ซ้ำ)</label>
-          <input id="reg-student-id" type="text" value="" placeholder="เช่น 68105" autocomplete="username" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์ (ใช้สำหรับเข้าสู่ระบบ)</label>
+          <input id="reg-student-id" type="tel" inputmode="numeric" value="" placeholder="เช่น 0812345678" autocomplete="tel" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-navy-900" />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล หรือ นามเรียกขาน</label>
@@ -2094,8 +2094,8 @@
       if (!acc) return;
       editingStudentId = studentId;
       const idEl = document.getElementById("admin-u-id");
-      idEl.value = acc.studentId || studentId;
-      idEl.disabled = true;
+      idEl.value = acc.phone || acc.studentId || studentId;
+      idEl.disabled = false;
       document.getElementById("admin-u-name").value = acc.name || "";
       document.getElementById("admin-u-corps").value = acc.corps || "ทบ.";
       document.getElementById("admin-u-password").value = acc.password || "";
@@ -2110,22 +2110,25 @@
         showToast("สงวนสิทธิ์เฉพาะผู้ดูแลระบบเท่านั้น", "error");
         return;
       }
-      const studentId = (editingStudentId || document.getElementById("admin-u-id").value).trim();
+      const rawIdOrPhone = document.getElementById("admin-u-id").value.trim();
+      const phoneDigits = normalizePhone(rawIdOrPhone);
+      const studentId = editingStudentId || phoneDigits || rawIdOrPhone;
+      const phone = phoneDigits || rawIdOrPhone;
       const name = document.getElementById("admin-u-name").value.trim();
       const corps = document.getElementById("admin-u-corps").value;
       const password = document.getElementById("admin-u-password").value.trim();
 
       if (!studentId || !name || password.length < 4) {
-        showToast("กรุณากรอกรหัสประจำตัว ชื่อ และรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)", "warning");
+        showToast("กรุณากรอกเบอร์โทรศัพท์ ชื่อ และรหัสผ่าน (อย่างน้อย 4 ตัวอักษร)", "warning");
         return;
       }
-      if (!editingStudentId && usersRegistryMap.has(studentId)) {
-        showToast("มีรหัสประจำตัวนี้อยู่ในระบบแล้ว กดปุ่มแก้ไขในตารางได้เลย", "warning");
+      if (!editingStudentId && findAccountByPhoneOrId(studentId)) {
+        showToast("มีเบอร์โทรศัพท์นี้อยู่ในระบบแล้ว กดปุ่มแก้ไขในตารางได้เลย", "warning");
         return;
       }
 
       const existing = usersRegistryMap.get(studentId) || {};
-      const updated = { ...existing, studentId, name, corps, password };
+      const updated = { ...existing, studentId, phone, name, corps, password };
       usersRegistryMap.set(studentId, updated);
 
       try {
@@ -2189,6 +2192,7 @@
 
       if (search) {
         list = list.filter((u) =>
+          String(u.phone || "").toLowerCase().includes(search) ||
           String(u.studentId || "").toLowerCase().includes(search) ||
           String(u.name || "").toLowerCase().includes(search) ||
           String(u.corps || "").toLowerCase().includes(search)
@@ -2206,7 +2210,7 @@
         const pwDisplay = showPw ? escapeHtml(u.password || "-") : "••••••";
         return `
           <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 font-mono font-bold text-navy-900">${escapeHtml(u.studentId)}</td>
+            <td class="py-2.5 px-3 font-mono font-bold text-navy-900">${escapeHtml(u.phone || u.studentId)}</td>
             <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(u.name || "-")}</td>
             <td class="py-2.5 px-3"><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${getCorpsBadgeStyle(u.corps || "ทบ.")}">${escapeHtml(u.corps || "ทบ.")}</span></td>
             <td class="py-2.5 px-3 font-mono text-slate-600">${pwDisplay}</td>
@@ -2316,55 +2320,71 @@
       switchView(curView);
     }
 
+    function normalizePhone(raw) {
+      return String(raw || "").replace(/[^0-9]/g, "");
+    }
+
+    function findAccountByPhoneOrId(rawInput) {
+      const raw = String(rawInput || "").trim();
+      const digits = normalizePhone(raw);
+      if (digits && usersRegistryMap.has(digits)) return usersRegistryMap.get(digits);
+      if (raw && usersRegistryMap.has(raw)) return usersRegistryMap.get(raw);
+      for (const acc of usersRegistryMap.values()) {
+        if (digits && normalizePhone(acc.phone || acc.studentId) === digits) return acc;
+      }
+      return null;
+    }
+
     window.submitRegister = async function () {
-      const studentId = document.getElementById("reg-student-id").value.trim();
+      const rawPhone = document.getElementById("reg-student-id").value.trim();
+      const phone = normalizePhone(rawPhone);
       const name = document.getElementById("reg-fullname").value.trim();
       const corps = document.getElementById("reg-corps").value;
       const password = document.getElementById("reg-password").value.trim();
 
-      if (!studentId || !name || password.length < 4) {
-        showToast("กรุณากรอกข้อมูลให้ครบ (รหัสผ่านอย่างน้อย 4 ตัวอักษร)", "warning");
+      if (phone.length < 9 || phone.length > 12 || !name || password.length < 4) {
+        showToast("กรุณากรอกเบอร์โทรศัพท์ที่ถูกต้อง ชื่อ และรหัสผ่านอย่างน้อย 4 ตัวอักษร", "warning");
         return;
       }
-      if (usersRegistryMap.has(studentId)) {
-        showToast("รหัสประจำตัวนี้ถูกลงทะเบียนแล้ว กรุณาใช้รหัสอื่นหรือเข้าสู่ระบบ", "error");
+      if (findAccountByPhoneOrId(phone)) {
+        showToast("เบอร์โทรศัพท์นี้ถูกลงทะเบียนแล้ว กรุณาเข้าสู่ระบบแทน", "error");
         return;
       }
 
-      const account = { studentId, name, corps, password };
-      usersRegistryMap.set(studentId, account);
+      const account = { studentId: phone, phone, name, corps, password };
+      usersRegistryMap.set(phone, account);
       if (db && cloudUser) {
         try {
-          await setDoc(doc(db, "artifacts", appId, "public", "data", "users", studentId), account);
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "users", phone), account);
         } catch (err) {
           console.error("Register cloud error:", err);
         }
       }
       document.getElementById("reg-password").value = "";
-      applyUserSession({ studentId, name, corps });
+      applyUserSession({ studentId: phone, phone, name, corps });
       closeAuthModal();
       showToast(`ยินดีต้อนรับ ${name} เข้าสู่ระบบ!`, "success");
     };
 
     window.submitLogin = function () {
-      const studentId = document.getElementById("login-student-id").value.trim();
+      const rawInput = document.getElementById("login-student-id").value.trim();
       const password = document.getElementById("login-password").value.trim();
-      if (!studentId || !password) {
-        showToast("กรุณากรอกรหัสประจำตัวและรหัสผ่าน", "warning");
+      if (!rawInput || !password) {
+        showToast("กรุณากรอกเบอร์โทรศัพท์และรหัสผ่าน", "warning");
         return;
       }
-      const found = usersRegistryMap.get(studentId);
+      const found = findAccountByPhoneOrId(rawInput);
       if (found) {
         if (found.password !== password) {
           showToast("รหัสผ่านไม่ถูกต้อง", "error");
           return;
         }
         document.getElementById("login-password").value = "";
-        applyUserSession({ studentId: found.studentId, name: found.name, corps: found.corps });
+        applyUserSession({ studentId: found.studentId || found.phone, phone: found.phone || found.studentId, name: found.name, corps: found.corps });
         closeAuthModal();
         showToast(`เข้าสู่ระบบสำเร็จ: ${found.name}`, "success");
       } else {
-        showToast("ไม่พบรหัสประจำตัวนี้ กรุณาสมัครสมาชิกใหม่ก่อน", "warning");
+        showToast("ไม่พบเบอร์โทรศัพท์นี้ กรุณาสมัครสมาชิกใหม่ก่อน", "warning");
       }
     };
 
