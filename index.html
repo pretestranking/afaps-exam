@@ -503,7 +503,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
           <div>
             <h2 class="text-lg font-extrabold text-navy-900">พัฒนาการของฉัน & วิเคราะห์จุดอ่อน-จุดแข็ง</h2>
-            <p class="text-xs text-slate-500">ติดตามความแม่นยำทั้งรายบทฟิสิกส์ PH01–PH08, หัวข้อย่อยเฉพาะ และกลุ่มวิชาทั้ง 4 กลุ่ม</p>
+            <p class="text-xs text-slate-500">วิเคราะห์ความแม่นยำ (ถูก/ทำทั้งหมด) คู่กับความครอบคลุมคลัง (ผ่าน/จำนวนข้อ) โดยไม่ซ้ำหัวข้อกัน</p>
           </div>
           <span id="analytics-user-tag" class="text-xs font-bold bg-slate-100 text-navy-900 px-3 py-1.5 rounded-xl border border-slate-200">
             ผู้เข้าสอบ: ยังไม่ได้เข้าสู่ระบบ
@@ -514,7 +514,7 @@
 
         <!-- PH01-PH08 Chapter Mastery Section -->
         <div class="space-y-3">
-          <h3 class="text-sm font-extrabold text-navy-900 border-l-4 border-indigo-500 pl-2.5">ความคืบหน้ารายบทฟิสิกส์ (PH01–PH08)</h3>
+          <h3 class="text-sm font-extrabold text-navy-900 border-l-4 border-indigo-500 pl-2.5">ฟิสิกส์กลศาสตร์แยกบท (PH01–PH08) — ความแม่นยำ & ความครอบคลุมคลัง</h3>
           <div id="analytics-chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
         </div>
 
@@ -1134,6 +1134,17 @@
     let userMissedIds = new Set(loadJsonSafe("afaps_missed_ids", []));
     let userTopicStats = normalizeTopicStats(loadJsonSafe("afaps_topic_stats", {}));
     let userSubtopicStats = loadJsonSafe("afaps_subtopic_stats", {});
+    let userChapterStats = loadJsonSafe("afaps_chapter_stats", {});
+    // Backfill chapter stats from subtopic stats if upgrading from older save
+    if (Object.keys(userChapterStats).length === 0 && Object.keys(userSubtopicStats).length > 0) {
+      Object.values(userSubtopicStats).forEach((st) => {
+        if (!st.chapterId) return;
+        if (!userChapterStats[st.chapterId]) userChapterStats[st.chapterId] = { correct: 0, total: 0 };
+        userChapterStats[st.chapterId].correct += Number(st.correct || 0);
+        userChapterStats[st.chapterId].total += Number(st.total || 0);
+      });
+      safeStorageSet("afaps_chapter_stats", JSON.stringify(userChapterStats));
+    }
     let userSessionHistory = loadJsonSafe("afaps_session_history", []);
     let weeklyState = loadJsonSafe("afaps_weekly_state", createEmptyWeeklyState());
     if (weeklyState.weekKey !== getCurrentWeekKey()) {
@@ -2374,7 +2385,12 @@
         const legacyTopic = mapDetailedTopic(q.topic, q.subject, q.question, q.chapterId);
         const bucket = getGroupKeyForSubtopic(legacyTopic);
 
-        if (q.chapterId) sessionChapters.add(q.chapterId);
+        if (q.chapterId) {
+          sessionChapters.add(q.chapterId);
+          if (!userChapterStats[q.chapterId]) userChapterStats[q.chapterId] = { correct: 0, total: 0 };
+          userChapterStats[q.chapterId].total += 1;
+          if (isCorrect) userChapterStats[q.chapterId].correct += 1;
+        }
 
         if (!userTopicStats[legacyTopic]) userTopicStats[legacyTopic] = { correct: 0, total: 0 };
         userTopicStats[legacyTopic].total += 1;
@@ -2428,6 +2444,7 @@
       safeStorageSet("afaps_missed_ids", JSON.stringify(Array.from(userMissedIds)));
       safeStorageSet("afaps_topic_stats", JSON.stringify(userTopicStats));
       safeStorageSet("afaps_subtopic_stats", JSON.stringify(userSubtopicStats));
+      safeStorageSet("afaps_chapter_stats", JSON.stringify(userChapterStats));
       safeStorageSet("afaps_session_history", JSON.stringify(userSessionHistory));
       safeStorageSet("afaps_weekly_state", JSON.stringify(weeklyState));
 
@@ -2504,31 +2521,66 @@
     // ANALYTICS VIEW (PH01-PH08 + SUBTOPICS + 4 GROUPS + HISTORY)
     // =========================================================================
     function renderAnalyticsView() {
-      // Chapter grid
+      const getStatusStyle = (correct, total) => {
+        if (!total) return { pct: 0, badgeCls: "bg-slate-200 text-slate-700", barCls: "bg-slate-400", statusText: "ยังไม่เริ่มทำ", labelText: "-" };
+        const pct = Math.round((correct / total) * 100);
+        if (pct >= 80) return { pct, badgeCls: "bg-emerald-100 text-emerald-800", barCls: "bg-emerald-600", statusText: "จุดแข็ง", labelText: `${pct}%` };
+        if (pct >= 60) return { pct, badgeCls: "bg-sky-100 text-sky-800", barCls: "bg-sky-600", statusText: "พอใช้ได้", labelText: `${pct}%` };
+        return { pct, badgeCls: "bg-rose-100 text-rose-800", barCls: "bg-rose-600", statusText: "จุดอ่อน", labelText: `${pct}%` };
+      };
+
+      const weakEntries = [];
+      const strongEntries = [];
+
+      // 1. Unified PH01-PH08 Chapter Grid (Accuracy + Bank Coverage)
       const chGrid = document.getElementById("analytics-chapters-grid");
       chGrid.innerHTML = CHAPTER_META.map((ch) => {
         const qs = allQuestions.filter((q) => q.chapterId === ch.id);
         const mastered = qs.filter((q) => userMasteredIds.has(q.id)).length;
-        const pct = qs.length > 0 ? Math.round((mastered / qs.length) * 100) : 0;
+        const covPct = qs.length > 0 ? Math.round((mastered / qs.length) * 100) : 0;
+        const st = userChapterStats[ch.id] || { correct: 0, total: 0 };
+        const ui = getStatusStyle(st.correct, st.total);
+
+        if (st.total > 0) {
+          if (ui.pct < 60) weakEntries.push({ name: `${ch.id} ${ch.shortName}`, pct: ui.pct });
+          else if (ui.pct >= 80) strongEntries.push({ name: `${ch.id} ${ch.shortName}`, pct: ui.pct });
+        }
+
         return `
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-md">${ch.id}</span>
-              <span class="text-xs font-extrabold text-navy-900">${pct}%</span>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-md">${ch.id}</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${ui.badgeCls}">${ui.labelText}</span>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-navy-900 truncate">${escapeHtml(ch.shortName)}</div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-[10px] text-slate-500">
+                  <span>ความแม่นยำ (ถูก ${st.correct}/${st.total})</span>
+                  <span class="font-bold ${st.total > 0 && ui.pct < 60 ? "text-rose-600" : "text-slate-700"}">${ui.statusText}</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div class="${ui.barCls} h-full transition-all" style="width: ${ui.pct}%"></div>
+                </div>
+              </div>
+              <div class="space-y-1 pt-0.5">
+                <div class="flex justify-between text-[10px] text-slate-500">
+                  <span>ความครอบคลุมคลัง</span>
+                  <span class="font-semibold text-indigo-700">ผ่าน ${mastered}/${qs.length} (${covPct}%)</span>
+                </div>
+                <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-indigo-500 h-full transition-all" style="width: ${covPct}%"></div>
+                </div>
+              </div>
             </div>
-            <div class="text-xs font-bold text-navy-900 truncate">${escapeHtml(ch.shortName)}</div>
-            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-              <div class="bg-indigo-600 h-full" style="width: ${pct}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
-              <span>ผ่าน ${mastered}/${qs.length}</span>
-              <button onclick="practiceChapter('${ch.id}')" class="text-indigo-700 hover:underline font-bold">ซ้อมบทนี้</button>
+            <div class="pt-1 flex justify-end">
+              <button onclick="practiceChapter('${ch.id}')" class="text-[11px] text-indigo-700 hover:underline font-bold">ซ้อมบทนี้ <i class="fa-solid fa-arrow-right text-[9px] ml-0.5"></i></button>
             </div>
           </div>
         `;
       }).join("");
 
-      // Weak exact subtopics
+      // 2. Weak exact subtopics
       const weakSubs = Object.values(userSubtopicStats)
         .filter((st) => st.total > 0 && Math.round((st.correct / st.total) * 100) < 60)
         .sort((a, b) => (a.correct / a.total) - (b.correct / b.total));
@@ -2552,73 +2604,62 @@
         weakWrap.classList.add("hidden");
       }
 
-      // Existing 4-group Analytics
+      // 3. Only NON-PH01-PH08 topics (no duplicate mechanics cards!)
+      const NON_PH_TOPICS = ["การเคลื่อนที่แบบหมุน", "คลื่นกล", "เสียง", "แสง", "ไฟฟ้า", "ความร้อนและของไหล", "ธรณีฯ"];
       const groupsContainer = document.getElementById("analytics-topic-groups");
-      const weakTopics = [], strongTopics = [];
-      ALL_SUBTOPICS.forEach((topic) => {
+      const otherCardsHtml = NON_PH_TOPICS.map((topic) => {
         const st = userTopicStats[topic] || { correct: 0, total: 0 };
+        const ui = getStatusStyle(st.correct, st.total);
+        const bankCount = allQuestions.filter((q) => !q.chapterId && q.topic === topic).length;
         if (st.total > 0) {
-          const pct = Math.round((st.correct / st.total) * 100);
-          if (pct < 60) weakTopics.push({ topic, pct, ...st });
-          else if (pct >= 80) strongTopics.push({ topic, pct, ...st });
+          if (ui.pct < 60) weakEntries.push({ name: topic, pct: ui.pct });
+          else if (ui.pct >= 80) strongEntries.push({ name: topic, pct: ui.pct });
         }
-      });
-      weakTopics.sort((a, b) => a.pct - b.pct);
-      strongTopics.sort((a, b) => b.pct - a.pct);
-
-      groupsContainer.innerHTML = TOPIC_GROUPS.map((grp) => {
-        const cardsHtml = grp.subtopics.map((topic) => {
-          const st = userTopicStats[topic] || { correct: 0, total: 0 };
-          const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
-          let badgeCls = "bg-slate-200 text-slate-700", barCls = "bg-slate-400", statusText = "ยังไม่มีข้อมูล";
-          if (st.total > 0) {
-            if (pct >= 80) { badgeCls = "bg-emerald-100 text-emerald-800"; barCls = "bg-emerald-600"; statusText = "จุดแข็ง"; }
-            else if (pct >= 60) { badgeCls = "bg-sky-100 text-sky-800"; barCls = "bg-sky-600"; statusText = "พอใช้ได้"; }
-            else { badgeCls = "bg-rose-100 text-rose-800"; barCls = "bg-rose-600"; statusText = "จุดอ่อน (ควรซ้อมเพิ่ม)"; }
-          }
-          return `
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
-              <div class="space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="font-extrabold text-xs sm:text-sm text-navy-900 leading-snug">${escapeHtml(topic)}</span>
-                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${badgeCls}">${st.total > 0 ? `${pct}%` : "-"}</span>
-                </div>
-                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
-                  <div class="${barCls} h-full transition-all" style="width: ${pct}%"></div>
-                </div>
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-extrabold text-xs sm:text-sm text-navy-900 leading-snug">${escapeHtml(topic)}</span>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${ui.badgeCls}">${ui.labelText}</span>
               </div>
-              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                <span>ถูก <strong class="text-slate-800">${st.correct}</strong> / ${st.total} ข้อ</span>
-                <span class="font-semibold ${pct < 60 && st.total > 0 ? "text-rose-600" : ""}">${statusText}</span>
+              <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div class="${ui.barCls} h-full transition-all" style="width: ${ui.pct}%"></div>
               </div>
             </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="space-y-3">
-            <h3 class="text-sm font-extrabold text-navy-900 border-l-4 border-amber-400 pl-2.5">${escapeHtml(grp.groupTitle)}</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">${cardsHtml}</div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+              <span>${st.total > 0 ? `ถูก ${st.correct}/${st.total}` : `คลัง ${bankCount} ข้อ`}</span>
+              <span class="font-semibold ${ui.pct < 60 && st.total > 0 ? "text-rose-600" : ""}">${ui.statusText}</span>
+            </div>
           </div>
         `;
       }).join("");
 
+      groupsContainer.innerHTML = `
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-navy-900 border-l-4 border-amber-400 pl-2.5">หัวข้อเพิ่มเติม (นอก PH01–PH08 เช่น คลื่น แสง ไฟฟ้า ธรณีฯ)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">${otherCardsHtml}</div>
+        </div>
+      `;
+
+      // 4. Unified advice box from the exact same PH01-PH08 + non-PH accuracy data
+      weakEntries.sort((a, b) => a.pct - b.pct);
+      strongEntries.sort((a, b) => b.pct - a.pct);
       const adviceBox = document.getElementById("analytics-advice-box");
-      if (weakTopics.length > 0 || strongTopics.length > 0) {
-        const weakText = weakTopics.length > 0
-          ? weakTopics.slice(0, 3).map((w) => `<strong>${escapeHtml(w.topic)}</strong> (${w.pct}%)`).join(", ")
-          : "ยังไม่พบหัวข้อที่ต่ำกว่า 60%";
-        const strongText = strongTopics.length > 0
-          ? strongTopics.slice(0, 3).map((s) => `<strong>${escapeHtml(s.topic)}</strong> (${s.pct}%)`).join(", ")
+      if (weakEntries.length > 0 || strongEntries.length > 0) {
+        const weakText = weakEntries.length > 0
+          ? weakEntries.slice(0, 3).map((w) => `<strong>${escapeHtml(w.name)}</strong> (${w.pct}%)`).join(", ")
+          : "ยังไม่พบบทหรือหัวข้อที่ต่ำกว่า 60%";
+        const strongText = strongEntries.length > 0
+          ? strongEntries.slice(0, 3).map((s) => `<strong>${escapeHtml(s.name)}</strong> (${s.pct}%)`).join(", ")
           : "ฝึกทำเพิ่มเพื่อสร้างจุดแข็ง";
         adviceBox.innerHTML = `
           <div class="space-y-1">
-            <div><i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i><strong>จุดอ่อนที่ควรเร่งเสริม:</strong> ${weakText}</div>
-            <div><i class="fa-solid fa-medal text-emerald-700 mr-1.5"></i><strong>จุดแข็งปัจจุบัน:</strong> ${strongText}</div>
+            <div><i class="fa-solid fa-triangle-exclamation text-rose-600 mr-1.5"></i><strong>จุดอ่อนที่ควรเร่งเสริม (&lt;60%):</strong> ${weakText}</div>
+            <div><i class="fa-solid fa-medal text-emerald-700 mr-1.5"></i><strong>จุดแข็งปัจจุบัน (≥80%):</strong> ${strongText}</div>
           </div>
         `;
       } else {
-        adviceBox.innerHTML = `<i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>ยังไม่มีสถิติรายหัวข้อ กรุณา Log in แล้วเข้าสู่ <strong>สนามสอบจำลอง</strong> หรือ <strong>คลังแยกบท</strong> เพื่อประเมินจุดอ่อน-จุดแข็งได้เลยครับ`;
+        adviceBox.innerHTML = `<i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>ยังไม่มีสถิติการสอบ กรุณา Log in แล้วเข้าสู่ <strong>สนามสอบจำลอง</strong> หรือ <strong>คลังแยกบท</strong> เพื่อประเมินความแม่นยำรายบทได้เลยครับ`;
       }
 
       // Session History table
